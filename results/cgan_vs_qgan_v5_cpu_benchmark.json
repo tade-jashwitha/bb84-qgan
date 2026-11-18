@@ -1,0 +1,224 @@
+{
+  "experiment": "Classical CGAN versus QGAN V5",
+  "device": "CPU",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "pytorch_version": "2.15.0+cpu",
+  "cpu_threads": 1,
+  "batch_sizes": [
+    1,
+    8,
+    32
+  ],
+  "warmup_runs": 10,
+  "timed_runs": 50,
+  "input_condition": {
+    "q_budget": 0.065,
+    "gamma_noise_hat": 0.012
+  },
+  "models": {
+    "Matched CGAN E10": {
+      "total": 20101,
+      "quantum": 0,
+      "classical": 20101,
+      "checkpoint": "checkpoints\\cgan_v5_matched_run1\\cgan_v5_matched_epoch_010.pt",
+      "sha256": "79a91ec05ec7430b90c72e796e2f3d2ddd5ec2af2e88743e7e2282eb103a2263"
+    },
+    "QGAN V5 E8": {
+      "total": 437,
+      "quantum": 8,
+      "classical": 429,
+      "checkpoint": "checkpoints\\qgan_v5_physical_run1\\qgan_v5_epoch_008.pt",
+      "sha256": "f4374ea1e05f4218ce5a48712d7a439ae3a51b6181904afaf027b1199a6155c9"
+    }
+  },
+  "results": [
+    {
+      "model": "Matched CGAN E10",
+      "mode": "raw",
+      "batch_size": 1,
+      "median_batch_ms": 0.12395000157994218,
+      "mean_batch_ms": 0.2083300001686439,
+      "std_batch_ms": 0.27853208951811403,
+      "p90_batch_ms": 0.36160000308882445,
+      "min_batch_ms": 0.10309999925084412,
+      "max_batch_ms": 1.878000002761837,
+      "amortized_ms_per_sample": 0.12395000157994218,
+      "throughput_samples_per_second": 8067.769158962414
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "raw",
+      "batch_size": 1,
+      "median_batch_ms": 4.450750002433779,
+      "mean_batch_ms": 4.213961999776075,
+      "std_batch_ms": 1.2856902096156362,
+      "p90_batch_ms": 5.975300002319273,
+      "min_batch_ms": 2.488999998604413,
+      "max_batch_ms": 6.534000000101514,
+      "amortized_ms_per_sample": 4.450750002433779,
+      "throughput_samples_per_second": 224.68123337711074
+    },
+    {
+      "model": "Matched CGAN E10",
+      "mode": "wilson",
+      "batch_size": 1,
+      "median_batch_ms": 0.6048499963071663,
+      "mean_batch_ms": 0.6911260004562791,
+      "std_batch_ms": 0.25151153253181774,
+      "p90_batch_ms": 1.0010000041802414,
+      "min_batch_ms": 0.5120999994687736,
+      "max_batch_ms": 1.6086000032373704,
+      "amortized_ms_per_sample": 0.6048499963071663,
+      "throughput_samples_per_second": 1653.3024817812204
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "wilson",
+      "batch_size": 1,
+      "median_batch_ms": 3.0870500013406854,
+      "mean_batch_ms": 3.580063999252161,
+      "std_batch_ms": 1.5226361981236525,
+      "p90_batch_ms": 5.166999995708466,
+      "min_batch_ms": 2.667100001417566,
+      "max_batch_ms": 9.197699997457676,
+      "amortized_ms_per_sample": 3.0870500013406854,
+      "throughput_samples_per_second": 323.93385256659485
+    },
+    {
+      "model": "Matched CGAN E10",
+      "mode": "raw",
+      "batch_size": 8,
+      "median_batch_ms": 0.13965000107418746,
+      "mean_batch_ms": 0.1507839997066185,
+      "std_batch_ms": 0.0295803322699875,
+      "p90_batch_ms": 0.1801999969757162,
+      "min_batch_ms": 0.13130000297678635,
+      "max_batch_ms": 0.27520000003278255,
+      "amortized_ms_per_sample": 0.017456250134273432,
+      "throughput_samples_per_second": 57286.071883021985
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "raw",
+      "batch_size": 8,
+      "median_batch_ms": 22.2743999947852,
+      "mean_batch_ms": 24.07980799966026,
+      "std_batch_ms": 6.546074680362611,
+      "p90_batch_ms": 31.285699995351024,
+      "min_batch_ms": 17.784900002880022,
+      "max_batch_ms": 49.17030000069644,
+      "amortized_ms_per_sample": 2.78429999934815,
+      "throughput_samples_per_second": 359.1567001523242
+    },
+    {
+      "model": "Matched CGAN E10",
+      "mode": "wilson",
+      "batch_size": 8,
+      "median_batch_ms": 0.4952000053890515,
+      "mean_batch_ms": 0.5188140006794129,
+      "std_batch_ms": 0.20842730298732468,
+      "p90_batch_ms": 0.6359000035445206,
+      "min_batch_ms": 0.305499997921288,
+      "max_batch_ms": 1.4378999985638075,
+      "amortized_ms_per_sample": 0.06190000067363144,
+      "throughput_samples_per_second": 16155.088677179716
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "wilson",
+      "batch_size": 8,
+      "median_batch_ms": 21.440500000608154,
+      "mean_batch_ms": 24.635658000479452,
+      "std_batch_ms": 6.624928875588989,
+      "p90_batch_ms": 33.34809999796562,
+      "min_batch_ms": 17.916900003910996,
+      "max_batch_ms": 39.470399999117944,
+      "amortized_ms_per_sample": 2.680062500076019,
+      "throughput_samples_per_second": 373.1256267238675
+    },
+    {
+      "model": "Matched CGAN E10",
+      "mode": "raw",
+      "batch_size": 32,
+      "median_batch_ms": 0.2213000007031951,
+      "mean_batch_ms": 0.23420799989253283,
+      "std_batch_ms": 0.09800129020079934,
+      "p90_batch_ms": 0.28929999825777486,
+      "min_batch_ms": 0.15300000086426735,
+      "max_batch_ms": 0.8214999979827553,
+      "amortized_ms_per_sample": 0.006915625021974847,
+      "throughput_samples_per_second": 144600.08991558032
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "raw",
+      "batch_size": 32,
+      "median_batch_ms": 99.30425000129617,
+      "mean_batch_ms": 112.29985800033319,
+      "std_batch_ms": 38.62238120256785,
+      "p90_batch_ms": 156.1671999952523,
+      "min_batch_ms": 72.31080000201473,
+      "max_batch_ms": 224.00460000062594,
+      "amortized_ms_per_sample": 3.1032578125405053,
+      "throughput_samples_per_second": 322.2419987017909
+    },
+    {
+      "model": "Matched CGAN E10",
+      "mode": "wilson",
+      "batch_size": 32,
+      "median_batch_ms": 0.447450001956895,
+      "mean_batch_ms": 0.531510000146227,
+      "std_batch_ms": 0.2363383971619767,
+      "p90_batch_ms": 0.7403999989037402,
+      "min_batch_ms": 0.39399999513989314,
+      "max_batch_ms": 1.716300001135096,
+      "amortized_ms_per_sample": 0.013982812561152969,
+      "throughput_samples_per_second": 71516.37023142245
+    },
+    {
+      "model": "QGAN V5 E8",
+      "mode": "wilson",
+      "batch_size": 32,
+      "median_batch_ms": 106.18629999953555,
+      "mean_batch_ms": 116.13871600129642,
+      "std_batch_ms": 33.64250681655545,
+      "p90_batch_ms": 154.90600000339327,
+      "min_batch_ms": 77.55319999705534,
+      "max_batch_ms": 202.37160000397125,
+      "amortized_ms_per_sample": 3.318321874985486,
+      "throughput_samples_per_second": 301.3571430602626
+    }
+  ],
+  "comparisons": [
+    {
+      "batch_size": 1,
+      "mode": "raw",
+      "qgan_to_cgan_latency_ratio": 35.90762360388713
+    },
+    {
+      "batch_size": 1,
+      "mode": "wilson",
+      "qgan_to_cgan_latency_ratio": 5.103827428599275
+    },
+    {
+      "batch_size": 8,
+      "mode": "raw",
+      "qgan_to_cgan_latency_ratio": 159.50160990655618
+    },
+    {
+      "batch_size": 8,
+      "mode": "wilson",
+      "qgan_to_cgan_latency_ratio": 43.29664734911206
+    },
+    {
+      "batch_size": 32,
+      "mode": "raw",
+      "qgan_to_cgan_latency_ratio": 448.73135872458414
+    },
+    {
+      "batch_size": 32,
+      "mode": "wilson",
+      "qgan_to_cgan_latency_ratio": 237.31433575848993
+    }
+  ]
+}

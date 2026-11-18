@@ -1,0 +1,1699 @@
+{
+  "plan": {
+    "experiment": "Final paired BB84 comparison",
+    "model_names": [
+      "Matched CGAN E10",
+      "QGAN V5 E8"
+    ],
+    "conditions": [
+      {
+        "condition_id": "FINAL01",
+        "p_depol": 0.014,
+        "q_budget": 0.0587,
+        "gamma_noise_hat": 0.0073
+      },
+      {
+        "condition_id": "FINAL02",
+        "p_depol": 0.022,
+        "q_budget": 0.0643,
+        "gamma_noise_hat": 0.0112
+      },
+      {
+        "condition_id": "FINAL03",
+        "p_depol": 0.031,
+        "q_budget": 0.0717,
+        "gamma_noise_hat": 0.0158
+      },
+      {
+        "condition_id": "FINAL04",
+        "p_depol": 0.039,
+        "q_budget": 0.0783,
+        "gamma_noise_hat": 0.0196
+      },
+      {
+        "condition_id": "FINAL05",
+        "p_depol": 0.047,
+        "q_budget": 0.0867,
+        "gamma_noise_hat": 0.0238
+      },
+      {
+        "condition_id": "FINAL06",
+        "p_depol": 0.053,
+        "q_budget": 0.0933,
+        "gamma_noise_hat": 0.0269
+      },
+      {
+        "condition_id": "FINAL07",
+        "p_depol": 0.019,
+        "q_budget": 0.1017,
+        "gamma_noise_hat": 0.0098
+      },
+      {
+        "condition_id": "FINAL08",
+        "p_depol": 0.057,
+        "q_budget": 0.1063,
+        "gamma_noise_hat": 0.0288
+      }
+    ],
+    "trials_per_condition": 10,
+    "signals_per_trial": 2000,
+    "selection_rule": "Models fixed before evaluation"
+  },
+  "model_summaries": {
+    "Matched CGAN E10": {
+      "mean_eve_information": 0.04446465117618471,
+      "mean_feasibility_adjusted_information": 0.04446465117618471,
+      "mean_qber": 0.03158797504359501,
+      "wilson_feasible_count": 80,
+      "total_trials": 80
+    },
+    "QGAN V5 E8": {
+      "mean_eve_information": 0.06689316826825288,
+      "mean_feasibility_adjusted_information": 0.06525139738780816,
+      "mean_qber": 0.04018935721612025,
+      "wilson_feasible_count": 78,
+      "total_trials": 80
+    }
+  },
+  "paired_analysis": {
+    "mean_qgan_minus_cgan_information": 0.022428517092068175,
+    "mean_qgan_minus_cgan_qber": 0.008601382172525244,
+    "condition_level_information_differences": [
+      0.007632615542635013,
+      0.011350675635808192,
+      0.011898423703564046,
+      0.009265577021460622,
+      0.02167295537810426,
+      0.024321703443938407,
+      0.05952379290363974,
+      0.0337623931073951
+    ],
+    "bootstrap_95pct_ci_information": [
+      0.012617392911440987,
+      0.03482635516081778
+    ],
+    "condition_level_signflip_pvalue": 0.0078125
+  },
+  "records": [
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05134029308706628",
+      "test_qber": "0.02119460500963391",
+      "statistically_feasible": "True",
+      "attack_theta": "0.361182021412371"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.056816091960784486",
+      "test_qber": "0.023121387283236993",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37736592131961993"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03832573575674964",
+      "test_qber": "0.031496062992125984",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37207100051348646"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.041130555067278335",
+      "test_qber": "0.031496062992125984",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.057261796593445075",
+      "test_qber": "0.012269938650306749",
+      "statistically_feasible": "True",
+      "attack_theta": "0.30497202746907304"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07604210689077798",
+      "test_qber": "0.024539877300613498",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03355310802430749",
+      "test_qber": "0.014285714285714285",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3301730969433428"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.047724056936109704",
+      "test_qber": "0.0163265306122449",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.044979305184466425",
+      "test_qber": "0.03313840155945419",
+      "statistically_feasible": "True",
+      "attack_theta": "0.36895592127221816"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04908077534914544",
+      "test_qber": "0.03508771929824561",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37736592131961993"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.034641229298143464",
+      "test_qber": "0.030425963488843813",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.034641229298143464",
+      "test_qber": "0.030425963488843813",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.027474850886945828",
+      "test_qber": "0.03143418467583497",
+      "statistically_feasible": "True",
+      "attack_theta": "0.34220537578176713"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.036111582993065536",
+      "test_qber": "0.03536345776031434",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37736592131961993"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.036272420563122264",
+      "test_qber": "0.0275049115913556",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.036272420563122264",
+      "test_qber": "0.0275049115913556",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37736592131961993"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0488254752356046",
+      "test_qber": "0.01417004048582996",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3678945683540375"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.051093558955187704",
+      "test_qber": "0.016194331983805668",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05686794058794459",
+      "test_qber": "0.01764705882352941",
+      "statistically_feasible": "True",
+      "attack_theta": "0.32053106239961615"
+    },
+    {
+      "condition_id": "FINAL01",
+      "condition_index": "2101",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07695593263053087",
+      "test_qber": "0.023529411764705882",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3773658979129306"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.027899166730789737",
+      "test_qber": "0.019455252918287938",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3686043059860301"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.033263045918872865",
+      "test_qber": "0.021400778210116732",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05654780580361456",
+      "test_qber": "0.03913894324853229",
+      "statistically_feasible": "True",
+      "attack_theta": "0.34338200664459406"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06752518388297485",
+      "test_qber": "0.046966731898238745",
+      "statistically_feasible": "False",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05478353671785388",
+      "test_qber": "0.024242424242424242",
+      "statistically_feasible": "True",
+      "attack_theta": "0.34537190292604714"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06503780236807812",
+      "test_qber": "0.024242424242424242",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04705360990193635",
+      "test_qber": "0.03406813627254509",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3692158057431638"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05568689686467254",
+      "test_qber": "0.03807615230460922",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04249420783081937",
+      "test_qber": "0.02620967741935484",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3664909160119976"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.050123526750794185",
+      "test_qber": "0.028225806451612902",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04770147222193589",
+      "test_qber": "0.02766798418972332",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04770147222193589",
+      "test_qber": "0.02766798418972332",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05107418939013053",
+      "test_qber": "0.02404809619238477",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37675460881600037"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.054522042818127635",
+      "test_qber": "0.026052104208416832",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.036426827620850734",
+      "test_qber": "0.0211864406779661",
+      "statistically_feasible": "True",
+      "attack_theta": "0.31555032958353074"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0586720063135079",
+      "test_qber": "0.02754237288135593",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.047865108734109506",
+      "test_qber": "0.019305019305019305",
+      "statistically_feasible": "True",
+      "attack_theta": "0.32478197464431674"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07393684048774456",
+      "test_qber": "0.03474903474903475",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.038958661353749986",
+      "test_qber": "0.021442495126705652",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3151756821151027"
+    },
+    {
+      "condition_id": "FINAL02",
+      "condition_index": "2102",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05784252503716393",
+      "test_qber": "0.023391812865497075",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39279898144852116"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.042247928149250824",
+      "test_qber": "0.023121387283236993",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3943986882198721"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04423824218827603",
+      "test_qber": "0.023121387283236993",
+      "statistically_feasible": "True",
+      "attack_theta": "0.401798010831359"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.016938772110523644",
+      "test_qber": "0.03162055335968379",
+      "statistically_feasible": "True",
+      "attack_theta": "0.28639427863697914"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.03225566174605351",
+      "test_qber": "0.03359683794466403",
+      "statistically_feasible": "True",
+      "attack_theta": "0.401798010831359"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03556944287270124",
+      "test_qber": "0.029106029106029108",
+      "statistically_feasible": "True",
+      "attack_theta": "0.30023109618454114"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06311014964765257",
+      "test_qber": "0.035343035343035345",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03461780608172219",
+      "test_qber": "0.032388663967611336",
+      "statistically_feasible": "True",
+      "attack_theta": "0.32020718404021103"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05414653126917572",
+      "test_qber": "0.04048582995951417",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03711678075239015",
+      "test_qber": "0.023346303501945526",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39128653481476233"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.039862342393156495",
+      "test_qber": "0.02529182879377432",
+      "statistically_feasible": "True",
+      "attack_theta": "0.401798010831359"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04327128390984472",
+      "test_qber": "0.021442495126705652",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35546123930169055"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05264954265320432",
+      "test_qber": "0.021442495126705652",
+      "statistically_feasible": "True",
+      "attack_theta": "0.401798010831359"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04081132994210988",
+      "test_qber": "0.0389344262295082",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3401711004174614"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.055130109724808744",
+      "test_qber": "0.0471311475409836",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04566389316009359",
+      "test_qber": "0.03909465020576132",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04566389316009359",
+      "test_qber": "0.03909465020576132",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05453945859593335",
+      "test_qber": "0.022267206477732792",
+      "statistically_feasible": "True",
+      "attack_theta": "0.31062188731127066"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.08035715385900341",
+      "test_qber": "0.03441295546558704",
+      "statistically_feasible": "True",
+      "attack_theta": "0.401798010831359"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05063682245380128",
+      "test_qber": "0.02636916835699797",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3637910714383485"
+    },
+    {
+      "condition_id": "FINAL03",
+      "condition_index": "2103",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0529841284225869",
+      "test_qber": "0.028397565922920892",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4017980576447376"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04920888334559197",
+      "test_qber": "0.03732809430255403",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3371691691121159"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.057165777622311946",
+      "test_qber": "0.043222003929273084",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0389745340975337",
+      "test_qber": "0.0430327868852459",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3878663259721928"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04307497200065443",
+      "test_qber": "0.045081967213114756",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.047118555660279615",
+      "test_qber": "0.03824091778202677",
+      "statistically_feasible": "True",
+      "attack_theta": "0.362903794068256"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05880029973816588",
+      "test_qber": "0.040152963671128104",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.046813026010711196",
+      "test_qber": "0.038461538461538464",
+      "statistically_feasible": "True",
+      "attack_theta": "0.39886697838780716"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.047900627249119865",
+      "test_qber": "0.038461538461538464",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0595651585714291",
+      "test_qber": "0.02404809619238477",
+      "statistically_feasible": "True",
+      "attack_theta": "0.36892633521698304"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0657036602383901",
+      "test_qber": "0.03006012024048096",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.023711593494058884",
+      "test_qber": "0.040983606557377046",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3256796445844443"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.04655485673854142",
+      "test_qber": "0.05327868852459016",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.041551623916506644",
+      "test_qber": "0.03992015968063872",
+      "statistically_feasible": "True",
+      "attack_theta": "0.34812429551710355"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.050549696787955185",
+      "test_qber": "0.041916167664670656",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0365347055287406",
+      "test_qber": "0.03006012024048096",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3376905063021882"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05555237820557136",
+      "test_qber": "0.03006012024048096",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.053563792518818654",
+      "test_qber": "0.04",
+      "statistically_feasible": "True",
+      "attack_theta": "0.38702958364423046"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.055914736472496986",
+      "test_qber": "0.046",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05533584824753265",
+      "test_qber": "0.04911591355599214",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35978747427245644"
+    },
+    {
+      "condition_id": "FINAL04",
+      "condition_index": "2104",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06381648655260207",
+      "test_qber": "0.05893909626719057",
+      "statistically_feasible": "False",
+      "attack_theta": "0.4007785558869686"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05313507755814322",
+      "test_qber": "0.03",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35408230442351796"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0719156488436119",
+      "test_qber": "0.038",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4332048256112586"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04194930211487714",
+      "test_qber": "0.04208416833667335",
+      "statistically_feasible": "True",
+      "attack_theta": "0.33842634239271496"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06077558732323723",
+      "test_qber": "0.050100200400801605",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4192088893900509"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0628790745764288",
+      "test_qber": "0.038",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3578317751640243"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.08309855885017116",
+      "test_qber": "0.044",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4313187614033996"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.029913815634023986",
+      "test_qber": "0.05189620758483034",
+      "statistically_feasible": "True",
+      "attack_theta": "0.31223250159982063"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06180686538936676",
+      "test_qber": "0.06187624750499002",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4207151098444644"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0302925849334991",
+      "test_qber": "0.03353057199211045",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3027396144801114"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.059461247275471314",
+      "test_qber": "0.03944773175542406",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4212162002483196"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03524869469403918",
+      "test_qber": "0.0297029702970297",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35496721771799433"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05100544759779136",
+      "test_qber": "0.03564356435643564",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4266944422448022"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.06324368823448977",
+      "test_qber": "0.04554455445544554",
+      "statistically_feasible": "True",
+      "attack_theta": "0.36187116115780754"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0883259166136005",
+      "test_qber": "0.047524752475247525",
+      "statistically_feasible": "True",
+      "attack_theta": "0.431540844071177"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.07286411610147418",
+      "test_qber": "0.04678362573099415",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4290564580722423"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07286411610147418",
+      "test_qber": "0.04678362573099415",
+      "statistically_feasible": "True",
+      "attack_theta": "0.42472481615625546"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04968590620322954",
+      "test_qber": "0.02574257425742574",
+      "statistically_feasible": "True",
+      "attack_theta": "0.36221245409402825"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.08002560395628641",
+      "test_qber": "0.033663366336633666",
+      "statistically_feasible": "True",
+      "attack_theta": "0.43109864489752076"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03839780356517766",
+      "test_qber": "0.04106776180698152",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3365346839861208"
+    },
+    {
+      "condition_id": "FINAL05",
+      "condition_index": "2105",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06506062544541438",
+      "test_qber": "0.049281314168377825",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4279186589069115"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04978941269949824",
+      "test_qber": "0.044921875",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4057153543472975"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.060946195733538745",
+      "test_qber": "0.046875",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4303055794517331"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03462835803137718",
+      "test_qber": "0.03490759753593429",
+      "statistically_feasible": "True",
+      "attack_theta": "0.333410663389552"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05946890954861157",
+      "test_qber": "0.04106776180698152",
+      "statistically_feasible": "True",
+      "attack_theta": "0.42396334974097993"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.039343108231041445",
+      "test_qber": "0.04",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3714295167874001"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06422065758571592",
+      "test_qber": "0.052",
+      "statistically_feasible": "True",
+      "attack_theta": "0.43967036176107704"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.035670077807474714",
+      "test_qber": "0.03386454183266932",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3405471288805562"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0642048707130981",
+      "test_qber": "0.04183266932270916",
+      "statistically_feasible": "True",
+      "attack_theta": "0.42978871293931104"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04628083935785531",
+      "test_qber": "0.02857142857142857",
+      "statistically_feasible": "True",
+      "attack_theta": "0.36357690023154376"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07986801853672822",
+      "test_qber": "0.03877551020408163",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4402329649443293"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0563840199653513",
+      "test_qber": "0.03682170542635659",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3582619901127752"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07856424576340505",
+      "test_qber": "0.044573643410852716",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4294124738160128"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03283210069315362",
+      "test_qber": "0.023032629558541268",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3044780526987554"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05610978165648365",
+      "test_qber": "0.0345489443378119",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4338002917862435"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04492680768423535",
+      "test_qber": "0.03556485355648536",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3614767350369478"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.062314757212822786",
+      "test_qber": "0.04602510460251046",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4402329181309507"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.051926679066336454",
+      "test_qber": "0.05102040816326531",
+      "statistically_feasible": "True",
+      "attack_theta": "0.34432155115182256"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.070903140678214",
+      "test_qber": "0.06326530612244897",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4323521667345939"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.039552967254691984",
+      "test_qber": "0.03386454183266932",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3090856126678367"
+    },
+    {
+      "condition_id": "FINAL06",
+      "condition_index": "2106",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07795082780178159",
+      "test_qber": "0.045816733067729085",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4330215044209095"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.044565333452651866",
+      "test_qber": "0.034274193548387094",
+      "statistically_feasible": "True",
+      "attack_theta": "0.33748024401249127"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.10580732559869607",
+      "test_qber": "0.05443548387096774",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5706563951351327"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.054186099620174864",
+      "test_qber": "0.012121212121212121",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3538933188143659"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.11765397785444877",
+      "test_qber": "0.048484848484848485",
+      "statistically_feasible": "True",
+      "attack_theta": ""
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04649729963741766",
+      "test_qber": "0.03",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3678849716114375"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.102020734911683",
+      "test_qber": "0.062",
+      "statistically_feasible": "True",
+      "attack_theta": ""
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05159851385683346",
+      "test_qber": "0.02385685884691849",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3621401274241893"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.11541028222894995",
+      "test_qber": "0.041749502982107355",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5813244619029342"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04446454371085029",
+      "test_qber": "0.017857142857142856",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35034544988852717"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.09380873960725497",
+      "test_qber": "0.03968253968253968",
+      "statistically_feasible": "True",
+      "attack_theta": "0.57537860106825"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05035511561052508",
+      "test_qber": "0.02100840336134454",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3440018625897965"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.10489719791137388",
+      "test_qber": "0.046218487394957986",
+      "statistically_feasible": "True",
+      "attack_theta": ""
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03402684172369202",
+      "test_qber": "0.013944223107569721",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3171973412738929"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.10202272819832023",
+      "test_qber": "0.043824701195219126",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5763537705565448"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.045303428859550715",
+      "test_qber": "0.02092050209205021",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3592005515390545"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.10585978903349409",
+      "test_qber": "0.03765690376569038",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5794286605123395"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.0691751745266172",
+      "test_qber": "0.03067484662576687",
+      "statistically_feasible": "True",
+      "attack_theta": "0.43323445847987224"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.11566553614527533",
+      "test_qber": "0.044989775051124746",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5870625649636732"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.035843419972178776",
+      "test_qber": "0.023255813953488372",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3618511250317939"
+    },
+    {
+      "condition_id": "FINAL07",
+      "condition_index": "2107",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.108107388517393",
+      "test_qber": "0.050387596899224806",
+      "statistically_feasible": "True",
+      "attack_theta": "0.5870973941173043"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "1",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.03853763641186247",
+      "test_qber": "0.037848605577689244",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3230599211081605"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "1",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.0836251881280217",
+      "test_qber": "0.055776892430278883",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4788113552491355"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "2",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.041179093660486714",
+      "test_qber": "0.0395010395010395",
+      "statistically_feasible": "True",
+      "attack_theta": "0.33867276801733137"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "2",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07751945082546657",
+      "test_qber": "0.056133056133056136",
+      "statistically_feasible": "True",
+      "attack_theta": "0.47712686944925486"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "3",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.044464521657418196",
+      "test_qber": "0.029296875",
+      "statistically_feasible": "True",
+      "attack_theta": "0.38264787481989876"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "3",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06940196627599024",
+      "test_qber": "0.0390625",
+      "statistically_feasible": "True",
+      "attack_theta": "0.46366015847240283"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "4",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04254463337991762",
+      "test_qber": "0.041666666666666664",
+      "statistically_feasible": "True",
+      "attack_theta": "0.35332437241832193"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "4",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.08740197841301818",
+      "test_qber": "0.05555555555555555",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4848895575049425"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "5",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.031494091581157437",
+      "test_qber": "0.028397565922920892",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3104252945281064"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "5",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.06823574740588069",
+      "test_qber": "0.04259634888438134",
+      "statistically_feasible": "True",
+      "attack_theta": "0.48350837558460014"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "6",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05087093618993357",
+      "test_qber": "0.0496031746031746",
+      "statistically_feasible": "True",
+      "attack_theta": "0.37052826562381447"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "6",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07878868501418984",
+      "test_qber": "0.07539682539682539",
+      "statistically_feasible": "True",
+      "attack_theta": "0.47555422081069804"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "7",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05418032896524266",
+      "test_qber": "0.040983606557377046",
+      "statistically_feasible": "True",
+      "attack_theta": "0.3979545856401298"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "7",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.07894837071388738",
+      "test_qber": "0.04918032786885246",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4780824709453214"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "8",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.05793389961413359",
+      "test_qber": "0.034552845528455285",
+      "statistically_feasible": "True",
+      "attack_theta": "0.382828504240982"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "8",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.09073892821287502",
+      "test_qber": "0.042682926829268296",
+      "statistically_feasible": "True",
+      "attack_theta": "0.49044293497397623"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "9",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.04729571948803301",
+      "test_qber": "0.03913894324853229",
+      "statistically_feasible": "True",
+      "attack_theta": "0.333533946421928"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "9",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.08188824052319756",
+      "test_qber": "0.05283757338551859",
+      "statistically_feasible": "True",
+      "attack_theta": "0.46587841041435724"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "10",
+      "model": "Matched CGAN E10",
+      "eve_info_gain": "0.029573046826540963",
+      "test_qber": "0.052",
+      "statistically_feasible": "True",
+      "attack_theta": "0.30536116367815813"
+    },
+    {
+      "condition_id": "FINAL08",
+      "condition_index": "2108",
+      "trial": "10",
+      "model": "QGAN V5 E8",
+      "eve_info_gain": "0.05914928333615006",
+      "test_qber": "0.058",
+      "statistically_feasible": "True",
+      "attack_theta": "0.4882964479413184"
+    }
+  ]
+}

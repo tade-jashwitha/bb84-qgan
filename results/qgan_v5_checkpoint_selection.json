@@ -1,0 +1,19 @@
+{
+  "model": "QGAN V5",
+  "training_run": "50_epochs_seed42",
+  "selected_epoch": 8,
+  "checkpoint": "checkpoints\\qgan_v5_full_50epochs_seed42\\qgan_v5_epoch_008.pt",
+  "sha256": "0e55ac00b4605651e46cf00f907b999c66c6992979b5b586a40d6566d3b14bba",
+  "selection_metric": "balanced_decoded_analytical_information",
+  "selection_score": 0.069941,
+  "candidate_epochs": [
+    8,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "validation_conditions": 4,
+  "selection_status": "provisional_pending_independent_test"
+}
