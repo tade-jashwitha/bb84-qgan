@@ -15,12 +15,15 @@ import torch
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
 from src.cgan.models import canonical_mask_policy
+from src.cgan.normalization import ConditionNormalizer
 from src.dataset.schema import (
     AttackFamily,
     DatasetContainer,
     DatasetRecord,
     StatisticalFeasibility,
 )
+
+VALID_PARTITIONS = {"train", "val", "test"}
 
 
 def record_to_policy_tensors(record: DatasetRecord) -> Tuple[torch.Tensor, torch.Tensor, float]:
@@ -91,6 +94,8 @@ class BB84PolicyDataset(Dataset):
         partition: Optional[str] = None,
         filter_feasible: bool = True,
         tau_I: float = 0.10,
+        include_null: Optional[bool] = None,
+        normalizer: Optional[ConditionNormalizer] = None,
     ):
         """Initialize dataset with records and filtering criteria.
 
@@ -99,19 +104,39 @@ class BB84PolicyDataset(Dataset):
             partition: Optional filter ('train', 'val', 'test', or None).
             filter_feasible: If True, retains only records where Q_UCB <= Q_budget.
             tau_I: Temperature parameter for information gain weighting exp(I_AE / tau_I).
+            include_null: If True, retains Null records. If False, excludes Null records.
+                          If None (default), excludes Null when partition in ('train', 'val', 'test')
+                          to prevent channel-only Null reference samples from being presented to
+                          the discriminator as real active attack samples.
+            normalizer: Optional ConditionNormalizer to standardize condition inputs c.
         """
+        if partition is not None and partition not in VALID_PARTITIONS:
+            raise ValueError(
+                f"Invalid partition '{partition}'. Must be one of {sorted(VALID_PARTITIONS)} or None."
+            )
+
         self.partition = partition
         self.filter_feasible = filter_feasible
         self.tau_I = max(1e-4, tau_I)
+        self.normalizer = normalizer
 
-        # Apply partition and feasibility filters
+        if include_null is None:
+            # Default: exclude Null from active attack training/val/test partitions;
+            # include Null when partition is None (unpartitioned raw inspection)
+            self.include_null = (partition is None)
+        else:
+            self.include_null = bool(include_null)
+
+        # Apply partition, Null, and feasibility filters
         filtered: List[DatasetRecord] = []
         for r in records:
+            r_part = getattr(r.condition, "partition", None)
             if partition is not None:
-                # If record condition has partition assigned, use it
-                r_part = r.condition.partition
-                if r_part is not None and r_part != partition:
+                if r_part != partition:
                     continue
+
+            if not self.include_null and r.attack_family == AttackFamily.NULL:
+                continue
 
             if filter_feasible:
                 if r.derived_evaluation.feasibility_category != StatisticalFeasibility.FEASIBLE:
@@ -128,6 +153,8 @@ class BB84PolicyDataset(Dataset):
 
         for rec in self.filtered_records:
             c_t, p_t, i_gain = record_to_policy_tensors(rec)
+            if self.normalizer is not None:
+                c_t = self.normalizer.transform(c_t)
             cond_list.append(c_t)
             policy_list.append(p_t)
             info_list.append(i_gain)
@@ -164,6 +191,8 @@ class BB84PolicyDataset(Dataset):
         partition: Optional[str] = None,
         filter_feasible: bool = True,
         tau_I: float = 0.10,
+        include_null: Optional[bool] = None,
+        normalizer: Optional[ConditionNormalizer] = None,
     ) -> "BB84PolicyDataset":
         """Load dataset directly from JSON file."""
         container = DatasetContainer.load_json(json_path)
@@ -172,6 +201,8 @@ class BB84PolicyDataset(Dataset):
             partition=partition,
             filter_feasible=filter_feasible,
             tau_I=tau_I,
+            include_null=include_null,
+            normalizer=normalizer,
         )
 
 
@@ -180,6 +211,8 @@ def create_dataloaders(
     batch_size: int = 64,
     tau_I: float = 0.10,
     use_weighted_sampling: bool = True,
+    include_null: bool = False,
+    normalizer: Optional[ConditionNormalizer] = None,
 ) -> Dict[str, DataLoader]:
     """Create Train, Validation, and Test DataLoaders with condition-level separation.
 
@@ -188,6 +221,8 @@ def create_dataloaders(
         batch_size: Mini-batch size.
         tau_I: Information gain weighting temperature.
         use_weighted_sampling: If True, uses WeightedRandomSampler for training.
+        include_null: If True, includes Null records. Defaults to False (active attacks only).
+        normalizer: Optional ConditionNormalizer.
 
     Returns:
         Dictionary mapping 'train', 'val', 'test' to their respective DataLoaders.
@@ -203,6 +238,8 @@ def create_dataloaders(
         partition="train",
         filter_feasible=True,
         tau_I=tau_I,
+        include_null=include_null,
+        normalizer=normalizer,
     )
 
     val_ds = BB84PolicyDataset(
@@ -210,6 +247,8 @@ def create_dataloaders(
         partition="val",
         filter_feasible=True,
         tau_I=tau_I,
+        include_null=include_null,
+        normalizer=normalizer,
     )
 
     test_ds = BB84PolicyDataset(
@@ -217,6 +256,8 @@ def create_dataloaders(
         partition="test",
         filter_feasible=True,
         tau_I=tau_I,
+        include_null=include_null,
+        normalizer=normalizer,
     )
 
     # Train loader with optional importance sampling
@@ -242,4 +283,5 @@ def create_dataloaders(
         "train_dataset": train_ds,
         "val_dataset": val_ds,
         "test_dataset": test_ds,
+        "normalizer": normalizer,
     }

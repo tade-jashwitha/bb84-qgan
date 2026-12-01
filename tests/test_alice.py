@@ -33,7 +33,7 @@ class TestAliceRandomGeneration(unittest.TestCase):
         """Verify generated bits are 1D array containing only 0 and 1."""
         n = 1000
         bits = generate_random_bits(n, rng=np.random.default_rng(42))
-        
+
         self.assertEqual(bits.shape, (n,))
         self.assertTrue(set(bits).issubset({0, 1}))
         # Statistical check: mean should be close to 0.5 for n=1000
@@ -44,7 +44,7 @@ class TestAliceRandomGeneration(unittest.TestCase):
         """Verify generated bases are 1D array containing only 'Z' and 'X'."""
         n = 1000
         bases = generate_random_bases(n, rng=np.random.default_rng(42))
-        
+
         self.assertEqual(bases.shape, (n,))
         self.assertTrue(set(bases).issubset({BASIS_Z, BASIS_X}))
         # Statistical check: proportion of Z should be close to 0.5
@@ -55,7 +55,7 @@ class TestAliceRandomGeneration(unittest.TestCase):
         """Verify identical outputs when using fixed RNG seeds."""
         rng1 = np.random.default_rng(12345)
         rng2 = np.random.default_rng(12345)
-        
+
         bits1 = generate_random_bits(100, rng1)
         bits2 = generate_random_bits(100, rng2)
         np.testing.assert_array_equal(bits1, bits2)
@@ -84,7 +84,7 @@ class TestAliceBB84StatePreparation(unittest.TestCase):
     def setUp(self):
         """Define analytical theoretical statevectors for comparison."""
         self.inv_sqrt2 = 1.0 / np.sqrt(2.0)
-        
+
         # Theoretical statevectors [c_0, c_1]^T
         self.theo_state_0 = np.array([1.0 + 0.0j, 0.0 + 0.0j], dtype=complex)
         self.theo_state_1 = np.array([0.0 + 0.0j, 1.0 + 0.0j], dtype=complex)
@@ -97,7 +97,7 @@ class TestAliceBB84StatePreparation(unittest.TestCase):
         """
         qc = prepare_bb84_state(bit=0, basis="Z")
         sv = Statevector(qc)
-        
+
         # 1. Exact numerical amplitude match
         np.testing.assert_allclose(sv.data, self.theo_state_0, atol=1e-12)
         # 2. Qiskit Statevector equivalence
@@ -113,7 +113,7 @@ class TestAliceBB84StatePreparation(unittest.TestCase):
         """
         qc = prepare_bb84_state(bit=1, basis="Z")
         sv = Statevector(qc)
-        
+
         # 1. Exact numerical amplitude match
         np.testing.assert_allclose(sv.data, self.theo_state_1, atol=1e-12)
         # 2. Qiskit Statevector equivalence
@@ -130,7 +130,7 @@ class TestAliceBB84StatePreparation(unittest.TestCase):
         """
         qc = prepare_bb84_state(bit=0, basis="X")
         sv = Statevector(qc)
-        
+
         # 1. Exact numerical amplitude match
         np.testing.assert_allclose(sv.data, self.theo_state_plus, atol=1e-12)
         # 2. Qiskit Statevector equivalence
@@ -151,7 +151,7 @@ class TestAliceBB84StatePreparation(unittest.TestCase):
         """
         qc = prepare_bb84_state(bit=1, basis="X")
         sv = Statevector(qc)
-        
+
         # 1. Exact numerical amplitude match
         np.testing.assert_allclose(sv.data, self.theo_state_minus, atol=1e-12)
         # 2. Qiskit Statevector equivalence
@@ -213,7 +213,7 @@ class TestAliceClassAndBatch(unittest.TestCase):
         bits = [0, 1, 0, 1]
         bases = ["Z", "Z", "X", "X"]
         circuits = prepare_bb84_circuits(bits, bases)
-        
+
         self.assertEqual(len(circuits), 4)
         expected_states = [
             np.array([1.0, 0.0], dtype=complex),
@@ -221,7 +221,7 @@ class TestAliceClassAndBatch(unittest.TestCase):
             np.array([1.0 / np.sqrt(2), 1.0 / np.sqrt(2)], dtype=complex),
             np.array([1.0 / np.sqrt(2), -1.0 / np.sqrt(2)], dtype=complex),
         ]
-        
+
         for qc, exp in zip(circuits, expected_states):
             sv = Statevector(qc)
             np.testing.assert_allclose(sv.data, exp, atol=1e-12)
@@ -235,7 +235,7 @@ class TestAliceClassAndBatch(unittest.TestCase):
         """Verify Alice class initialization, generation, and circuit preparation."""
         alice = Alice(seed=999)
         circuits = alice.prepare_pulses(n=50)
-        
+
         self.assertEqual(len(circuits), 50)
         self.assertIsNotNone(alice.bits)
         self.assertIsNotNone(alice.bases)

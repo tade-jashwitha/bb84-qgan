@@ -1,0 +1,3 @@
+# Frontend-only dependencies. The NumPy research core has its own requirements.
+streamlit>=1.50,<2.0
+matplotlib>=3.8,<4.0

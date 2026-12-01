@@ -38,10 +38,10 @@ def generate_random_bits(n: int, rng: Optional[np.random.Generator] = None) -> n
     """
     if not isinstance(n, (int, np.integer)) or n <= 0:
         raise ValueError(f"Number of bits n must be a positive integer, got: {n}")
-    
+
     if rng is None:
         rng = np.random.default_rng()
-    
+
     return rng.integers(0, 2, size=n, dtype=np.int8)
 
 
@@ -60,10 +60,10 @@ def generate_random_bases(n: int, rng: Optional[np.random.Generator] = None) -> 
     """
     if not isinstance(n, (int, np.integer)) or n <= 0:
         raise ValueError(f"Number of bases n must be a positive integer, got: {n}")
-    
+
     if rng is None:
         rng = np.random.default_rng()
-    
+
     # 0 maps to BASIS_Z ('Z'), 1 maps to BASIS_X ('X')
     basis_indices = rng.integers(0, 2, size=n, dtype=np.int8)
     basis_lookup = np.array([BASIS_Z, BASIS_X], dtype="<U1")
@@ -96,14 +96,14 @@ def prepare_bb84_state(bit: int, basis: str) -> QuantumCircuit:
     """
     if bit not in VALID_BITS:
         raise ValueError(f"Invalid bit value: {bit}. Must be 0 or 1.")
-    
+
     basis_normalized = str(basis).strip().upper()
     if basis_normalized not in VALID_BASES:
         raise ValueError(f"Invalid basis: '{basis}'. Must be '{BASIS_Z}' or '{BASIS_X}'.")
-    
+
     circuit_name = f"bb84_state_{bit}_{basis_normalized}"
     qc = QuantumCircuit(1, name=circuit_name)
-    
+
     if basis_normalized == BASIS_Z:
         if bit == 1:
             qc.x(0)
@@ -115,7 +115,7 @@ def prepare_bb84_state(bit: int, basis: str) -> QuantumCircuit:
             # |-> = H|1> = H X|0> = (|0> - |1>) / sqrt(2)
             qc.x(0)
             qc.h(0)
-            
+
     return qc
 
 
@@ -139,7 +139,7 @@ def prepare_bb84_circuits(
         raise ValueError(
             f"Length mismatch: bits length is {len(bits)}, but bases length is {len(bases)}."
         )
-    
+
     return [prepare_bb84_state(b, basis) for b, basis in zip(bits, bases)]
 
 
@@ -215,10 +215,10 @@ class Alice:
         if n is not None:
             self.generate_bits(n)
             self.generate_bases(n)
-        
+
         if self.bits is None or self.bases is None:
             raise ValueError(
                 "Bits and bases must be generated before preparing pulses. Provide n."
             )
-            
+
         return prepare_bb84_circuits(self.bits, self.bases)

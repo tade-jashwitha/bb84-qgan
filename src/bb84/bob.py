@@ -556,4 +556,3 @@ class Bob:
             alice_sifted_bits=alice_sifted_bits,
             bob_sifted_bits=self.sifted_bits,
         )
-

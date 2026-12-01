@@ -1,0 +1,60 @@
+{
+  "experiment": "Final paired BB84 comparison",
+  "model_names": [
+    "Matched CGAN E10",
+    "QGAN V5 E8"
+  ],
+  "conditions": [
+    {
+      "condition_id": "FINAL01",
+      "p_depol": 0.014,
+      "q_budget": 0.0587,
+      "gamma_noise_hat": 0.0073
+    },
+    {
+      "condition_id": "FINAL02",
+      "p_depol": 0.022,
+      "q_budget": 0.0643,
+      "gamma_noise_hat": 0.0112
+    },
+    {
+      "condition_id": "FINAL03",
+      "p_depol": 0.031,
+      "q_budget": 0.0717,
+      "gamma_noise_hat": 0.0158
+    },
+    {
+      "condition_id": "FINAL04",
+      "p_depol": 0.039,
+      "q_budget": 0.0783,
+      "gamma_noise_hat": 0.0196
+    },
+    {
+      "condition_id": "FINAL05",
+      "p_depol": 0.047,
+      "q_budget": 0.0867,
+      "gamma_noise_hat": 0.0238
+    },
+    {
+      "condition_id": "FINAL06",
+      "p_depol": 0.053,
+      "q_budget": 0.0933,
+      "gamma_noise_hat": 0.0269
+    },
+    {
+      "condition_id": "FINAL07",
+      "p_depol": 0.019,
+      "q_budget": 0.1017,
+      "gamma_noise_hat": 0.0098
+    },
+    {
+      "condition_id": "FINAL08",
+      "p_depol": 0.057,
+      "q_budget": 0.1063,
+      "gamma_noise_hat": 0.0288
+    }
+  ],
+  "trials_per_condition": 10,
+  "signals_per_trial": 2000,
+  "selection_rule": "Models fixed before evaluation"
+}

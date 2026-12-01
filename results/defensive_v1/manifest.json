@@ -1,0 +1,64 @@
+{
+  "base_seeds": [
+    1729,
+    2603,
+    3911
+  ],
+  "config_sha256": "08fdd8f03db29e05e87a24cd941c0a4850840db36c711140172842745834fd45",
+  "dataset_version": "1.0.0",
+  "feature_names": [
+    "transmitted_count",
+    "sifted_count",
+    "error_count",
+    "observed_qber",
+    "z_sifted_count",
+    "z_error_count",
+    "z_observed_qber",
+    "z_wilson_lcb",
+    "z_wilson_ucb",
+    "x_sifted_count",
+    "x_error_count",
+    "x_observed_qber",
+    "x_wilson_lcb",
+    "x_wilson_ucb",
+    "wilson_lcb",
+    "wilson_ucb"
+  ],
+  "generator_sha256": "e9d163edb8bef79bb66956f0c5342f2bdd8aa74961814b7282149bad6b0fe77c",
+  "generator_version": "phase11.1",
+  "n_signals": [
+    512,
+    2048,
+    4096
+  ],
+  "noise_models_sha256": "f301d830272e1d466d0fb4b8e52cda895d6e4b237d2356887fb39d152548340d",
+  "numpy_version": "2.4.6",
+  "partition_rule": "deterministic whole scenario groups; first 12 train, next 3 validation, next 3 test, final 2 held-out channel-condition groups per category",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9",
+  "quality": {
+    "cross_partition_feature_vectors": 0,
+    "duplicate_feature_vectors": 1,
+    "groups_by_partition": {
+      "heldout_distribution": 12,
+      "test": 18,
+      "train": 72,
+      "validation": 18
+    },
+    "records": 360,
+    "unique_features": 359,
+    "unique_ids": 360,
+    "unique_simulation_seeds": 360
+  },
+  "quantum_engine_sha256": "586281c3cd814a292d610c79c8f8a36661e20990750f2e530f2decf4de9b1bea",
+  "records_file": "defensive_dataset_v1.jsonl",
+  "records_sha256": "bc87d99433362ae83d2ad8494725b02562ae8be81596f63e465cf67e1aef23b7",
+  "rng_algorithm": "NumPy PCG64 via SeedSequence.spawn; protocol engine streams Alice, Bob, quantum outcome, Eve",
+  "rng_stream_names": [
+    "scenario_replicate_root",
+    "sample_size_selection",
+    "protocol_seed_then_alice_bob_quantum_eve"
+  ],
+  "source_git_commit": "a7b2011bd0c8a20e1c6fd64367791c7f3e5c0cfd",
+  "target": "ground_truth_expected_qber"
+}

@@ -1,0 +1,1196 @@
+{
+  "dataset_manifest": {
+    "base_seeds": [
+      1729,
+      2603,
+      3911
+    ],
+    "config_sha256": "08fdd8f03db29e05e87a24cd941c0a4850840db36c711140172842745834fd45",
+    "dataset_version": "1.0.0",
+    "feature_names": [
+      "transmitted_count",
+      "sifted_count",
+      "error_count",
+      "observed_qber",
+      "z_sifted_count",
+      "z_error_count",
+      "z_observed_qber",
+      "z_wilson_lcb",
+      "z_wilson_ucb",
+      "x_sifted_count",
+      "x_error_count",
+      "x_observed_qber",
+      "x_wilson_lcb",
+      "x_wilson_ucb",
+      "wilson_lcb",
+      "wilson_ucb"
+    ],
+    "generator_sha256": "e9d163edb8bef79bb66956f0c5342f2bdd8aa74961814b7282149bad6b0fe77c",
+    "generator_version": "phase11.1",
+    "n_signals": [
+      512,
+      2048,
+      4096
+    ],
+    "noise_models_sha256": "f301d830272e1d466d0fb4b8e52cda895d6e4b237d2356887fb39d152548340d",
+    "numpy_version": "2.4.6",
+    "partition_rule": "deterministic whole scenario groups; first 12 train, next 3 validation, next 3 test, final 2 held-out channel-condition groups per category",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9",
+    "quality": {
+      "cross_partition_feature_vectors": 0,
+      "duplicate_feature_vectors": 1,
+      "groups_by_partition": {
+        "heldout_distribution": 12,
+        "test": 18,
+        "train": 72,
+        "validation": 18
+      },
+      "records": 360,
+      "unique_features": 359,
+      "unique_ids": 360,
+      "unique_simulation_seeds": 360
+    },
+    "quantum_engine_sha256": "586281c3cd814a292d610c79c8f8a36661e20990750f2e530f2decf4de9b1bea",
+    "records_file": "defensive_dataset_v1.jsonl",
+    "records_sha256": "bc87d99433362ae83d2ad8494725b02562ae8be81596f63e465cf67e1aef23b7",
+    "rng_algorithm": "NumPy PCG64 via SeedSequence.spawn; protocol engine streams Alice, Bob, quantum outcome, Eve",
+    "rng_stream_names": [
+      "scenario_replicate_root",
+      "sample_size_selection",
+      "protocol_seed_then_alice_bob_quantum_eve"
+    ],
+    "source_git_commit": "a7b2011bd0c8a20e1c6fd64367791c7f3e5c0cfd",
+    "target": "ground_truth_expected_qber"
+  },
+  "dataset_quality": {
+    "cross_partition_feature_vectors": 0,
+    "duplicate_feature_vectors": 1,
+    "groups_by_partition": {
+      "heldout_distribution": 12,
+      "test": 18,
+      "train": 72,
+      "validation": 18
+    },
+    "records": 360,
+    "unique_features": 359,
+    "unique_ids": 360,
+    "unique_simulation_seeds": 360
+  },
+  "dataset_version": "1.0.0",
+  "evaluation_protocol": "predeclared group split; train-only scaling; MLP width=8, Adam lr=.006, validation-selected epochs in {150,400,900}; three fixed optimizer seeds; test opened after model selection; held-out channel-condition groups are disjoint configurations within the designed parameter support",
+  "fit_seconds_total": 1.8380643000127748,
+  "generation_seconds": 0.0,
+  "numpy_version": "2.4.6",
+  "partition_records": {
+    "heldout_distribution": 36,
+    "test": 54,
+    "train": 216,
+    "validation": 54
+  },
+  "python_version": "3.11.9",
+  "results": {
+    "constant_prior": {
+      "generalization_mae_gap_test_minus_train": 0.04179584547586676,
+      "parameter_count": 0,
+      "partitions": {
+        "heldout_distribution": {
+          "inference_seconds": 0.00039650000690016896,
+          "metrics": {
+            "bias": -0.020383839272761144,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.037751671011251375,
+              0.12649431457969734
+            ],
+            "mae": 0.07452710789873912,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.1084680167995929,
+            "signed_error_quantiles": {
+              "max": 0.05151678671866415,
+              "median": 0.033634131000680204,
+              "min": -0.2527067103364034,
+              "p05": -0.2527067103364034,
+              "p25": -0.030952210899302234,
+              "p75": 0.04357352413888205,
+              "p95": 0.05151678671866415
+            }
+          }
+        },
+        "test": {
+          "inference_seconds": 0.00044040000648237765,
+          "metrics": {
+            "bias": -0.06096307400189552,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.05510225745853154,
+              0.11390692126831231
+            ],
+            "mae": 0.08155830855163798,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.10606119869486612,
+            "signed_error_quantiles": {
+              "max": 0.05151678671866415,
+              "median": -0.049643781810323376,
+              "min": -0.2277480526142981,
+              "p05": -0.2215310001163642,
+              "p25": -0.10955281375431973,
+              "p75": 0.010279165439617537,
+              "p95": 0.05151678671866415
+            }
+          }
+        },
+        "train": {
+          "inference_seconds": 0.0016781000012997538,
+          "metrics": {
+            "bias": 2.05596856412066e-18,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.032426357878354586,
+              0.04772619354295988
+            ],
+            "mae": 0.03976246307577122,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.051729338494501,
+            "signed_error_quantiles": {
+              "max": 0.05151678671866415,
+              "median": 0.015152235725910713,
+              "min": -0.16305890089175734,
+              "p05": -0.12317739888857777,
+              "p25": -0.019493129520726384,
+              "p75": 0.03907702709811309,
+              "p95": 0.05151678671866415
+            }
+          }
+        },
+        "validation": {
+          "inference_seconds": 0.0004413999995449558,
+          "metrics": {
+            "bias": -0.04490314856125023,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.04499060087908968,
+              0.09611798406949693
+            ],
+            "mae": 0.06798746558765228,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.08906528323037396,
+            "signed_error_quantiles": {
+              "max": 0.05151678671866415,
+              "median": -0.032492546499267805,
+              "min": -0.1976678864527892,
+              "p05": -0.1905186371645424,
+              "p25": -0.08657050349372349,
+              "p75": 0.017745387260562177,
+              "p95": 0.05151678671866415
+            }
+          }
+        }
+      },
+      "train_seconds": 0.0
+    },
+    "empirical_observed_qber": {
+      "generalization_mae_gap_test_minus_train": 3.444128368485129e-05,
+      "parameter_count": 0,
+      "partitions": {
+        "heldout_distribution": {
+          "inference_seconds": 0.0003192000003764406,
+          "metrics": {
+            "bias": 0.0023629573421001917,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.00253142114483286,
+              0.008495451096969038
+            ],
+            "mae": 0.005500713827540144,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.008948067358402655,
+            "signed_error_quantiles": {
+              "max": 0.032157931827610814,
+              "median": 0.0,
+              "min": -0.020065081213483438,
+              "p05": -0.008282714495632643,
+              "p25": -0.000830376798049827,
+              "p75": 0.0048356987091998285,
+              "p95": 0.015306773951857932
+            }
+          }
+        },
+        "test": {
+          "inference_seconds": 0.00038050000148359686,
+          "metrics": {
+            "bias": 0.0006919526192798527,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.003639580211183089,
+              0.008611412822051759
+            ],
+            "mae": 0.006047825350910546,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.009986950546294905,
+            "signed_error_quantiles": {
+              "max": 0.03495373235243261,
+              "median": 0.0005118704064845866,
+              "min": -0.039849396913638035,
+              "p05": -0.013316313360189673,
+              "p25": -0.0012036151115186258,
+              "p75": 0.0036260922271345135,
+              "p95": 0.01390927264378579
+            }
+          }
+        },
+        "train": {
+          "inference_seconds": 0.0021569999953499064,
+          "metrics": {
+            "bias": -0.0006287099900050482,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.004792305583459502,
+              0.007187793023293347
+            ],
+            "mae": 0.006013384067225695,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.009491392490178293,
+            "signed_error_quantiles": {
+              "max": 0.03766102674797042,
+              "median": 0.0,
+              "min": -0.030320929677016384,
+              "p05": -0.015631622690226294,
+              "p25": -0.004009081076356858,
+              "p75": 0.0024808571494162037,
+              "p95": 0.015247628952325985
+            }
+          }
+        },
+        "validation": {
+          "inference_seconds": 0.0005940999981248751,
+          "metrics": {
+            "bias": -0.0007190774101682872,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.0040650575790046875,
+              0.010692985571736913
+            ],
+            "mae": 0.0071697165246895666,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.0122494672036691,
+            "signed_error_quantiles": {
+              "max": 0.025325473284217914,
+              "median": 0.0,
+              "min": -0.049184673171453364,
+              "p05": -0.016717814515111125,
+              "p25": -0.003482625048897677,
+              "p75": 0.003146289191027229,
+              "p95": 0.02256450934613131
+            }
+          }
+        }
+      },
+      "train_seconds": 0.0
+    },
+    "linear_ridge": {
+      "generalization_mae_gap_test_minus_train": 0.0010201140813692654,
+      "parameter_count": 17,
+      "partitions": {
+        "heldout_distribution": {
+          "inference_seconds": 0.0004115999909117818,
+          "metrics": {
+            "bias": 0.0022104462690649205,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.0038201534587079845,
+              0.008404621875180004
+            ],
+            "mae": 0.006040110523983282,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.008957796917911303,
+            "signed_error_quantiles": {
+              "max": 0.02633647150285494,
+              "median": 0.0022918006220896125,
+              "min": -0.03034975310067206,
+              "p05": -0.009738381802283709,
+              "p25": 6.796467983456777e-05,
+              "p75": 0.006199612759638272,
+              "p95": 0.012318961245457876
+            }
+          }
+        },
+        "test": {
+          "inference_seconds": 0.0005024999991292134,
+          "metrics": {
+            "bias": -0.000610845361452912,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.005137613470617778,
+              0.009103988419718725
+            ],
+            "mae": 0.007043853729010395,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.010704805102994005,
+            "signed_error_quantiles": {
+              "max": 0.03239948687440643,
+              "median": 0.0007748436372784669,
+              "min": -0.048613629111059514,
+              "p05": -0.014307036618024667,
+              "p25": -0.004934154348604641,
+              "p75": 0.005955233038885267,
+              "p95": 0.009507708651630335
+            }
+          }
+        },
+        "train": {
+          "inference_seconds": 0.0015477999986615032,
+          "metrics": {
+            "bias": -1.096088240746827e-16,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.004947072272659539,
+              0.007090338672734207
+            ],
+            "mae": 0.006023739647641129,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.008801184217897023,
+            "signed_error_quantiles": {
+              "max": 0.025086560663046376,
+              "median": 0.0007710479202190611,
+              "min": -0.03450270896767596,
+              "p05": -0.016245137480082408,
+              "p25": -0.0036786548062150773,
+              "p75": 0.004168071704357823,
+              "p95": 0.011092866598298716
+            }
+          }
+        },
+        "validation": {
+          "inference_seconds": 0.0006371999916154891,
+          "metrics": {
+            "bias": -0.0026094183278642566,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.005680494056125627,
+              0.014113426315998835
+            ],
+            "mae": 0.009496071593789972,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.014962576827425345,
+            "signed_error_quantiles": {
+              "max": 0.01960213700503785,
+              "median": -0.00022549098427169026,
+              "min": -0.06299390167750124,
+              "p05": -0.03040016601337434,
+              "p25": -0.005640958484863744,
+              "p75": 0.007264935857752107,
+              "p95": 0.015977095751482845
+            }
+          }
+        }
+      },
+      "train_seconds": 0.0633903999987524
+    },
+    "mlp": {
+      "generalization_mae_gap_test_minus_train_mean": 0.02755565856947456,
+      "parameter_count": 145,
+      "replicate_results": [
+        {
+          "inference_seconds": 0.0013119999930495396,
+          "metrics": {
+            "bias": 0.0020724187331400915,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.012282538720531588,
+              0.01783525753062903
+            ],
+            "mae": 0.014942060766940954,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.02230237947335941,
+            "signed_error_quantiles": {
+              "max": 0.11132788537371746,
+              "median": 0.00045271360842966124,
+              "min": -0.08479702797502842,
+              "p05": -0.031040588084580198,
+              "p25": -0.008664190200455155,
+              "p75": 0.011132189548319526,
+              "p95": 0.03585827173037029
+            }
+          },
+          "partition": "train",
+          "seed": 11
+        },
+        {
+          "inference_seconds": 0.0006235000037122518,
+          "metrics": {
+            "bias": -0.01771005519969549,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.01569715735632662,
+              0.058452736022080815
+            ],
+            "mae": 0.03414984878079906,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.07064759623363898,
+            "signed_error_quantiles": {
+              "max": 0.10147103976558175,
+              "median": 0.0,
+              "min": -0.24918467317145337,
+              "p05": -0.23069316474435514,
+              "p25": -0.019895578390849468,
+              "p75": 0.004519839855154754,
+              "p95": 0.043237060254344255
+            }
+          },
+          "partition": "validation",
+          "seed": 11
+        },
+        {
+          "inference_seconds": 0.0006326000002445653,
+          "metrics": {
+            "bias": -0.015637359056906695,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.021765612073517935,
+              0.08449756421023878
+            ],
+            "mae": 0.049159460830999625,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.09163055988917407,
+            "signed_error_quantiles": {
+              "max": 0.2007160396494076,
+              "median": 0.0,
+              "min": -0.27926483933296226,
+              "p05": -0.2631878427589515,
+              "p25": -0.02336949717285745,
+              "p75": 0.016705251434925957,
+              "p95": 0.07734772941719427
+            }
+          },
+          "partition": "test",
+          "seed": 11
+        },
+        {
+          "inference_seconds": 0.0005543000006582588,
+          "metrics": {
+            "bias": -0.020580995177785236,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.01165388357341614,
+              0.10102893901554792
+            ],
+            "mae": 0.04913661520679341,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.10431134997495864,
+            "signed_error_quantiles": {
+              "max": 0.10652021262490435,
+              "median": 0.007085895335153349,
+              "min": -0.30422349705506757,
+              "p05": -0.2999245176560395,
+              "p25": -0.000507871266681996,
+              "p75": 0.013560513492207346,
+              "p95": 0.07154516950911756
+            }
+          },
+          "partition": "heldout_distribution",
+          "seed": 11
+        },
+        {
+          "inference_seconds": 0.0018261000077473,
+          "metrics": {
+            "bias": 0.0028118845982526724,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.015674328017588515,
+              0.021649268437538154
+            ],
+            "mae": 0.018715315175937653,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.027105491184141826,
+            "signed_error_quantiles": {
+              "max": 0.10425921870236088,
+              "median": 5.015892364019017e-05,
+              "min": -0.09424574629221827,
+              "p05": -0.031442333197402056,
+              "p25": -0.01142352836057809,
+              "p75": 0.014123298519235855,
+              "p95": 0.055600216358239654
+            }
+          },
+          "partition": "train",
+          "seed": 29
+        },
+        {
+          "inference_seconds": 0.0006015999970259145,
+          "metrics": {
+            "bias": 0.013944466647669249,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.029548890263871534,
+              0.0649209131543091
+            ],
+            "mae": 0.04566144616115733,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.07029672742364514,
+            "signed_error_quantiles": {
+              "max": 0.24930805418775964,
+              "median": 0.0,
+              "min": -0.14582839216466803,
+              "p05": -0.06521576749185631,
+              "p25": -0.02268032244993539,
+              "p75": 0.04352122760757825,
+              "p95": 0.14459057972147507
+            }
+          },
+          "partition": "validation",
+          "seed": 29
+        },
+        {
+          "inference_seconds": 0.000676199997542426,
+          "metrics": {
+            "bias": -0.00652303624293062,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.033384422216954555,
+              0.06399819065133174
+            ],
+            "mae": 0.0481502412372079,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.067962687025814,
+            "signed_error_quantiles": {
+              "max": 0.10337042895372894,
+              "median": 0.0035350792269879944,
+              "min": -0.24165682691620638,
+              "p05": -0.1161278244539548,
+              "p25": -0.029174546212781788,
+              "p75": 0.03990474449194882,
+              "p95": 0.08355307508758666
+            }
+          },
+          "partition": "test",
+          "seed": 29
+        },
+        {
+          "inference_seconds": 0.0005197999998927116,
+          "metrics": {
+            "bias": 0.009360994881269222,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.013561562697613265,
+              0.06409790419861355
+            ],
+            "mae": 0.03657889623370043,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.0664605402218304,
+            "signed_error_quantiles": {
+              "max": 0.2171774340237883,
+              "median": 0.0,
+              "min": -0.16460385724488596,
+              "p05": -0.0627257587941908,
+              "p25": -0.013405613573277722,
+              "p75": 0.014116068027723796,
+              "p95": 0.1760109481318747
+            }
+          },
+          "partition": "heldout_distribution",
+          "seed": 29
+        },
+        {
+          "inference_seconds": 0.0019153000030200928,
+          "metrics": {
+            "bias": 0.0009382243563895486,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 63,
+                "empirical_interval_coverage": 0.9365079365079365,
+                "mean_interval_width": 0.022146511161452633
+              },
+              "4096": {
+                "count": 81,
+                "empirical_interval_coverage": 0.9629629629629629,
+                "mean_interval_width": 0.015082640970069535
+              },
+              "512": {
+                "count": 72,
+                "empirical_interval_coverage": 0.9722222222222222,
+                "mean_interval_width": 0.05140578157205005
+              }
+            },
+            "count": 216,
+            "direct_observation_mae": 0.006013384067225695,
+            "empirical_wilson_coverage_of_ground_truth": 0.9583333333333334,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.010889371708619023,
+              0.014318546670735803
+            ],
+            "mae": 0.012596876397971133,
+            "mean_observed_wilson_width": 0.02925064997654978,
+            "number_of_scenario_groups": 72,
+            "rmse": 0.016923925883467823,
+            "signed_error_quantiles": {
+              "max": 0.05907648797009635,
+              "median": 0.0,
+              "min": -0.05363727864771145,
+              "p05": -0.026849075022292494,
+              "p25": -0.010023287640475113,
+              "p75": 0.010300231894385156,
+              "p95": 0.02890341816707586
+            }
+          },
+          "partition": "train",
+          "seed": 47
+        },
+        {
+          "inference_seconds": 0.000717700007953681,
+          "metrics": {
+            "bias": 0.0017623472862537183,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.034262958769526126
+              },
+              "4096": {
+                "count": 22,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02037082598978876
+              },
+              "512": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.06646501982451795
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.0071697165246895666,
+            "empirical_wilson_coverage_of_ground_truth": 1.0,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.013513360376608028,
+              0.026381221542569586
+            ],
+            "mae": 0.019530963497049657,
+            "mean_observed_wilson_width": 0.041126224713981814,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.028247794134542727,
+            "signed_error_quantiles": {
+              "max": 0.07052470247699458,
+              "median": 0.0011423012530625554,
+              "min": -0.07632861838498922,
+              "p05": -0.04765270093819031,
+              "p25": -0.008509839462374512,
+              "p75": 0.01416124098856062,
+              "p95": 0.04740830810929026
+            }
+          },
+          "partition": "validation",
+          "seed": 47
+        },
+        {
+          "inference_seconds": 0.0005550000059884042,
+          "metrics": {
+            "bias": 0.006754263207265331,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 19,
+                "empirical_interval_coverage": 0.9473684210526315,
+                "mean_interval_width": 0.033372812087288505
+              },
+              "4096": {
+                "count": 21,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.026353148363549024
+              },
+              "512": {
+                "count": 14,
+                "empirical_interval_coverage": 0.9285714285714286,
+                "mean_interval_width": 0.06062860160687089
+              }
+            },
+            "count": 54,
+            "direct_observation_mae": 0.006047825350910546,
+            "empirical_wilson_coverage_of_ground_truth": 0.9629629629629629,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.020702734717190953,
+              0.04287643167863176
+            ],
+            "mae": 0.03161152598106588,
+            "mean_observed_wilson_width": 0.03770925866276302,
+            "number_of_scenario_groups": 18,
+            "rmse": 0.048993471369628,
+            "signed_error_quantiles": {
+              "max": 0.19198422210386168,
+              "median": 0.0060337275371886295,
+              "min": -0.12238775441285907,
+              "p05": -0.054500469968839865,
+              "p25": -0.018084253889997084,
+              "p75": 0.016761068311815494,
+              "p95": 0.0845523166346592
+            }
+          },
+          "partition": "test",
+          "seed": 47
+        },
+        {
+          "inference_seconds": 0.00066970000625588,
+          "metrics": {
+            "bias": 7.888424677923106e-07,
+            "by_transmitted_count": {
+              "2048": {
+                "count": 16,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.02479018270885683
+              },
+              "4096": {
+                "count": 9,
+                "empirical_interval_coverage": 0.8888888888888888,
+                "mean_interval_width": 0.015157531013805946
+              },
+              "512": {
+                "count": 11,
+                "empirical_interval_coverage": 1.0,
+                "mean_interval_width": 0.04806064197117397
+              }
+            },
+            "count": 36,
+            "direct_observation_mae": 0.005500713827540144,
+            "empirical_wilson_coverage_of_ground_truth": 0.9722222222222222,
+            "group_bootstrap_mae_95_percentile_interval": [
+              0.008677175147624863,
+              0.04358227200726148
+            ],
+            "mae": 0.024564715500291892,
+            "mean_observed_wilson_width": 0.029492437893024342,
+            "number_of_scenario_groups": 12,
+            "rmse": 0.0429627569982419,
+            "signed_error_quantiles": {
+              "max": 0.09399581688403208,
+              "median": 0.000602718645246034,
+              "min": -0.12830970591090926,
+              "p05": -0.10212167161914644,
+              "p25": -0.00505399399098166,
+              "p75": 0.00916939178226442,
+              "p95": 0.0694279610508744
+            }
+          },
+          "partition": "heldout_distribution",
+          "seed": 47
+        }
+      ],
+      "train_seconds_total": 1.0214225000236183,
+      "validation_selection": [
+        {
+          "mae": 0.0453469938568183,
+          "seed": 11,
+          "selected_epochs": 900
+        },
+        {
+          "mae": 0.04695215796539782,
+          "seed": 29,
+          "selected_epochs": 900
+        },
+        {
+          "mae": 0.021149098067604493,
+          "seed": 47,
+          "selected_epochs": 900
+        }
+      ]
+    }
+  },
+  "task": "estimate expected mean BB84 QBER of benign channel"
+}

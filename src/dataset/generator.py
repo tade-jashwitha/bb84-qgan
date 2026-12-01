@@ -154,6 +154,12 @@ def execute_single_simulation(
     n_test = int(math.floor(rho_test * n_sift))
     n_key = n_sift - n_test
 
+    if n_test < 1:
+        raise ValueError(
+            f"Insufficient test bits for statistical evaluation: n_test={n_test} "
+            f"(from n_sift={n_sift}, rho_test={rho_test}). Minimum 1 test bit required."
+        )
+
     # Extract test bits
     alice_sifted = sim_result.alice_sifted_bits
     bob_sifted = sim_result.bob_sifted_bits
@@ -167,7 +173,7 @@ def execute_single_simulation(
     # Test error count and test QBER
     test_errors_bool = test_alice != test_bob
     error_count_test = int(np.sum(test_errors_bool))
-    qber_test = float(error_count_test / n_test) if n_test > 0 else 0.0
+    qber_test = float(error_count_test / n_test)
 
     # Basis-resolved test metrics
     mask_z = test_bases == "Z"
@@ -190,7 +196,7 @@ def execute_single_simulation(
     # Compute Wilson score confidence interval on test bits
     wilson = compute_wilson_score_interval(
         k=error_count_test,
-        n=max(1, n_test),
+        n=n_test,
         confidence=0.95,
     )
 
@@ -462,4 +468,3 @@ def generate_dataset(
         hardware_info=hardware_info,
         summary_statistics=summary_stats,
     )
-

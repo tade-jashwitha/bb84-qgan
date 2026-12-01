@@ -1,0 +1,79 @@
+{
+  "by_partition_valid_count": {
+    "heldout_distribution": 36,
+    "test": 54,
+    "train": 216,
+    "validation": 54
+  },
+  "by_transmitted_count": {
+    "2048": {
+      "max_wilson_width": 0.056295612130803696,
+      "mean_compared_bits": 1024.0275229357799,
+      "mean_wilson_width": 0.025714211950793524,
+      "record_count": 109
+    },
+    "4096": {
+      "max_wilson_width": 0.03953631081971065,
+      "mean_compared_bits": 2047.045112781955,
+      "mean_wilson_width": 0.017741999888043373,
+      "record_count": 133
+    },
+    "512": {
+      "max_wilson_width": 0.11281603756388944,
+      "mean_compared_bits": 255.67796610169492,
+      "mean_wilson_width": 0.05486821333628464,
+      "record_count": 118
+    }
+  },
+  "dataset": "results/defensive_v1/defensive_dataset_v1.jsonl",
+  "dataset_records": 360,
+  "direct_qber_agreement": {
+    "baseline_mae_context": "This verifies formula consistency, not target error; the Phase 11 test MAE remains 0.00605.",
+    "exact_ratio_agreement": true,
+    "maximum_absolute_difference": 0.0,
+    "records_compared": 360
+  },
+  "evaluation_version": "1.0",
+  "illustrative_classification_sensitivity": {
+    "0.05": {
+      "counts": {
+        "elevated_observed_disturbance": 143,
+        "inconclusive": 60,
+        "within_configured_limit": 157
+      },
+      "limit": 0.05,
+      "purpose": "Illustrative sensitivity description fixed before evaluation; not a universal QKD threshold and not selected to optimize outcomes."
+    },
+    "0.1": {
+      "counts": {
+        "elevated_observed_disturbance": 65,
+        "inconclusive": 65,
+        "within_configured_limit": 230
+      },
+      "limit": 0.1,
+      "purpose": "Illustrative sensitivity description fixed before evaluation; not a universal QKD threshold and not selected to optimize outcomes."
+    }
+  },
+  "invalid_assessments": 0,
+  "numerical_precision": {
+    "arithmetic": "IEEE-754 double precision Python float",
+    "max_observed_wilson_difference": 0.0,
+    "wilson_endpoint_tolerance": 1e-12
+  },
+  "runtime": {
+    "assessment_seconds_mean_per_valid_record": 0.00019294249953721493,
+    "assessment_seconds_total": 0.06945929983339738
+  },
+  "security_boundary": {
+    "classification_limits_are_security_thresholds": false,
+    "finite_key_security_certified": false,
+    "generalizes_beyond_phase11_simulator": false
+  },
+  "valid_assessments": 360,
+  "validation_errors": [],
+  "wilson_consistency": {
+    "consistent_with_frozen_phase11_intervals": true,
+    "maximum_absolute_endpoint_difference": 0.0,
+    "tolerance": 1e-12
+  }
+}

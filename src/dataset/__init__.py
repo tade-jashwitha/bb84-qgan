@@ -38,4 +38,3 @@ __all__ = [
     "get_all_attack_configurations",
     "instantiate_attack",
 ]
-

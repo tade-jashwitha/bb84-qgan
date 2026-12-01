@@ -12,6 +12,7 @@ Mathematical formulation strictly aligns with Milestone 3 Stage A & C specificat
 
 import math
 from typing import Any, Dict, Optional, Sequence, Tuple, Union
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -60,6 +61,63 @@ def canonical_mask_policy(
     masked_theta = w_probe * theta_norm
 
     return torch.cat([w_pir, w_probe, masked_alpha, masked_beta, masked_theta], dim=-1)
+
+
+def decode_policy_tensor(
+    policy_tensor: torch.Tensor,
+) -> Tuple[str, Dict[str, Optional[float]], float]:
+    """Decode a canonical 5D masked policy vector into an active physical attack specification.
+
+    Vector specification:
+        a = [w_PIR, w_Probe, w_PIR * alpha, w_PIR * beta, w_Probe * theta_norm]
+
+    Args:
+        policy_tensor: Tensor of shape (5,) or (1, 5).
+
+    Returns:
+        Tuple containing:
+            - family_name: "Probabilistic Intercept-Resend" or "Unitary Probe"
+            - params: dict with 'alpha', 'beta', 'theta_E_rad', 'theta_E_deg'
+            - analytical_disturbance: theoretical D(Attack) in [0.0, 0.50]
+
+    Raises:
+        ValueError: If tensor shape is invalid or values contain NaN.
+    """
+    if policy_tensor.numel() != 5:
+        raise ValueError(f"Expected 5-element policy tensor, got shape {policy_tensor.shape}")
+    if torch.isnan(policy_tensor).any():
+        raise ValueError("Policy tensor contains NaN values.")
+
+    flat = policy_tensor.detach().cpu().view(-1).numpy()
+    w_pir, w_probe, m_alpha, m_beta, m_theta = flat[0], flat[1], flat[2], flat[3], flat[4]
+
+    if w_pir >= w_probe:
+        family = "Probabilistic Intercept-Resend"
+        denom = max(1e-6, float(w_pir))
+        alpha = float(np.clip(m_alpha / denom, 0.0, 1.0))
+        beta = float(np.clip(m_beta / denom, 0.0, 1.0))
+        dist = alpha / 4.0
+        params = {
+            "alpha": alpha,
+            "beta": beta,
+            "theta_E_rad": None,
+            "theta_E_deg": None,
+        }
+    else:
+        family = "Unitary Probe"
+        denom = max(1e-6, float(w_probe))
+        theta_norm = float(np.clip(m_theta / denom, 0.0, 1.0))
+        theta_rad = float((math.pi / 4.0) * theta_norm)
+        theta_deg = float(math.degrees(theta_rad))
+        dist = float(math.sin(theta_rad) ** 2)
+        params = {
+            "alpha": None,
+            "beta": None,
+            "theta_E_rad": theta_rad,
+            "theta_E_deg": theta_deg,
+        }
+
+    return family, params, dist
 
 
 class ConditionalGenerator(nn.Module):
@@ -258,4 +316,3 @@ class ConditionalDiscriminator(nn.Module):
 
         inp = torch.cat([a_masked, c], dim=-1)
         return self.net(inp)
-

@@ -347,4 +347,3 @@ class CGANTrainer:
         }
 
     train = fit
-

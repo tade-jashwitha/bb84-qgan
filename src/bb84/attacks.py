@@ -29,6 +29,7 @@ Compatible with Qiskit 2.6.0, Qiskit Aer 0.18.0, NumPy 2.4.6, SciPy 1.17.1.
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+import math
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import UnitaryGate
@@ -55,10 +56,32 @@ def binary_entropy(p: float) -> float:
 
     Returns:
         float: Binary entropy -p*log2(p) - (1-p)*log2(1-p), bounded in [0.0, 1.0].
+
+    Raises:
+        ValueError: If p is NaN, infinite, or outside [0.0, 1.0].
+        TypeError: If p is not a real numeric type (e.g. boolean or non-numeric).
     """
-    if p <= 0.0 or p >= 1.0:
+    if isinstance(p, bool) or not isinstance(p, (int, float, np.floating, np.integer)):
+        raise TypeError(f"Probability p must be a real numeric value, got {type(p).__name__}")
+
+    p_val = float(p)
+    if math.isnan(p_val):
+        raise ValueError("Probability p cannot be NaN")
+    if math.isinf(p_val):
+        raise ValueError("Probability p cannot be infinite")
+
+    # Tight tolerance for minor floating precision roundoff
+    if -1e-12 <= p_val < 0.0:
+        p_val = 0.0
+    elif 1.0 < p_val <= 1.0 + 1e-12:
+        p_val = 1.0
+
+    if not (0.0 <= p_val <= 1.0):
+        raise ValueError(f"Probability p must be in [0.0, 1.0], got {p_val}")
+
+    if p_val == 0.0 or p_val == 1.0:
         return 0.0
-    return float(-p * np.log2(p) - (1.0 - p) * np.log2(1.0 - p))
+    return float(-p_val * math.log2(p_val) - (1.0 - p_val) * math.log2(1.0 - p_val))
 
 
 @dataclass(frozen=True)
@@ -535,7 +558,7 @@ class FuchsPeresBrandtProbe(BaseAttack):
             analytical theoretical proxy quantity used by the cGAN objective and benchmark
             scoring corresponding to the selected disturbance angle theta_E.
         """
-        p_succ = float((1.0 + np.sin(2.0 * self.theta_E)) / 2.0)
+        p_succ = float(np.clip((1.0 + np.sin(2.0 * self.theta_E)) / 2.0, 0.0, 1.0))
         return float(max(0.0, 1.0 - binary_entropy(p_succ)))
 
     def compute_reduced_states(

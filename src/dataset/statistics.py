@@ -71,16 +71,28 @@ def get_standard_normal_quantile(confidence: float) -> float:
 
     Returns:
         float: Two-sided critical value z_crit.
+
+    Raises:
+        TypeError: If confidence is not a real numeric type.
+        ValueError: If confidence is NaN, infinite, or not strictly in (0.0, 1.0).
     """
-    if not (0.0 < confidence < 1.0):
-        raise ValueError(f"Confidence must be strictly between 0 and 1, got {confidence}")
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
+        raise TypeError(f"Confidence must be a numeric value, got {type(confidence).__name__}")
+
+    conf_val = float(confidence)
+    if math.isnan(conf_val):
+        raise ValueError("Confidence cannot be NaN")
+    if math.isinf(conf_val):
+        raise ValueError("Confidence cannot be infinite")
+    if not (0.0 < conf_val < 1.0):
+        raise ValueError(f"Confidence must be strictly between 0 and 1, got {conf_val}")
 
     # Standard precomputed quantiles for high precision
-    if abs(confidence - 0.95) < 1e-6:
+    if abs(conf_val - 0.95) < 1e-6:
         return 1.959963984540054
-    if abs(confidence - 0.99) < 1e-6:
+    if abs(conf_val - 0.99) < 1e-6:
         return 2.5758293035489004
-    if abs(confidence - 0.90) < 1e-6:
+    if abs(conf_val - 0.90) < 1e-6:
         return 1.6448536269514722
 
     # Normal approximation via inverse error function: z = sqrt(2) * erfinv(confidence)
@@ -88,10 +100,10 @@ def get_standard_normal_quantile(confidence: float) -> float:
     try:
         from scipy.special import erfinv
 
-        return float(math.sqrt(2.0) * erfinv(confidence))
+        return float(math.sqrt(2.0) * erfinv(conf_val))
     except Exception:
         # Fallback accurate approximation
-        alpha = 1.0 - confidence
+        alpha = 1.0 - conf_val
         p = 1.0 - alpha / 2.0
         t = math.sqrt(-2.0 * math.log(1.0 - p))
         c0, c1, c2 = 2.515517, 0.802853, 0.010328
@@ -123,8 +135,24 @@ def compute_wilson_score_interval(
         WilsonInterval: NamedTuple containing center, lcb, ucb, margin, confidence, k, n.
 
     Raises:
-        ValueError: If n < 1 or k < 0 or k > n.
+        TypeError: If k or n are boolean or not integers.
+        ValueError: If k or n are NaN/infinite, if n < 1, if k < 0, if k > n,
+                    or if confidence is outside (0.0, 1.0).
     """
+    # Guard against booleans (bool is a subclass of int in Python)
+    if isinstance(k, bool) or isinstance(n, bool):
+        raise TypeError("Counts k and n cannot be boolean values")
+
+    # Check for NaN or infinity if floats were passed
+    if isinstance(k, float) and (math.isnan(k) or math.isinf(k)):
+        raise ValueError(f"Observed count k cannot be NaN or infinite, got {k}")
+    if isinstance(n, float) and (math.isnan(n) or math.isinf(n)):
+        raise ValueError(f"Total trials n cannot be NaN or infinite, got {n}")
+
+    # Enforce integer types
+    if not isinstance(k, (int, )) or not isinstance(n, (int, )):
+        raise TypeError(f"Counts k and n must be integers, got k={type(k).__name__}, n={type(n).__name__}")
+
     if n < 1:
         raise ValueError(f"Total trials n must be >= 1, got {n}")
     if k < 0 or k > n:
@@ -188,14 +216,19 @@ def classify_feasibility(
     Raises:
         ValueError: If q_lcb > q_ucb or if arguments are outside [0.0, 1.0].
     """
-    if not (0.0 <= q_lcb <= 1.0):
-        raise ValueError(f"q_lcb must be in [0.0, 1.0], got {q_lcb}")
-    if not (0.0 <= q_ucb <= 1.0):
-        raise ValueError(f"q_ucb must be in [0.0, 1.0], got {q_ucb}")
+    for name, val in [("q_lcb", q_lcb), ("q_ucb", q_ucb), ("q_budget", q_budget)]:
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise TypeError(f"{name} must be a numeric value, got {type(val).__name__}")
+        f_val = float(val)
+        if math.isnan(f_val):
+            raise ValueError(f"{name} cannot be NaN")
+        if math.isinf(f_val):
+            raise ValueError(f"{name} cannot be infinite")
+        if not (0.0 <= f_val <= 1.0):
+            raise ValueError(f"{name} must be in [0.0, 1.0], got {f_val}")
+
     if q_lcb > q_ucb:
         raise ValueError(f"q_lcb ({q_lcb}) cannot exceed q_ucb ({q_ucb})")
-    if not (0.0 <= q_budget <= 1.0):
-        raise ValueError(f"q_budget must be in [0.0, 1.0], got {q_budget}")
 
     if q_ucb <= q_budget:
         return StatisticalFeasibility.FEASIBLE
@@ -245,4 +278,3 @@ def compute_empirical_frequencies(
         abort_lcb=abort_interval.lcb,
         abort_ucb=abort_interval.ucb,
     )
-

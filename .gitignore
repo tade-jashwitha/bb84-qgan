@@ -1,33 +1,12 @@
-# Byte-compiled / optimized / DLL files
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Matplotlib font cache / runtime generated caches
-results/fontlist-*.json
-.cache/
-
-# Intermediate / scratch audit files
-scratch/
-
-# Editor / IDE configuration
-.vscode/
-.idea/
-
-# OS artifacts
-.DS_Store
-Thumbs.db
-
-
-# Virtual environments
-venv/
-.venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# Testing & coverage
 .pytest_cache/
-.coverage
-htmlcov/
+.mypy_cache/
+.ruff_cache/
+.env
+*.bak
+*.zip
+README_original_backup.md
+.DS_Store
