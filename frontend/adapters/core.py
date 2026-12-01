@@ -47,7 +47,7 @@ def defensive_records() -> list[dict[str, Any]]:
 
 
 def verify_artifacts() -> dict[str, Any]:
-    report=(ROOT/"docs/from_scratch/PHASE_1_REPORT.md").read_text(encoding="utf-8")
+    report=(ROOT/"docs/DEVELOPMENT_HISTORY.md").read_text(encoding="utf-8")
     section=report[report.index("The two available checkpoints"):]
     rows=re.findall(r"^\| `([^`]+)` \| `?([0-9A-Fa-f]{64})`? \|$",section,re.M)
     frozen=[]

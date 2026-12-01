@@ -1,6 +1,8 @@
 # Adaptive Hybrid Quantum–Classical GAN for Eavesdropping Policy Optimization in Simulated BB84 QKD
 
-> **Research context:** This project investigates machine-learning-driven eavesdropping *policy optimization* in a fully **simulated**, controlled BB84 Quantum Key Distribution environment. No real quantum network or physical hardware is attacked. All quantum circuits run on the Qiskit Aer statevector/density-matrix simulator and PennyLane quantum simulator.
+> **Research context:** This repository preserves two distinct tracks: the original framework-based research implementation (`src/`) and the later framework-independent mathematical reimplementation (`from_scratch/`). Both simulate quantum behavior on classical hardware. No real quantum network or physical hardware is operated. NumPy remains an elementary numerical dependency in the from-scratch track. Neither quantum advantage nor certified QKD security has been established.
+
+> Start with the [repository map and source reading order](#5-repository-structure) to navigate the implementations.
 
 ---
 
@@ -19,7 +21,7 @@ pip install -r requirements.txt
 # 3. Faculty demo — inspect verified 160-run research results (no simulation required)
 python demo.py --saved
 
-# 4. Confirm all 217 unit tests pass
+# 4. Run the complete regression suites (408 unique tests)
 python -m unittest discover -s tests -p "test_*.py"
 python -m unittest discover -s tests/from_scratch -p "test_*.py" -q
 python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
@@ -190,98 +192,87 @@ flowchart LR
 
 ## 5. Repository Structure
 
+The repository has two implementation tracks. **`from_scratch/` is the primary mathematical implementation** using Python and NumPy; its quantum simulator runs on classical hardware. **`src/` preserves the original framework-based research implementation**. The frontend calls existing from-scratch modules through adapters and does not duplicate their algorithms.
+
+```text
+from_scratch/   Python/NumPy mathematical implementation
+src/            Original framework-based research implementation
+frontend/       11-page Streamlit interface and read-only adapters
+experiments/    Research training, evaluation, and benchmark entry points
+tests/          Original, from-scratch, and frontend regression suites
+checkpoints/    Two frozen trained checkpoints
+results/        Frozen datasets, benchmark outputs, and Phase 11 evidence
+docs/
+  from_scratch/ Mathematical references, implementation reports, and guides
+  research_v2/  Defensive research extensions, methods, and evidence
+  final/        Final reports, audits, installation and faculty materials
+tools/          Research utilities
+publication/    Figure-generation source; the unpublished manuscript and figures are excluded
+README.md       Project guide and research summary
+requirements.txt       Original research/reference dependencies
+frontend/requirements.txt  Frontend-only dependencies
 ```
-bb84-qgan/
-│
-├── src/                             # Core library modules
-│   ├── bb84/                        # BB84 protocol simulation
-│   │   ├── alice.py                 # State preparation (Z & X bases)
-│   │   ├── bob.py                   # Projective measurement & sifting
-│   │   ├── channel.py               # Optical channel transmission
-│   │   ├── bb84_engine.py           # End-to-end BB84 protocol coordinator
-│   │   ├── bb84_engine_with_eve.py  # Protocol with active Eve intercept & CMI
-│   │   ├── attacks.py               # PIR and legacy FPB attack implementations
-│   │   └── controlled_rotation_probe.py  # Active ControlledRotationProbe (carrier-controlled ancilla)
-│   │
-│   ├── channel/                     # NISQ noise models
-│   │   ├── noise_models.py          # Depolarizing, AD, PD, thermal relaxation
-│   │   └── quantum_channel.py       # Qiskit Aer noise-channel integration
-│   │
-│   ├── cgan/                        # Classical conditional GAN
-│   │   ├── models.py                # ConditionalGenerator, ConditionalDiscriminator
-│   │   ├── trainer.py               # CGANTrainer (minimax + Gumbel-Softmax)
-│   │   ├── dataset.py               # DatasetRecord loader & DataLoader factory
-│   │   ├── normalization.py         # ConditionNormalizer
-│   │   └── policy_engine.py         # cGANPolicyEngine, operational decisions
-│   │
-│   ├── qgan/                        # Hybrid quantum–classical GAN
-│   │   ├── quantum_generator.py     # ConditionalQuantumGenerator (pilot)
-│   │   ├── quantum_generator_v4.py  # ConditionalQuantumGeneratorV4 (2-qubit PQC)
-│   │   ├── quantum_generator_v4_no_entanglement.py  # Ablation: no CNOT
-│   │   ├── trainer.py / trainer_v2.py / trainer_v3.py  # Training progressions
-│   │   └── physical_objective_v5.py # Physical disturbance-information loss
-│   │
-│   ├── dataset/                     # Dataset generation and statistics
-│   │   ├── schema.py                # DatasetRecord, AttackFamily, StatisticalFeasibility
-│   │   ├── generator.py             # BB84 simulation episode runner
-│   │   ├── policy_generator.py      # 24-condition × 16-attack policy lattice
-│   │   └── statistics.py           # Wilson interval, QBER feasibility
-│   │
-│   └── evaluation/
-│       └── qgan_evaluator.py        # Combined CGAN/QGAN evaluation runner
-│
-├── experiments/                     # Experiment scripts
-│   ├── run_bb84_simulation.py       # BB84 mechanics verification
-│   ├── train_cgan_v5_matched.py     # Classical cGAN training (publication version)
-│   ├── train_qgan_v5_physical.py    # QGAN training under physical objective
-│   ├── train_qgan_ablation.py       # Five-variant ablation training
-│   ├── benchmark_baselines.py       # 4-method comparative benchmark
-│   ├── evaluate_matched_cgan_vs_qgan_v5.py  # Matched-conditions evaluation helper
-│   ├── evaluate_classical_vs_qgan_v5_reference.py  # Reference evaluation script
-│   ├── evaluate_qgan_five_model_ablation.py         # Ablation evaluation
-│   ├── evaluate_heldout_controlled_reference.py     # Single-trial evaluation helper
-│   └── evaluate_qgan_v5_vs_v4_reference.py          # QGAN checkpoint loading utility
-│
-├── checkpoints/
-│   ├── cgan_v5_matched_run1/
-│   │   └── cgan_v5_matched_epoch_010.pt   # Selected CGAN checkpoint (Epoch 10)
-│   └── qgan_v5_physical_run1/
-│       └── qgan_v5_epoch_008.pt           # Selected QGAN checkpoint (Epoch 8)
-│
-├── results/
-│   ├── final_bb84_cgan_vs_qgan.csv         # 160-row primary results (raw CMI)
-│   ├── final_bb84_cgan_vs_qgan.json        # 160-row primary results with metadata
-│   ├── final_bb84_cmi_permutation_audit.csv  # Bias-adjusted results (100 permutations)
-│   ├── final_bb84_cmi_permutation_summary.json  # Statistical summary
-│   ├── final_bb84_evaluation_plan.json     # Exact evaluation conditions and seeds
-│   ├── qgan_v5_checkpoint_selection.json   # QGAN checkpoint selection provenance
-│   ├── cgan_vs_qgan_v5_cpu_benchmark.json  # CPU inference latency benchmark
-│   ├── qgan_5model_ablation_4c_10t_2000s.csv   # Ablation study results
-│   ├── qgan_5model_ablation_4c_10t_2000s.json  # Ablation study with metadata
-│   ├── qgan_5model_new_conditions_4c_10t_2000s.csv   # New-condition ablation
-│   ├── full_training_dataset.json          # Primary 1,152-record training dataset
-│   └── full_training_dataset_v2.json       # Extended dataset (v2 format)
-│
-├── tests/                           # 217 unit tests (all passing)
-│   ├── test_alice.py
-│   ├── test_attacks.py
-│   ├── test_bb84_engine.py
-│   ├── test_benchmark_baselines.py
-│   ├── test_bob.py
-│   ├── test_cgan_pipeline.py
-│   ├── test_cgan_v5_matched_smoke.py
-│   ├── test_dataset_pipeline.py
-│   ├── test_eve_information_cmi.py
-│   ├── test_noise_models.py
-│   ├── test_noisy_channel.py
-│   ├── test_phase5a_corrections.py
-│   ├── test_phase5b_corrections.py
-│   └── test_quantum_physics_audit.py
-│
-├── demo.py                          # Faculty demonstration script
-├── requirements.txt                 # Pinned dependencies
-└── README.md                        # This file
+
+No source, dataset, checkpoint, or result files were relocated. Frozen artifact paths remain stable for reproducibility.
+
+### Important implementation files
+
+| Responsibility | From-scratch implementation |
+|---|---|
+| Linear algebra and probabilities | [`linalg.py`](from_scratch/math/linalg.py), [`probability.py`](from_scratch/math/probability.py) |
+| Quantum gate matrices | [`gates.py`](from_scratch/quantum/gates.py) |
+| Statevector evolution and density matrices | [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py) |
+| Quantum noise channels | [`channels.py`](from_scratch/quantum/channels.py), [`noise_models.py`](from_scratch/quantum/noise_models.py) |
+| Alice, Bob, attacks, protocol and sifting | [`alice.py`](from_scratch/bb84/alice.py), [`bob.py`](from_scratch/bb84/bob.py), [`attacks.py`](from_scratch/bb84/attacks.py), [`engine.py`](from_scratch/bb84/engine.py) |
+| BB84 and statistical metrics | [`metrics.py`](from_scratch/bb84/metrics.py), [`confidence.py`](from_scratch/statistics/confidence.py), [`hypothesis_tests.py`](from_scratch/statistics/hypothesis_tests.py), [`quantiles.py`](from_scratch/statistics/quantiles.py) |
+| Dataset schema and processing | [`schema.py`](from_scratch/dataset/schema.py), [`sampling.py`](from_scratch/dataset/sampling.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), [`normalization.py`](from_scratch/dataset/normalization.py), [`loader.py`](from_scratch/dataset/loader.py) |
+| Classical generator and discriminator | [`cgan.py`](from_scratch/models/cgan.py), [`discriminator.py`](from_scratch/models/discriminator.py), [`layers.py`](from_scratch/models/layers.py) |
+| Quantum encoder, circuit, and readout | [`quantum_encoder.py`](from_scratch/models/quantum_encoder.py), [`quantum_circuit.py`](from_scratch/models/quantum_circuit.py), [`quantum_output.py`](from_scratch/models/quantum_output.py), [`qgan.py`](from_scratch/models/qgan.py) |
+| Losses, manual gradients, parameter shift, and Adam | [`losses.py`](from_scratch/training/losses.py), [`backward.py`](from_scratch/training/backward.py), [`quantum_gradients.py`](from_scratch/training/quantum_gradients.py), [`optimizers.py`](from_scratch/training/optimizers.py), [`step.py`](from_scratch/training/step.py) |
+| End-to-end mathematical pipeline | [`pipeline.py`](from_scratch/pipeline.py), [`config.py`](from_scratch/config.py), [`cli.py`](from_scratch/cli.py) |
+| Original implementation | [`src/`](src/) - BB84, noise, classical GAN, QGAN, dataset, and evaluation packages |
+| Frontend | [`frontend/app.py`](frontend/app.py), [`frontend/adapters/core.py`](frontend/adapters/core.py), [`frontend/pages/`](frontend/pages/) |
+
+### Suggested source-code reading order
+
+1. Start with [`linalg.py`](from_scratch/math/linalg.py) and [`probability.py`](from_scratch/math/probability.py), then read the quantum primitives: [`gates.py`](from_scratch/quantum/gates.py), [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py), and [`channels.py`](from_scratch/quantum/channels.py).
+2. Follow a BB84 round through [`alice.py`](from_scratch/bb84/alice.py), [`bob.py`](from_scratch/bb84/bob.py), [`attacks.py`](from_scratch/bb84/attacks.py), and [`engine.py`](from_scratch/bb84/engine.py); inspect [`metrics.py`](from_scratch/bb84/metrics.py) for protocol statistics.
+3. Read dataset preparation in [`schema.py`](from_scratch/dataset/schema.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), and [`loader.py`](from_scratch/dataset/loader.py), then the confidence/statistics modules.
+4. Follow the classical GAN through [`layers.py`](from_scratch/models/layers.py), [`cgan.py`](from_scratch/models/cgan.py), and [`discriminator.py`](from_scratch/models/discriminator.py).
+5. Follow the hybrid generator through [`quantum_encoder.py`](from_scratch/models/quantum_encoder.py), [`quantum_circuit.py`](from_scratch/models/quantum_circuit.py), [`quantum_output.py`](from_scratch/models/quantum_output.py), and [`qgan.py`](from_scratch/models/qgan.py).
+6. See how training connects the models in [`losses.py`](from_scratch/training/losses.py), [`backward.py`](from_scratch/training/backward.py), [`quantum_gradients.py`](from_scratch/training/quantum_gradients.py), [`optimizers.py`](from_scratch/training/optimizers.py), [`step.py`](from_scratch/training/step.py), and finally [`pipeline.py`](from_scratch/pipeline.py).
+7. Read [`from_scratch/defensive/`](from_scratch/defensive/), [`from_scratch/defensive_assessment/`](from_scratch/defensive_assessment/), and [`from_scratch/finite_key_education/`](from_scratch/finite_key_education/) as separate research/educational extensions.
+
+The BB84 engine produces protocol observations; dataset modules validate, partition, and load records; model modules map conditions and latent inputs to policies; the training modules calculate losses and updates; and `pipeline.py` connects these components. The frontend presents selected existing functions and artifacts through fixed adapters.
+
+### Install and run the mathematical implementation
+
+From the repository root, install NumPy for the framework-independent package:
+
+```powershell
+python -m pip install numpy
+python -m from_scratch --help
+python -m from_scratch demo --seed 2026 --precision float64
 ```
+
+The original research scripts use the dependencies in [`requirements.txt`](requirements.txt). The frontend uses its separate [`requirements.txt`](frontend/requirements.txt):
+
+```powershell
+python -m pip install -r frontend/requirements.txt
+python -m streamlit run frontend/app.py --server.address 127.0.0.1
+```
+
+### Tests and documentation
+
+Run the three existing regression groups from the repository root:
+
+```powershell
+python -m unittest discover -s tests -p 'test_*.py' -q
+python -m unittest discover -s tests/from_scratch -p 'test_*.py' -q
+python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
+```
+
+These suites contain 217 original tests, 183 from-scratch tests (including the 8 quantile tests), and 8 frontend tests: **408 unique tests**. See the [validation and compliance reference](docs/VALIDATION_AND_COMPLIANCE.md), [mathematical reference and formula map](docs/MATHEMATICAL_REFERENCE.md), [installation and execution guide](docs/GETTING_STARTED.md), and [research evidence and limitations](docs/RESEARCH_AND_REPRODUCIBILITY.md).
 
 ---
 
@@ -546,7 +537,7 @@ python -m unittest discover -s tests/from_scratch -p "test_*.py" -q
 python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
 ```
 
-The verified exact release-candidate counts are 217 original tests, 183 from-scratch tests (including the 8 quantile tests), and 8 frontend tests: **408 unique tests passed**. The commands run each suite separately. The isolated quantile-reference rerun is a subset of the 183 and is not added again. See the release-candidate table in [the final validation report](docs/final/FINAL_VALIDATION_REPORT.md).
+The verified exact release-candidate counts are 217 original tests, 183 from-scratch tests (including the 8 quantile tests), and 8 frontend tests: **408 unique tests passed**. The commands run each suite separately. The isolated quantile-reference rerun is a subset of the 183 and is not added again. See the release-candidate table in [the validation and compliance reference](docs/VALIDATION_AND_COMPLIANCE.md).
 
 ### Test Coverage
 
@@ -603,7 +594,7 @@ The verified exact release-candidate counts are 217 original tests, 183 from-scr
 
 ## 15. Research Paper and Citation
 
-No manuscript or publication figures are included in this release snapshot. The proposed IEEE-style manuscript and its six figures remain in the preserved local research source branch and are excluded pending author and coauthor disclosure approval. Because the generative-policy study and Phase 11 benign-channel estimator have distinct objectives and datasets, any future manuscripts should address them separately. See `docs/final/PUBLICATION_READINESS_CHECKLIST.md` for the outstanding publication review gates.
+No manuscript or publication figures are included in this release snapshot. The proposed IEEE-style manuscript and its six figures remain in the preserved local research source branch and are excluded pending author and coauthor disclosure approval. Because the generative-policy study and Phase 11 benign-channel estimator have distinct objectives and datasets, any future manuscripts should address them separately. Publication documents are outside this public release; the local research source branch retains the draft materials.
 
 ---
 
@@ -646,21 +637,24 @@ This research is intended for academic study of the information–disturbance tr
 
 ## 17. License
 
-A formal open-source license has not yet been selected or assigned for this publication repository. No project license is selected. Public distribution remains subject to owner confirmation of code rights, research disclosure and coauthor approval, dataset/checkpoint redistribution rights, and applicable third-party notices. Do not infer redistribution permission from repository availability.
+No open-source license has been added. Default copyright applies; public availability does not grant a general license to copy, modify, or redistribute this project.
 
 ---
 
 *Repository prepared for academic review and research paper code submission.*
 *All numerical results are verified directly from saved output files in `results/`. No results are fabricated.*
 
-## Phase 16 final documentation
+## Project documentation
 
-- [Final project report](docs/final/FINAL_PROJECT_REPORT.md)
-- [Final system architecture](docs/final/FINAL_SYSTEM_ARCHITECTURE.md)
-- [Complete mathematical guide](docs/final/COMPLETE_PROJECT_MATHEMATICAL_GUIDE.md)
-- [Validation report](docs/final/FINAL_VALIDATION_REPORT.md)
-- [Evidence inventory](docs/final/RESEARCH_EVIDENCE_INVENTORY.md)
-- [Scientific limitations](docs/final/SCIENTIFIC_CLAIMS_AND_LIMITATIONS.md)
-- [Installation](docs/final/COMPLETE_INSTALLATION_GUIDE.md) and [execution](docs/final/COMPLETE_EXECUTION_GUIDE.md)
-- [Faculty demonstration](docs/final/FINAL_FACULTY_DEMONSTRATION_GUIDE.md) and [viva questions](docs/final/COMPLETE_PROJECT_VIVA_QUESTIONS.md)
-- [Publication readiness checklist](docs/final/PUBLICATION_READINESS_CHECKLIST.md); manuscript and figures are excluded from this release snapshot.
+- [Project architecture](docs/PROJECT_ARCHITECTURE.md)
+- [Mathematical reference and formula mappings](docs/MATHEMATICAL_REFERENCE.md)
+- [Research evidence and reproducibility](docs/RESEARCH_AND_REPRODUCIBILITY.md)
+- [Validation and implementation compliance](docs/VALIDATION_AND_COMPLIANCE.md)
+- [Defensive assessment reference](docs/DEFENSIVE_ASSESSMENT.md)
+- [Finite-key educational reference](docs/FINITE_KEY_EDUCATION.md)
+- [Faculty and viva guide](docs/FACULTY_GUIDE.md)
+- [Installation and execution](docs/GETTING_STARTED.md)
+- [Literature review](docs/LITERATURE_REVIEW.md)
+- [Consolidated development history](docs/DEVELOPMENT_HISTORY.md)
+
+The unpublished manuscript and publication figures are excluded. No open-source license is included; default copyright applies.

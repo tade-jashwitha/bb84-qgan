@@ -1,8 +1,13 @@
-# Literature review: BB84, finite keys, QML, and benchmarking
+# Literature Review
+
+This consolidated reference replaces multiple development-era documents. Original local copies are preserved in the organization worktree but are not included as separate public files.
+
+
+## Literature review: BB84, finite keys, QML, and benchmarking
 
 The references below were checked against publisher, proceedings, or arXiv records on 2026-11-30. Publication identifiers are included where available. The original manuscript is absent from this repository; this review supports a research plan, not an editorial review of that manuscript.
 
-## Selected literature and relevance
+### Selected literature and relevance
 
 | Work | Contribution and relevance to this project | Gap it informs |
 |---|---|---|
@@ -17,7 +22,7 @@ The references below were checked against publisher, proceedings, or arXiv recor
 | Jan Schnabel and Marco Roth, “Quantum kernel methods under scrutiny: a benchmarking study,” Quantum Machine Intelligence 7, article 58 (2025), DOI 10.1007/s42484-025-00273-5. [Publisher](https://doi.org/10.1007/s42484-025-00273-5). | Evaluates over 20,000 kernel models across 64 datasets with hyperparameter search, illustrating dataset- and design-dependence and the value of resource-aware comparisons. Its kernel models are different from this QGAN, so its numerical results should not be transferred to this project. | Classical baseline quality, tuning budget, dataset coverage, and avoiding blanket advantage claims. |
 | Joseph Bowles, Shahnawaz Ahmed, and Maria Schuld, “Better than classical? The subtle art of benchmarking quantum machine learning models,” arXiv:2403.07059 (2024). [arXiv record](https://arxiv.org/abs/2403.07059). | A widely relevant benchmark study of small simulated QML tasks; it reports strong out-of-the-box classical baselines and often similar results without entanglement. The checked record is treated here as a preprint, not as peer-reviewed evidence. It is especially relevant to the project's close no-entanglement ablation. | Classical baselines, ablation design, dataset choice, and cautious interpretation. |
 
-## Implications for the project
+### Implications for the project
 
 - A valid QML comparison starts with a task-specific hypothesis. A small simulator is appropriate for mathematics verification and controlled ablations, but is not a hardware advantage experiment.
 - Classical baselines should include transparent statistical rules and tuned conventional models. Compare their performance and compute on the same fixed splits.
@@ -25,6 +30,6 @@ The references below were checked against publisher, proceedings, or arXiv recor
 - Security assessment must follow an established proof for a precisely described protocol. ML anomaly scores may prioritize inspection; they do not replace security analysis.
 - Dataset quality and independent splits matter as much as architecture. The current condition-group split is internally grouped, but v1 and v2 share all sample IDs and the held-out test covers only four groups.
 
-## Verification note
+### Verification note
 
 The source records above are publisher/proceedings or arXiv pages. The 1984 proceedings item did not have a DOI in the original record; the DOI shown is for its 2014 reprint. Bowles et al. is explicitly marked as an arXiv preprint in this review. No repository manuscript was available to validate its bibliography.

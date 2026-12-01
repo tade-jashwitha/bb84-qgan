@@ -20,7 +20,7 @@ The application reads fixed, repository-owned JSON/JSONL records and reports. It
 
 The original evidence and result files are never written. Results shown as recorded artifacts carry their source path and run metadata. Recorded test totals are explicitly identified as prior verification rather than a test run made by launching the frontend. Browser-level visual acceptance remains a separate check; desktop/small viewport behavior relies on Streamlit's responsive layout.
 
-See [Phase 15 report](../docs/research_v2/PHASE_15_REPORT.md) for page inventory, source mappings, current integrity behavior, test evidence, and limitations.
+See the consolidated [project architecture](../docs/PROJECT_ARCHITECTURE.md), [validation and compliance reference](../docs/VALIDATION_AND_COMPLIANCE.md), and [research limitations](../docs/RESEARCH_AND_REPRODUCIBILITY.md) for page mappings, integrity behavior, test evidence, and scope.
 
 ## Frontend checks
 
