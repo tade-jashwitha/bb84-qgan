@@ -1,10 +1,10 @@
 import numpy as np
 
 from from_scratch.models.layers import LayerNorm
-from from_scratch.models.cgan import ConditionalGenerator
-from from_scratch.training.gradient_utils import layer_norm_backward, linear_backward, softmax_backward, clip_grad_norm
+from from_scratch.models.classical_conditional_generator import ConditionalGenerator
+from from_scratch.training.gradient_utilities import layer_norm_backward, linear_backward, softmax_backward, clip_grad_norm
 from from_scratch.training.losses import binary_cross_entropy_with_logits, mean_squared_error, physical_objective_v5
-from from_scratch.training.optimizers import AdamOptimizer
+from from_scratch.training.adam_optimizer import AdamOptimizer
 
 
 def test_linear_and_layernorm_vjps_finite_difference():
@@ -66,8 +66,8 @@ def test_generator_backward_returns_all_parameters():
 
 
 def test_hybrid_qgan_parameter_shift_matches_finite_difference():
-    from from_scratch.models.qgan import ConditionalQuantumGenerator
-    from from_scratch.training.backward import conditional_quantum_generator_backward
+    from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
+    from from_scratch.training.manual_backpropagation import conditional_quantum_generator_backward
     model=ConditionalQuantumGenerator(latent_dim=3,dtype=np.float64,seed=5)
     z=np.array([[.2,-.4,.7]]);c=np.array([[.08,.025]]);out=model(z,c)
     grads,_=conditional_quantum_generator_backward(model,z,c,{"family_weights":np.array([[.3,-.2]])})
@@ -79,5 +79,5 @@ def test_hybrid_qgan_parameter_shift_matches_finite_difference():
 
 
 def model_backward(model,z,c,o):
-    from from_scratch.training.backward import conditional_generator_backward
+    from from_scratch.training.manual_backpropagation import conditional_generator_backward
     return conditional_generator_backward(model,z,c,{"masked_policy":np.ones_like(o["masked_policy"])})

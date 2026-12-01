@@ -12,14 +12,14 @@ from from_scratch.quantum.statevector import zero_state,apply_single_qubit_gate,
 from from_scratch.quantum.density import pure_state_density
 from from_scratch.quantum.noise_models import build_combined_noise_model
 from from_scratch.quantum.channels import apply_kraus_channel,verify_kraus_completeness
-from from_scratch.bb84.engine import BB84Engine
-from from_scratch.statistics.confidence import evaluate_binomial_qber
+from from_scratch.bb84.protocol_simulator import BB84Engine
+from from_scratch.statistics.confidence_intervals import evaluate_binomial_qber
 from from_scratch.dataset.schema import validate_dataset,record_to_arrays
 from from_scratch.dataset.normalization import ConditionNormalizer
 from from_scratch.dataset.sampling import PolicyDataset
 from from_scratch.dataset.batch_iterator import BatchIterator
-from from_scratch.training.optimizers import AdamOptimizer
-from from_scratch.training.step import direct_parameters,controlled_v5_step
+from from_scratch.training.adam_optimizer import AdamOptimizer
+from from_scratch.training.synthetic_training_step import direct_parameters,controlled_v5_step
 from from_scratch.checkpoint import save_checkpoint,load_checkpoint,restore_model,restore_optimizer,model_arrays
 
 

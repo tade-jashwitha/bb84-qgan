@@ -71,7 +71,7 @@ The selection metadata points to `checkpoints/qgan_v5_full_50epochs_seed42/qgan_
 
 The worktree contains the requested Phase 1 structure, plus `from_scratch/demo.py` because a runnable standalone demonstration was requested:
 
-- `from_scratch/math/linalg.py`: explicit trace, Hermiticity, and closed-form 2x2 positivity checks.
+- `from_scratch/math/linear_algebra.py`: explicit trace, Hermiticity, and closed-form 2x2 positivity checks.
 - `from_scratch/math/probability.py`: weight normalization, distribution validation, cumulative sampling with injected RNG, binary entropy, and stable softmax.
 - `from_scratch/quantum/gates.py`: complex128 I, X, Y, Z, H, RX, RY, RZ, and CNOT definitions.
 - `from_scratch/quantum/statevector.py`: zero and basis states, tensor products, single/two-qubit gates, validation, Born probabilities, measurement, and collapse.
@@ -157,7 +157,7 @@ Detailed derivations, boundary conventions, and validation limits are in [QUANTU
 
 **Modified within the from-scratch branch:**
 
-- `from_scratch/math/linalg.py` and `math/__init__.py`: explicit PSD validation for Hermitian matrices through dimension 4 using all principal minors and a small determinant formula.
+- `from_scratch/math/linear_algebra.py` and `math/__init__.py`: explicit PSD validation for Hermitian matrices through dimension 4 using all principal minors and a small determinant formula.
 - `from_scratch/quantum/density.py`: density validation now uses the supported 2x2/4x4 positivity check and explicitly rejects unsupported larger PSD checks.
 - `from_scratch/quantum/__init__.py`: exports channel primitives.
 - `from_scratch/demo.py`: adds a dynamically evaluated combined-noise example.
@@ -357,7 +357,7 @@ The original `main` checkout remains at its existing branch and commit with the 
 
 #### Files added
 
-- `from_scratch/statistics/{__init__.py,distributions.py,confidence.py,hypothesis_tests.py}`
+- `from_scratch/statistics/{__init__.py,normal_distribution.py,confidence_intervals.py,hypothesis_tests.py}`
 - `from_scratch/dataset/{__init__.py,schema.py,loader.py,normalization.py,partitioning.py,sampling.py,batch_iterator.py}`
 - `from_scratch/demo_phase4.py`
 - `tests/from_scratch/{test_statistics.py,test_dataset_schema.py,test_dataset_loader.py,test_normalization.py,test_sampling.py,test_dataset_reference_parity.py}`
@@ -757,7 +757,7 @@ The guarded demo was executed with Python imports blocked for Torch, PennyLane, 
 
 Run the faculty demo from the repository root:
 
-`python -m from_scratch.training.demo`
+`python -m from_scratch.training.manual_training_demo`
 
 It dynamically displays input vectors, forward outputs/logits, hard/soft Gumbel values, D/G losses and representative gradients, an analytic quantum probability and parameter-shift derivative, clipping norm, Adam moments, and synthetic parameter values before/after updates.
 

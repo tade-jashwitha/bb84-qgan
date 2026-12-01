@@ -25,8 +25,8 @@ from from_scratch.quantum.statevector import (
     probabilities,
     zero_state,
 )
-from from_scratch.bb84.engine import BB84Engine
-from from_scratch.bb84.attacks import InterceptResendModel
+from from_scratch.bb84.protocol_simulator import BB84Engine
+from from_scratch.bb84.eavesdropping_models import InterceptResendModel
 
 
 def main() -> None:

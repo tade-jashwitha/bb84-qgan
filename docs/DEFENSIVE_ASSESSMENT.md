@@ -170,7 +170,7 @@ $$
 [L,U]=[\\max(0,\\widetilde q-\\delta),\\min(1,\\widetilde q+\\delta)].
 $$
 
-Here z=Phi^(-1)((1+C)/2) is the standard-normal critical value computed by project-owned distribution routines; n>0 and 0<=k<=n. The interval remains in [0,1] and non-degenerate at zero or all errors. Width is U-L. This is a descriptive binomial interval, not a confidence bound against arbitrary adversarial behavior and not a composable QKD security bound. Code mapping: from_scratch.statistics.confidence.wilson_interval; this verified function is reused without duplicating its algorithm.
+Here z=Phi^(-1)((1+C)/2) is the standard-normal critical value computed by project-owned distribution routines; n>0 and 0<=k<=n. The interval remains in [0,1] and non-degenerate at zero or all errors. Width is U-L. This is a descriptive binomial interval, not a confidence bound against arbitrary adversarial behavior and not a composable QKD security bound. Code mapping: from_scratch.statistics.confidence_intervals.wilson_interval; this verified function is reused without duplicating its algorithm.
 
 The additional descriptive plug-in standard error is:
 

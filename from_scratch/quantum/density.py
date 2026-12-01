@@ -6,7 +6,7 @@ from typing import Sequence
 
 import numpy as np
 
-from from_scratch.math.linalg import is_hermitian, is_positive_semidefinite, matrix_trace
+from from_scratch.math.linear_algebra import is_hermitian, is_positive_semidefinite, matrix_trace
 from from_scratch.math.probability import validate_distribution
 from from_scratch.quantum.statevector import validate_statevector
 

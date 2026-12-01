@@ -60,7 +60,7 @@ The diagram shows data and call boundaries, not a single runtime or security pro
 
 ### Core paths
 
-Quantum gate and state/density calculations are in `from_scratch/quantum/`; Kraus channels and noise composition are in the same package. BB84 preparation, sampling and sifting live under `from_scratch/bb84/`. Project-owned statistics and Wilson calculations are under `from_scratch/statistics/`; schemas, normalization and batches under `from_scratch/dataset/`. Classical and hybrid models are in `from_scratch/models/`; explicit backward, quantum parameter shift, losses, clipping and Adam are in `from_scratch/training/`. The repeatable composition and safe JSON+NPZ checkpoint are `pipeline.py` and `checkpoint.py`.
+Quantum gate and state/density calculations are in `from_scratch/quantum/`; Kraus channels and noise composition are in the same package. BB84 preparation, sampling and sifting live under `from_scratch/bb84/`. Project-owned statistics and Wilson calculations are under `from_scratch/statistics/`; schemas, normalization and batches under `from_scratch/dataset/`. Classical and hybrid models are in `from_scratch/models/`; explicit backward, quantum parameter shift, losses, clipping and Adam are in `from_scratch/training/`. The repeatable composition and safe JSON+NPZ checkpoint are `synthetic_demo_pipeline.py` and `checkpoint.py`.
 
 Frontend pages are: overview; gates/states; noise/BB84; statistics; GAN architectures; manual training math; defensive dataset/baselines; assessment; finite-key education; validation/reproducibility; study guide/viva. Adapter code maps controls to existing functions rather than rewriting them.
 
@@ -220,8 +220,8 @@ There is no edge from production `from_scratch` to original `src/` or framework 
 | `config.py` | Validated dataclass configuration and model construction |
 | `reproducibility.py` | Named RNG streams and execution provenance |
 | `checkpoint.py` | Safe, versioned JSON + NPZ local checkpoints |
-| `pipeline.py` | Fixed-input, synthetic-only end-to-end smoke demonstration |
-| `cli.py`, `__main__.py` | Optional command-line entry point |
+| `synthetic_demo_pipeline.py` | Fixed-input, synthetic-only end-to-end smoke demonstration |
+| `command_line_interface.py`, `__main__.py` | Optional command-line entry point |
 
 The Phase 8 pipeline composes already-reviewed Phase 1–7 functions. It does not access research datasets, train production models, run adaptive searches, or rewrite result files. The optional legacy checkpoint inspection script under `tools/` is separate from production imports and needs PyTorch only when explicitly invoked.
 
@@ -286,31 +286,31 @@ From-scratch BB84 protocol simulation, implemented with Python and NumPy.
 
 Public API: No public top-level class or function.
 
-### `from_scratch/bb84/alice.py`
+### `from_scratch/bb84/state_preparation.py`
 
 BB84 sender state preparation using only the Phase 1 NumPy engine.
 
 Public API: `generate_random_bits(n, rng)`; `generate_random_bases(n, rng)`; `prepare_bb84_state(bit, basis)`; `prepare_bb84_density(bit, basis)`; `class Alice` (methods: `generate`, `prepare`)
 
-### `from_scratch/bb84/attacks.py`
+### `from_scratch/bb84/eavesdropping_models.py`
 
 Existing synthetic Eve models in explicit NumPy quantum mathematics.
 
 Public API: `class InterceptResendModel` (methods: `theoretical_qber_by_basis`, `theoretical_information_gain`); `build_probe_unitary(theta_E)`; `class FuchsPeresBrandtModel` (methods: `theoretical_disturbance`, `theoretical_information_gain`); `class ControlledRotationModel` (methods: `theoretical_disturbance`, `theoretical_information_gain`); `probe_joint_density(carrier_state, model)`; `controlled_rotation_eve_basis(model)`
 
-### `from_scratch/bb84/bob.py`
+### `from_scratch/bb84/measurement.py`
 
 Born-rule BB84 measurement and classical basis reconciliation.
 
 Public API: `generate_random_bases(n, rng)`; `born_probabilities(state, basis)`; `measure_state(state, basis, rng)`; `reconcile_bases(alice_bases, bob_bases, alice_bits, bob_bits)`; `error_statistics(alice_sifted_bits, bob_sifted_bits)`
 
-### `from_scratch/bb84/engine.py`
+### `from_scratch/bb84/protocol_simulator.py`
 
 Pure Python/NumPy end-to-end BB84 simulation (no framework imports).
 
 Public API: `class BB84SimulationResult`; `class BB84Engine` (methods: `simulate`)
 
-### `from_scratch/bb84/metrics.py`
+### `from_scratch/bb84/protocol_metrics.py`
 
 BB84 finite-sample metrics matching the project's plug-in conventions.
 
@@ -322,7 +322,7 @@ Safe, framework-independent local model checkpoint format (JSON + NPZ).  Only nu
 
 Public API: `class CheckpointError`; `class LoadedCheckpoint`; `architecture_of(model)`; `model_config(model)`; `model_arrays(model)`; `save_checkpoint(path, model)`; `load_checkpoint(path)`; `restore_model(checkpoint)`; `restore_optimizer(model, checkpoint)`; `inspect_checkpoint(path)`
 
-### `from_scratch/cli.py`
+### `from_scratch/command_line_interface.py`
 
 Command-line interface for the framework-independent mathematical package.
 
@@ -406,7 +406,7 @@ Small explicit numerical routines used by the NumPy quantum engine.
 
 Public API: No public top-level class or function.
 
-### `from_scratch/math/linalg.py`
+### `from_scratch/math/linear_algebra.py`
 
 Basic matrix operations used by the explicit quantum implementation.
 
@@ -430,13 +430,13 @@ Elementwise and categorical activations implemented with NumPy.
 
 Public API: `relu(x)`; `leaky_relu(x, negative_slope)`; `sigmoid(x)`; `tanh(x)`; `softmax(logits, axis)`
 
-### `from_scratch/models/cgan.py`
+### `from_scratch/models/classical_conditional_generator.py`
 
 Original BB84 conditional generator, expressed as NumPy forward equations.
 
 Public API: `canonical_mask_policy(family_weights, alpha, beta, theta_norm)`; `class ConditionalGenerator` (methods: `train`, `eval`, `forward`)
 
-### `from_scratch/models/discriminator.py`
+### `from_scratch/models/conditional_discriminator.py`
 
 Original conditional spectral-normalized discriminator with logit output.
 
@@ -466,31 +466,31 @@ Named, shape-checked NumPy model parameters.
 
 Public API: `as_float_array(value)`; `class ParameterCollection` (methods: `items`, `state_dict`, `load_state_dict`, `count`); `linear_parameters(in_features, out_features, rng)`
 
-### `from_scratch/models/qgan.py`
+### `from_scratch/models/hybrid_quantum_generator.py`
 
 Checkpoint-compatible NumPy forward model for the hybrid QGAN V4/V5 generator.
 
 Public API: `class ConditionalQuantumGenerator` (methods: `train`, `eval`, `quantum_features`, `forward`)
 
-### `from_scratch/models/quantum_circuit.py`
+### `from_scratch/models/parameterized_quantum_circuit.py`
 
 Two-qubit analytic circuits using the verified Phase 1 statevector engine.
 
 Public API: `class V4ParameterizedCircuit` (methods: `run`, `run_batch`)
 
-### `from_scratch/models/quantum_encoder.py`
+### `from_scratch/models/quantum_input_encoder.py`
 
 Manual classical encoders for the checkpoint-matched QGAN V4 model.
 
 Public API: `class V4QuantumEncoder` (methods: `forward`)
 
-### `from_scratch/models/quantum_output.py`
+### `from_scratch/models/quantum_probability_readout.py`
 
 Classical readout and canonical policy mapping for the V4 quantum generator.
 
 Public API: `class V4QuantumReadout` (methods: `forward`)
 
-### `from_scratch/pipeline.py`
+### `from_scratch/synthetic_demo_pipeline.py`
 
 Integrated, synthetic-only NumPy demonstration across Phases 1-7.
 
@@ -544,13 +544,13 @@ NumPy/standard-library statistics for the BB84 project.
 
 Public API: No public top-level class or function.
 
-### `from_scratch/statistics/confidence.py`
+### `from_scratch/statistics/confidence_intervals.py`
 
 Wilson score bounds and original BB84 feasibility classifications.
 
 Public API: `class WilsonInterval`; `class EmpiricalOutcomeStats`; `standard_normal_critical(confidence)`; `wilson_interval(k, n, confidence)`; `classify_feasibility(q_lcb, q_ucb, q_budget)`; `protocol_aborted(qber_test, q_budget)`; `evaluate_binomial_qber(k, n, q_budget, confidence)`; `empirical_outcome_stats(abort_outcomes, confidence)`
 
-### `from_scratch/statistics/distributions.py`
+### `from_scratch/statistics/normal_distribution.py`
 
 Standard normal CDF and inverse quantile using project-owned approximations.
 
@@ -562,7 +562,7 @@ Project benchmark paired tests using explicit scalar probability routines.
 
 Public API: `regularized_incomplete_beta(x, a, b)`; `student_t_cdf(t, df)`; `student_t_two_sided_pvalue(t, df)`; `student_t_quantile(p, df, atol, max_iter)`; `wilcoxon_signed_rank(differences)`; `paired_statistical_comparison(cgan_episodes, baseline_episodes, alpha)`
 
-### `from_scratch/statistics/special.py`
+### `from_scratch/statistics/special_functions.py`
 
 Project-owned scalar special functions used by statistical routines.  The implementations use Lanczos log-gamma and the series/continued-fraction forms of the regularized incomplete gamma. Only elementary ``math`` functions are used; no SciPy, libc erfc/lgamma, or framework implementation is called.
 
@@ -574,19 +574,19 @@ Explicit NumPy losses, backward equations, quantum gradients, and optimizers.
 
 Public API: No public top-level class or function.
 
-### `from_scratch/training/backward.py`
+### `from_scratch/training/manual_backpropagation.py`
 
 Explicit backward pass for Phase 5 conditional generator and discriminator.
 
 Public API: `conditional_generator_backward(model, z, c, output_cotangents)`; `conditional_quantum_generator_backward(model, z, c, output_cotangents)`; `conditional_discriminator_backward(model, policy, condition, logit_cotangent)`
 
-### `from_scratch/training/demo.py`
+### `from_scratch/training/manual_training_demo.py`
 
-Guarded, small synthetic example of the manual Phase 7 training math.  Run from repository root with: python -m from_scratch.training.demo No project datasets, checkpoints, or experiment scripts are read.
+Guarded, small synthetic example of the manual Phase 7 training math.  Run from repository root with: python -m from_scratch.training.manual_training_demo No project datasets, checkpoints, or experiment scripts are read.
 
 Public API: `main()`
 
-### `from_scratch/training/gradient_utils.py`
+### `from_scratch/training/gradient_utilities.py`
 
 Small explicit vector-Jacobian products and norm clipping.
 
@@ -598,19 +598,19 @@ Stable NumPy loss functions and the original V3/V5 physical objectives.
 
 Public API: `binary_cross_entropy_with_logits(logits, targets, reduction)`; `mean_squared_error(prediction, target, reduction)`; `physical_objective_v5(output, condition, qber_target)`; `feasibility_loss_v3(output, conditions)`; `compose_v5_generator_loss(adversarial, matching, physical)`
 
-### `from_scratch/training/optimizers.py`
+### `from_scratch/training/adam_optimizer.py`
 
 Named-parameter Adam optimizer implemented directly with NumPy.
 
 Public API: `class AdamOptimizer` (methods: `step`, `state_dict`, `load_state_dict`)
 
-### `from_scratch/training/quantum_gradients.py`
+### `from_scratch/training/parameter_shift_gradients.py`
 
 Parameter-shift VJPs for the V4 two-qubit rotation circuit.
 
 Public API: `parameter_shift_vjp(circuit, z_angles, condition_angles, weights, probability_upstream)`
 
-### `from_scratch/training/step.py`
+### `from_scratch/training/synthetic_training_step.py`
 
 Controlled synthetic V5 GAN update; never opens research data/checkpoints.
 

@@ -4,8 +4,8 @@ import math
 from collections import Counter
 from typing import Sequence
 import numpy as np
-from from_scratch.statistics.distributions import normal_cdf
-from from_scratch.statistics.special import complementary_error_function, log_gamma_positive
+from from_scratch.statistics.normal_distribution import normal_cdf
+from from_scratch.statistics.special_functions import complementary_error_function, log_gamma_positive
 
 
 def _beta_fraction(a,b,x,atol=3e-14,max_iter=300):

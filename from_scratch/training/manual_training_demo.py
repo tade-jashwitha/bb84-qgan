@@ -1,16 +1,16 @@
 """Guarded, small synthetic example of the manual Phase 7 training math.
 
-Run from repository root with: python -m from_scratch.training.demo
+Run from repository root with: python -m from_scratch.training.manual_training_demo
 No project datasets, checkpoints, or experiment scripts are read.
 """
 import numpy as np
-from from_scratch.models.cgan import ConditionalGenerator
-from from_scratch.models.discriminator import ConditionalDiscriminator
-from from_scratch.models.qgan import ConditionalQuantumGenerator
+from from_scratch.models.classical_conditional_generator import ConditionalGenerator
+from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
+from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
 from from_scratch.models.gumbel import gumbel_softmax
-from from_scratch.training.optimizers import AdamOptimizer
-from from_scratch.training.step import direct_parameters,controlled_v5_step
-from from_scratch.training.quantum_gradients import parameter_shift_vjp
+from from_scratch.training.adam_optimizer import AdamOptimizer
+from from_scratch.training.synthetic_training_step import direct_parameters,controlled_v5_step
+from from_scratch.training.parameter_shift_gradients import parameter_shift_vjp
 
 
 def _run(label,generator,real,condition,latent,target):

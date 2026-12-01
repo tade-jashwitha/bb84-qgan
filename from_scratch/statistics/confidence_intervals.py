@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import NamedTuple, Sequence
 import math
-from from_scratch.statistics.distributions import normal_quantile
+from from_scratch.statistics.normal_distribution import normal_quantile
 
 
 class WilsonInterval(NamedTuple):

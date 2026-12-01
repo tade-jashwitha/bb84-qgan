@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from from_scratch.math.linalg import is_positive_semidefinite, matrix_trace
+from from_scratch.math.linear_algebra import is_positive_semidefinite, matrix_trace
 from from_scratch.quantum.channels import (
     apply_channel_sequence,
     apply_kraus_channel,

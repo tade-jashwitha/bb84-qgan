@@ -1,8 +1,8 @@
 """Checkpoint-compatible NumPy forward model for the hybrid QGAN V4/V5 generator."""
 import numpy as np
-from .quantum_encoder import V4QuantumEncoder
-from .quantum_circuit import V4ParameterizedCircuit
-from .quantum_output import V4QuantumReadout
+from .quantum_input_encoder import V4QuantumEncoder
+from .parameterized_quantum_circuit import V4ParameterizedCircuit
+from .quantum_probability_readout import V4QuantumReadout
 from .parameters import ParameterCollection
 
 

@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from from_scratch.models.quantum_circuit import V4ParameterizedCircuit
+from from_scratch.models.parameterized_quantum_circuit import V4ParameterizedCircuit
 
 class ParameterizedCircuitTests(unittest.TestCase):
     def test_zero_angles_basis_order_norm_and_operations(self):

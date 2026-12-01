@@ -203,11 +203,18 @@ tests/          Original, from-scratch, and frontend regression suites
 checkpoints/    Two frozen trained checkpoints
 results/        Frozen datasets, benchmark outputs, and Phase 11 evidence
 docs/
-  from_scratch/ Mathematical references, implementation reports, and guides
-  research_v2/  Defensive research extensions, methods, and evidence
-  final/        Final reports, audits, installation and faculty materials
+  PROJECT_ARCHITECTURE.md
+  MATHEMATICAL_REFERENCE.md
+  RESEARCH_AND_REPRODUCIBILITY.md
+  VALIDATION_AND_COMPLIANCE.md
+  DEFENSIVE_ASSESSMENT.md
+  FINITE_KEY_EDUCATION.md
+  FACULTY_GUIDE.md
+  GETTING_STARTED.md
+  LITERATURE_REVIEW.md
+  DEVELOPMENT_HISTORY.md
 tools/          Research utilities
-publication/    Figure-generation source; the unpublished manuscript and figures are excluded
+                The unpublished manuscript and publication figures are excluded
 README.md       Project guide and research summary
 requirements.txt       Original research/reference dependencies
 frontend/requirements.txt  Frontend-only dependencies
@@ -219,31 +226,31 @@ No source, dataset, checkpoint, or result files were relocated. Frozen artifact 
 
 | Responsibility | From-scratch implementation |
 |---|---|
-| Linear algebra and probabilities | [`linalg.py`](from_scratch/math/linalg.py), [`probability.py`](from_scratch/math/probability.py) |
+| Linear algebra and probabilities | [`linear_algebra.py`](from_scratch/math/linear_algebra.py), [`probability.py`](from_scratch/math/probability.py) |
 | Quantum gate matrices | [`gates.py`](from_scratch/quantum/gates.py) |
 | Statevector evolution and density matrices | [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py) |
 | Quantum noise channels | [`channels.py`](from_scratch/quantum/channels.py), [`noise_models.py`](from_scratch/quantum/noise_models.py) |
-| Alice, Bob, attacks, protocol and sifting | [`alice.py`](from_scratch/bb84/alice.py), [`bob.py`](from_scratch/bb84/bob.py), [`attacks.py`](from_scratch/bb84/attacks.py), [`engine.py`](from_scratch/bb84/engine.py) |
-| BB84 and statistical metrics | [`metrics.py`](from_scratch/bb84/metrics.py), [`confidence.py`](from_scratch/statistics/confidence.py), [`hypothesis_tests.py`](from_scratch/statistics/hypothesis_tests.py), [`quantiles.py`](from_scratch/statistics/quantiles.py) |
+| BB84 state preparation, measurement, modeled eavesdropping, protocol and sifting | [`state_preparation.py`](from_scratch/bb84/state_preparation.py), [`measurement.py`](from_scratch/bb84/measurement.py), [`eavesdropping_models.py`](from_scratch/bb84/eavesdropping_models.py), [`protocol_simulator.py`](from_scratch/bb84/protocol_simulator.py) |
+| BB84 and statistical metrics | [`protocol_metrics.py`](from_scratch/bb84/protocol_metrics.py), [`confidence_intervals.py`](from_scratch/statistics/confidence_intervals.py), [`hypothesis_tests.py`](from_scratch/statistics/hypothesis_tests.py), [`quantiles.py`](from_scratch/statistics/quantiles.py) |
 | Dataset schema and processing | [`schema.py`](from_scratch/dataset/schema.py), [`sampling.py`](from_scratch/dataset/sampling.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), [`normalization.py`](from_scratch/dataset/normalization.py), [`loader.py`](from_scratch/dataset/loader.py) |
-| Classical generator and discriminator | [`cgan.py`](from_scratch/models/cgan.py), [`discriminator.py`](from_scratch/models/discriminator.py), [`layers.py`](from_scratch/models/layers.py) |
-| Quantum encoder, circuit, and readout | [`quantum_encoder.py`](from_scratch/models/quantum_encoder.py), [`quantum_circuit.py`](from_scratch/models/quantum_circuit.py), [`quantum_output.py`](from_scratch/models/quantum_output.py), [`qgan.py`](from_scratch/models/qgan.py) |
-| Losses, manual gradients, parameter shift, and Adam | [`losses.py`](from_scratch/training/losses.py), [`backward.py`](from_scratch/training/backward.py), [`quantum_gradients.py`](from_scratch/training/quantum_gradients.py), [`optimizers.py`](from_scratch/training/optimizers.py), [`step.py`](from_scratch/training/step.py) |
-| End-to-end mathematical pipeline | [`pipeline.py`](from_scratch/pipeline.py), [`config.py`](from_scratch/config.py), [`cli.py`](from_scratch/cli.py) |
+| Classical generator and discriminator | [`classical_conditional_generator.py`](from_scratch/models/classical_conditional_generator.py), [`conditional_discriminator.py`](from_scratch/models/conditional_discriminator.py), [`layers.py`](from_scratch/models/layers.py) |
+| Quantum encoder, circuit, and readout | [`quantum_input_encoder.py`](from_scratch/models/quantum_input_encoder.py), [`parameterized_quantum_circuit.py`](from_scratch/models/parameterized_quantum_circuit.py), [`quantum_probability_readout.py`](from_scratch/models/quantum_probability_readout.py), [`hybrid_quantum_generator.py`](from_scratch/models/hybrid_quantum_generator.py) |
+| Losses, manual gradients, parameter shift, and Adam | [`losses.py`](from_scratch/training/losses.py), [`manual_backpropagation.py`](from_scratch/training/manual_backpropagation.py), [`parameter_shift_gradients.py`](from_scratch/training/parameter_shift_gradients.py), [`adam_optimizer.py`](from_scratch/training/adam_optimizer.py), [`synthetic_training_step.py`](from_scratch/training/synthetic_training_step.py) |
+| End-to-end mathematical pipeline | [`synthetic_demo_pipeline.py`](from_scratch/synthetic_demo_pipeline.py), [`config.py`](from_scratch/config.py), [`command_line_interface.py`](from_scratch/command_line_interface.py) |
 | Original implementation | [`src/`](src/) - BB84, noise, classical GAN, QGAN, dataset, and evaluation packages |
 | Frontend | [`frontend/app.py`](frontend/app.py), [`frontend/adapters/core.py`](frontend/adapters/core.py), [`frontend/pages/`](frontend/pages/) |
 
 ### Suggested source-code reading order
 
-1. Start with [`linalg.py`](from_scratch/math/linalg.py) and [`probability.py`](from_scratch/math/probability.py), then read the quantum primitives: [`gates.py`](from_scratch/quantum/gates.py), [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py), and [`channels.py`](from_scratch/quantum/channels.py).
-2. Follow a BB84 round through [`alice.py`](from_scratch/bb84/alice.py), [`bob.py`](from_scratch/bb84/bob.py), [`attacks.py`](from_scratch/bb84/attacks.py), and [`engine.py`](from_scratch/bb84/engine.py); inspect [`metrics.py`](from_scratch/bb84/metrics.py) for protocol statistics.
+1. Start with [`linear_algebra.py`](from_scratch/math/linear_algebra.py) and [`probability.py`](from_scratch/math/probability.py), then read the quantum primitives: [`gates.py`](from_scratch/quantum/gates.py), [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py), and [`channels.py`](from_scratch/quantum/channels.py).
+2. Follow a BB84 round through [`state_preparation.py`](from_scratch/bb84/state_preparation.py), [`measurement.py`](from_scratch/bb84/measurement.py), [`eavesdropping_models.py`](from_scratch/bb84/eavesdropping_models.py), and [`protocol_simulator.py`](from_scratch/bb84/protocol_simulator.py); inspect [`protocol_metrics.py`](from_scratch/bb84/protocol_metrics.py) for protocol statistics.
 3. Read dataset preparation in [`schema.py`](from_scratch/dataset/schema.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), and [`loader.py`](from_scratch/dataset/loader.py), then the confidence/statistics modules.
-4. Follow the classical GAN through [`layers.py`](from_scratch/models/layers.py), [`cgan.py`](from_scratch/models/cgan.py), and [`discriminator.py`](from_scratch/models/discriminator.py).
-5. Follow the hybrid generator through [`quantum_encoder.py`](from_scratch/models/quantum_encoder.py), [`quantum_circuit.py`](from_scratch/models/quantum_circuit.py), [`quantum_output.py`](from_scratch/models/quantum_output.py), and [`qgan.py`](from_scratch/models/qgan.py).
-6. See how training connects the models in [`losses.py`](from_scratch/training/losses.py), [`backward.py`](from_scratch/training/backward.py), [`quantum_gradients.py`](from_scratch/training/quantum_gradients.py), [`optimizers.py`](from_scratch/training/optimizers.py), [`step.py`](from_scratch/training/step.py), and finally [`pipeline.py`](from_scratch/pipeline.py).
+4. Follow the classical GAN through [`layers.py`](from_scratch/models/layers.py), [`classical_conditional_generator.py`](from_scratch/models/classical_conditional_generator.py), and [`conditional_discriminator.py`](from_scratch/models/conditional_discriminator.py).
+5. Follow the hybrid generator through [`quantum_input_encoder.py`](from_scratch/models/quantum_input_encoder.py), [`parameterized_quantum_circuit.py`](from_scratch/models/parameterized_quantum_circuit.py), [`quantum_probability_readout.py`](from_scratch/models/quantum_probability_readout.py), and [`hybrid_quantum_generator.py`](from_scratch/models/hybrid_quantum_generator.py).
+6. See how training connects the models in [`losses.py`](from_scratch/training/losses.py), [`manual_backpropagation.py`](from_scratch/training/manual_backpropagation.py), [`parameter_shift_gradients.py`](from_scratch/training/parameter_shift_gradients.py), [`adam_optimizer.py`](from_scratch/training/adam_optimizer.py), [`synthetic_training_step.py`](from_scratch/training/synthetic_training_step.py), and finally [`synthetic_demo_pipeline.py`](from_scratch/synthetic_demo_pipeline.py).
 7. Read [`from_scratch/defensive/`](from_scratch/defensive/), [`from_scratch/defensive_assessment/`](from_scratch/defensive_assessment/), and [`from_scratch/finite_key_education/`](from_scratch/finite_key_education/) as separate research/educational extensions.
 
-The BB84 engine produces protocol observations; dataset modules validate, partition, and load records; model modules map conditions and latent inputs to policies; the training modules calculate losses and updates; and `pipeline.py` connects these components. The frontend presents selected existing functions and artifacts through fixed adapters.
+The BB84 engine produces protocol observations; dataset modules validate, partition, and load records; model modules map conditions and latent inputs to policies; the training modules calculate losses and updates; and `synthetic_demo_pipeline.py` connects these components. The frontend presents selected existing functions and artifacts through fixed adapters.
 
 ### Install and run the mathematical implementation
 

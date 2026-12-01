@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from from_scratch.models.discriminator import ConditionalDiscriminator
+from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
 
 class DiscriminatorForwardTests(unittest.TestCase):
     def test_default_dimensions_logits_and_parameter_count(self):

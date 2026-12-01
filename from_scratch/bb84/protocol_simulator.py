@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from typing import Any
 import numpy as np
 
-from from_scratch.bb84.alice import generate_random_bits, generate_random_bases, prepare_bb84_state
-from from_scratch.bb84.bob import generate_random_bases as bob_bases_random, reconcile_bases, error_statistics
-from from_scratch.bb84.metrics import conditional_mutual_information
-from from_scratch.bb84.attacks import (InterceptResendModel, FuchsPeresBrandtModel,
+from from_scratch.bb84.state_preparation import generate_random_bits, generate_random_bases, prepare_bb84_state
+from from_scratch.bb84.measurement import generate_random_bases as bob_bases_random, reconcile_bases, error_statistics
+from from_scratch.bb84.protocol_metrics import conditional_mutual_information
+from from_scratch.bb84.eavesdropping_models import (InterceptResendModel, FuchsPeresBrandtModel,
     ControlledRotationModel, probe_joint_density, controlled_rotation_eve_basis)
 from from_scratch.quantum.density import pure_state_density, evolve_density
 from from_scratch.quantum.channels import apply_kraus_channel
@@ -149,7 +149,7 @@ class BB84Engine:
             if si.size:
                 err = np.count_nonzero(sift["alice_sifted_bits"][intercepted[si]] != eve_bits[si][intercepted[si]])
                 p_error = (err + 0.5 * np.count_nonzero(~intercepted[si])) / si.size
-                from from_scratch.bb84.metrics import binary_entropy
+                from from_scratch.bb84.protocol_metrics import binary_entropy
                 metadata["empirical_information_gain"] = max(0.0, 1.0-binary_entropy(p_error))
             else: metadata["empirical_information_gain"] = 0.0
         elif isinstance(attack, ControlledRotationModel):

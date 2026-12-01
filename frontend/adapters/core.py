@@ -106,7 +106,7 @@ def defensive_assessment(*, transmitted: int, sifted: int, compared: int,
 
 def benign_bb84(signals: int, seed: int, noise_name: str,
                 noise_strength: float) -> dict[str, Any]:
-    from from_scratch.bb84.engine import BB84Engine
+    from from_scratch.bb84.protocol_simulator import BB84Engine
     from from_scratch.quantum.noise_models import (
         build_amplitude_damping_noise_model, build_depolarizing_noise_model,
         build_phase_damping_noise_model, get_identity_kraus, ManualNoiseProfile,
@@ -138,9 +138,9 @@ def benign_bb84(signals: int, seed: int, noise_name: str,
 
 def fixed_models() -> dict[str, Any]:
     """Deterministic, fresh synthetic forward passes; no training or checkpoints."""
-    from from_scratch.models.cgan import ConditionalGenerator
-    from from_scratch.models.discriminator import ConditionalDiscriminator
-    from from_scratch.models.qgan import ConditionalQuantumGenerator
+    from from_scratch.models.classical_conditional_generator import ConditionalGenerator
+    from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
+    from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
     z = np.linspace(-0.75, 0.75, 16, dtype=np.float64)[None, :]
     c = np.array([[0.08, 0.02]], dtype=np.float64)
     cgan = ConditionalGenerator(seed=41, dtype=np.float64).eval()
@@ -163,11 +163,11 @@ def fixed_models() -> dict[str, Any]:
 
 def training_example() -> dict[str, Any]:
     """Run the small disposable fixed synthetic step from Phase 7's demo."""
-    from from_scratch.models.cgan import ConditionalGenerator
-    from from_scratch.models.discriminator import ConditionalDiscriminator
-    from from_scratch.models.qgan import ConditionalQuantumGenerator
-    from from_scratch.training.optimizers import AdamOptimizer
-    from from_scratch.training.step import direct_parameters, controlled_v5_step
+    from from_scratch.models.classical_conditional_generator import ConditionalGenerator
+    from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
+    from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
+    from from_scratch.training.adam_optimizer import AdamOptimizer
+    from from_scratch.training.synthetic_training_step import direct_parameters, controlled_v5_step
     rng = np.random.default_rng(2026)
     real = rng.uniform(.05, .95, (2, 5))
     condition = np.array([[.08, .02], [.09, .025]], dtype=np.float64)

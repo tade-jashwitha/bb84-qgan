@@ -6,7 +6,7 @@ from from_scratch.bb84 import (BB84Engine, InterceptResendModel, FuchsPeresBrand
     ControlledRotationModel, prepare_bb84_state, born_probabilities, reconcile_bases,
     error_statistics, conditional_mutual_information)
 from from_scratch.quantum.noise_models import build_depolarizing_noise_model
-from from_scratch.bb84.metrics import binary_entropy
+from from_scratch.bb84.protocol_metrics import binary_entropy
 
 
 class BB84ProtocolTests(unittest.TestCase):

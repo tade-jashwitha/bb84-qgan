@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 from from_scratch.config import (ModelConfig,PipelineConfig,pipeline_config_from_dict)
-from from_scratch.pipeline import run_demo,summarize_demo,verify_reproducibility_and_checkpoint
+from from_scratch.synthetic_demo_pipeline import run_demo,summarize_demo,verify_reproducibility_and_checkpoint
 from from_scratch.checkpoint import inspect_checkpoint
 
 
@@ -56,7 +56,7 @@ def main(argv=None):
             from from_scratch.demo_phase5 import main as classical_main
             classical_main()
         elif args.command=="training-demo":
-            from from_scratch.training.demo import main as training_main
+            from from_scratch.training.manual_training_demo import main as training_main
             training_main()
         elif args.command=="verify":
             print(json.dumps(verify_reproducibility_and_checkpoint(root=Path.cwd()),indent=2,sort_keys=True,allow_nan=False))

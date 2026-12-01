@@ -99,7 +99,7 @@ Run from the isolated repository root with Python 3.11+ and NumPy installed. For
 python -m from_scratch --help
 ```
 
-This is the package CLI entry point and has no training side effect. It lists integrated, quantum, classical, training, verification and safe checkpoint-inspection commands. Source: `from_scratch/cli.py`, `from_scratch/__main__.py`.
+This is the package CLI entry point and has no training side effect. It lists integrated, quantum, classical, training, verification and safe checkpoint-inspection commands. Source: `from_scratch/command_line_interface.py`, `from_scratch/__main__.py`.
 
 #### 2. Show gate matrices, state evolution, measurement, density matrices and noise
 
@@ -107,7 +107,7 @@ This is the package CLI entry point and has no training side effect. It lists in
 python -m from_scratch.demo
 ```
 
-The demo constructs and prints I/X/Y/Z/H, RX/RY/RZ at a sample angle, and CNOT matrices; then it calculates BB84 Z/X states, a Bell state, Born probabilities, a reduced density matrix, composed Kraus operators, trace/completeness checks, sequential-vs-composed channel error, and a seeded synthetic BB84 run. The outputs are calculated from the source gate/channel routines. It replaces Qiskit circuit/state/density/noise operations in this production path. Inspect printed matrices and state vectors, probability normalization, trace, channel completeness, comparison residual and protocol counts/QBER. Source: `quantum/gates.py`, `statevector.py`, `density.py`, `channels.py`, `noise_models.py`, `bb84/engine.py`, `bb84/attacks.py`.
+The demo constructs and prints I/X/Y/Z/H, RX/RY/RZ at a sample angle, and CNOT matrices; then it calculates BB84 Z/X states, a Bell state, Born probabilities, a reduced density matrix, composed Kraus operators, trace/completeness checks, sequential-vs-composed channel error, and a seeded synthetic BB84 run. The outputs are calculated from the source gate/channel routines. It replaces Qiskit circuit/state/density/noise operations in this production path. Inspect printed matrices and state vectors, probability normalization, trace, channel completeness, comparison residual and protocol counts/QBER. Source: `quantum/gates.py`, `statevector.py`, `density.py`, `channels.py`, `noise_models.py`, `bb84/protocol_simulator.py`, `bb84/eavesdropping_models.py`.
 
 #### 3. Show Wilson uncertainty, feasibility and dataset features
 
@@ -115,7 +115,7 @@ The demo constructs and prints I/X/Y/Z/H, RX/RY/RZ at a sample angle, and CNOT m
 python -m from_scratch.demo_phase4
 ```
 
-This builds one synthetic schema record and computes a 95% Wilson interval for its synthetic `6/50` errors, feasibility/abort status, canonical features, normalization/inverse transform, sample weight and batch shapes. It replaces the corresponding SciPy/statistics and Torch dataset operations for this source contract. Inspect the calculated interval endpoints, the `[budget, noise]` condition and five-element policy. Source: `statistics/confidence.py`, `statistics/distributions.py`, `dataset/schema.py`, `dataset/normalization.py`, `dataset/sampling.py`, `dataset/batch_iterator.py`.
+This builds one synthetic schema record and computes a 95% Wilson interval for its synthetic `6/50` errors, feasibility/abort status, canonical features, normalization/inverse transform, sample weight and batch shapes. It replaces the corresponding SciPy/statistics and Torch dataset operations for this source contract. Inspect the calculated interval endpoints, the `[budget, noise]` condition and five-element policy. Source: `statistics/confidence_intervals.py`, `statistics/normal_distribution.py`, `dataset/schema.py`, `dataset/normalization.py`, `dataset/sampling.py`, `dataset/batch_iterator.py`.
 
 #### 4. Show classical layers, generator and discriminator
 
@@ -123,7 +123,7 @@ This builds one synthetic schema record and computes a 95% Wilson interval for i
 python -m from_scratch classical-demo
 ```
 
-Prints a calculated affine layer, LeakyReLU, LayerNorm, generator intermediates, canonical policy and discriminator logit on a small fixed synthetic vector. It replaces Torch Linear/LayerNorm/activation/dropout/module execution and spectral-normalized discriminator forward code in the manual package. Inspect layer widths, policy mask and raw logit. Source: `models/layers.py`, `models/activations.py`, `models/cgan.py`, `models/discriminator.py`.
+Prints a calculated affine layer, LeakyReLU, LayerNorm, generator intermediates, canonical policy and discriminator logit on a small fixed synthetic vector. It replaces Torch Linear/LayerNorm/activation/dropout/module execution and spectral-normalized discriminator forward code in the manual package. Inspect layer widths, policy mask and raw logit. Source: `models/layers.py`, `models/activations.py`, `models/classical_conditional_generator.py`, `models/conditional_discriminator.py`.
 
 #### 5. Show the exact hybrid two-qubit generator
 
@@ -131,7 +131,7 @@ Prints a calculated affine layer, LeakyReLU, LayerNorm, generator intermediates,
 python -m from_scratch quantum-demo
 ```
 
-Prints encoder values/angles, all 14 ordered gate operations and evolving states, final state, four analytic probabilities, readout intermediates, policy and compatible discriminator logit. It replaces the PennyLane device/QNode/rotation/CNOT/`probs` path and Torch encoder/readout operations. Inspect the q0-then-q1 encoding, two variational layers, probability sum and six-input readout. Source: `models/quantum_encoder.py`, `quantum_circuit.py`, `qgan.py`, `quantum_output.py`.
+Prints encoder values/angles, all 14 ordered gate operations and evolving states, final state, four analytic probabilities, readout intermediates, policy and compatible discriminator logit. It replaces the PennyLane device/QNode/rotation/CNOT/`probs` path and Torch encoder/readout operations. Inspect the q0-then-q1 encoding, two variational layers, probability sum and six-input readout. Source: `models/quantum_input_encoder.py`, `parameterized_quantum_circuit.py`, `hybrid_quantum_generator.py`, `quantum_probability_readout.py`.
 
 #### 6. Show explicit losses, backpropagation, parameter shift and Adam
 
@@ -139,7 +139,7 @@ Prints encoder values/angles, all 14 ordered gate operations and evolving states
 python -m from_scratch training-demo
 ```
 
-Uses seeded synthetic batches and disposable small models. Shows a hard/soft Gumbel example, cGAN and QGAN forward values, BCE/physical losses, representative manual gradients, a parameter-shift comparison, clipping and Adam moments/parameter values before and after a synthetic update. It replaces Torch autograd/optimizers and PennyLane differentiation only for the supported source architecture and defined straight-through convention. Inspect the displayed derivative comparison, gradient norms, optimizer moments and updated synthetic parameters. Nothing is saved to a research checkpoint. Source: `training/losses.py`, `backward.py`, `gradient_utils.py`, `quantum_gradients.py`, `optimizers.py`, `step.py`.
+Uses seeded synthetic batches and disposable small models. Shows a hard/soft Gumbel example, cGAN and QGAN forward values, BCE/physical losses, representative manual gradients, a parameter-shift comparison, clipping and Adam moments/parameter values before and after a synthetic update. It replaces Torch autograd/optimizers and PennyLane differentiation only for the supported source architecture and defined straight-through convention. Inspect the displayed derivative comparison, gradient norms, optimizer moments and updated synthetic parameters. Nothing is saved to a research checkpoint. Source: `training/losses.py`, `manual_backpropagation.py`, `gradient_utilities.py`, `parameter_shift_gradients.py`, `adam_optimizer.py`, `synthetic_training_step.py`.
 
 #### 7. Show integrated execution and provenance
 
@@ -147,7 +147,7 @@ Uses seeded synthetic batches and disposable small models. Shows a hard/soft Gum
 python -m from_scratch demo --seed 2026 --precision float64
 ```
 
-Runs the fixed-input synthetic end-to-end composition: state/noise, BB84, Wilson metrics, schema/features, cGAN/QGAN/discriminator and one disposable V5 update. Prints JSON containing configuration, named stream seeds, effective model seeds, shapes, probabilities, losses and update checks. It does not load project training data or checkpoints. Source: `pipeline.py`, `reproducibility.py`, `config.py` and the modules above.
+Runs the fixed-input synthetic end-to-end composition: state/noise, BB84, Wilson metrics, schema/features, cGAN/QGAN/discriminator and one disposable V5 update. Prints JSON containing configuration, named stream seeds, effective model seeds, shapes, probabilities, losses and update checks. It does not load project training data or checkpoints. Source: `synthetic_demo_pipeline.py`, `reproducibility.py`, `config.py` and the modules above.
 
 #### 8. Verify repeatability and checkpoint integrity
 
@@ -155,7 +155,7 @@ Runs the fixed-input synthetic end-to-end composition: state/noise, BB84, Wilson
 python -m from_scratch verify
 ```
 
-Repeats the same synthetic pipeline and checks exact equality, then writes and reloads a temporary NumPy model/Adam checkpoint, checks parameters and moments, and removes the temporary directory. It replaces no research checkpoint. Inspect the boolean verification fields. Source: `pipeline.py`, `checkpoint.py`.
+Repeats the same synthetic pipeline and checks exact equality, then writes and reloads a temporary NumPy model/Adam checkpoint, checks parameters and moments, and removes the temporary directory. It replaces no research checkpoint. Inspect the boolean verification fields. Source: `synthetic_demo_pipeline.py`, `checkpoint.py`.
 
 #### 9. Run without frameworks
 
@@ -340,11 +340,11 @@ except Exception:
 ```
 
 ```python
-## ACTUAL CURRENT IMPLEMENTATION: from_scratch/statistics/special.py & distributions.py
-## 1) special.py:24-37 — 9-term Lanczos log(Gamma(z)) + Euler reflection
-## 2) special.py:40-93 — regularized_gamma_q via lower power series / Lentz continued fraction
-## 3) special.py:96-106 — erfc(x) = Q(1/2, x^2)
-## 4) distributions.py:17-55 — Acklam rational approximation + Newton refinement using erfc & exp
+## ACTUAL CURRENT IMPLEMENTATION: from_scratch/statistics/special_functions.py & normal_distribution.py
+## 1) special_functions.py:24-37 — 9-term Lanczos log(Gamma(z)) + Euler reflection
+## 2) special_functions.py:40-93 — regularized_gamma_q via lower power series / Lentz continued fraction
+## 3) special_functions.py:96-106 — erfc(x) = Q(1/2, x^2)
+## 4) normal_distribution.py:17-55 — Acklam rational approximation + Newton refinement using erfc & exp
 ```
 
 Even `math.lgamma` and `math.erfc` were removed in Phase 9. Similarly, `wilcoxon_signed_rank` (`from_scratch/statistics/hypothesis_tests.py:86-120`) replaces `scipy.stats.wilcoxon` with an explicit integer-doubled subset-sum dynamic program for $n \le 50$ and tie-corrected normal tail for $n > 50$, while `student_t_two_sided_pvalue` evaluates $I_{\text{df}/(\text{df}+t^2)}(\text{df}/2, 1/2)$ via a Lentz continued-fraction incomplete beta function (`_beta_fraction`).
@@ -376,7 +376,7 @@ def effective_weight(self, *, training=False):
 ```
 
 ```python
-## ACTUAL CURRENT BACKPROP: from_scratch/training/gradient_utils.py:29-34
+## ACTUAL CURRENT BACKPROP: from_scratch/training/gradient_utilities.py:29-34
 def spectral_norm_backward(weight, u, v, sigma, effective_weight_gradient):
     w, u, v, g = map(np.asarray, (weight, u, v, effective_weight_gradient))
     return g / sigma - (np.sum(g * w) / (sigma * sigma)) * np.outer(u, v)
@@ -411,7 +411,7 @@ def circuit(z_angles, condition_angles, weights):
 ```
 
 ```python
-## ACTUAL CURRENT IMPLEMENTATION: from_scratch/models/quantum_circuit.py:26-43
+## ACTUAL CURRENT IMPLEMENTATION: from_scratch/models/parameterized_quantum_circuit.py:26-43
 for wire in range(2):
     one("RY", z[wire], wire, RY)
     one("RX", c[wire], wire, RX)
@@ -425,7 +425,7 @@ p = probabilities(state)
 ```
 
 ```python
-## ACTUAL CURRENT GRADIENT: from_scratch/training/quantum_gradients.py:15-25
+## ACTUAL CURRENT GRADIENT: from_scratch/training/parameter_shift_gradients.py:15-25
 def scalar(zz, cc, ww):
     return float(np.sum(circuit.run_batch(zz, cc, ww)["probabilities"] * g))
 def derivative(zz, cc, ww, where, index):
@@ -442,7 +442,7 @@ In the original project, `loss.backward()` crossed PyTorch's autograd boundary i
 
 ### 6. Adam Optimization & Ridge Regression
 
-- **`AdamOptimizer` (`from_scratch/training/optimizers.py:30-49`):** Manually maintains biased first/second moments $m_t, v_t$, computes $\text{step\_size} = \text{lr}/(1-\beta_1^t)$ and $\text{denom} = \sqrt{v_t}/\sqrt{1-\beta_2^t} + \epsilon$, matching `torch.optim.Adam` to `0.0` across 6 updates (`tol 2e-14`).
+- **`AdamOptimizer` (`from_scratch/training/adam_optimizer.py:30-49`):** Manually maintains biased first/second moments $m_t, v_t$, computes $\text{step\_size} = \text{lr}/(1-\beta_1^t)$ and $\text{denom} = \sqrt{v_t}/\sqrt{1-\beta_2^t} + \epsilon$, matching `torch.optim.Adam` to `0.0` across 6 updates (`tol 2e-14`).
 - **Ridge Regression (`from_scratch/defensive/baselines.py:20-29`):** Instead of calling `sklearn.linear_model.Ridge` or `np.linalg.solve`, minimizes $\frac{1}{2m}\|Xw+b-y\|_2^2 + \frac{\lambda}{2}\|w\|_2^2$ via explicit full-batch gradient descent (`grad = (xb.T @ residual) / m; grad[:-1] += l2 * w[:-1]`).
 
 ---
@@ -450,7 +450,7 @@ In the original project, `loss.backward()` crossed PyTorch's autograd boundary i
 ### 7. Pedagogical Summary for Faculty Defense
 
 - **Why keep NumPy?** NumPy provides contiguous IEEE-754 float32/float64/complex128 array buffers and BLAS `@` without hiding any domain algorithm (no quantum simulator, no autograd, no neural layers, no statistical distribution solvers).
-- **What is Pure Python?** Special functions (`special.py`), distributions (`distributions.py`), Wilson intervals (`confidence.py`), defensive assessment (`defensive_assessment/`), and finite-key TLGR equations (`finite_key_education/`) run strictly in pure Python + `math`.
+- **What is Pure Python?** Special functions (`special_functions.py`), distributions (`normal_distribution.py`), Wilson intervals (`confidence_intervals.py`), defensive assessment (`defensive_assessment/`), and finite-key TLGR equations (`finite_key_education/`) run strictly in pure Python + `math`.
 - **How are Frontend & Original Code Kept Safe?** Streamlit (`frontend/`) only invokes `from_scratch/` adapters and reads frozen artifacts with SHA-256/SHA-1 verification; original `src/`, `checkpoints/`, and `results/` remain untouched.
 
 

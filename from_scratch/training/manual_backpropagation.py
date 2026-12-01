@@ -1,7 +1,7 @@
 """Explicit backward pass for Phase 5 conditional generator and discriminator."""
 import numpy as np
-from .gradient_utils import linear_backward, layer_norm_backward, softmax_backward, spectral_norm_backward
-from .quantum_gradients import parameter_shift_vjp
+from .gradient_utilities import linear_backward, layer_norm_backward, softmax_backward, spectral_norm_backward
+from .parameter_shift_gradients import parameter_shift_vjp
 
 
 def conditional_generator_backward(model, z, c, output_cotangents, *, tau=1.0, uniform=None, hard=False, rng=None, dropout_masks=None, forward_result=None, return_input_gradient=False):

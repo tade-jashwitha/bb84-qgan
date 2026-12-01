@@ -1,8 +1,8 @@
 """Controlled synthetic V5 GAN update; never opens research data/checkpoints."""
 import numpy as np
-from from_scratch.training.backward import (conditional_discriminator_backward,
+from from_scratch.training.manual_backpropagation import (conditional_discriminator_backward,
     conditional_generator_backward,conditional_quantum_generator_backward)
-from from_scratch.training.gradient_utils import clip_grad_norm
+from from_scratch.training.gradient_utilities import clip_grad_norm
 from from_scratch.training.losses import binary_cross_entropy_with_logits,mean_squared_error,physical_objective_v5
 from from_scratch.models.activations import sigmoid
 

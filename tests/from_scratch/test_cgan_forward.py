@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from from_scratch.models.cgan import ConditionalGenerator,canonical_mask_policy
+from from_scratch.models.classical_conditional_generator import ConditionalGenerator,canonical_mask_policy
 
 class GeneratorForwardTests(unittest.TestCase):
     def test_research_architecture_shapes_and_intermediates(self):

@@ -3,12 +3,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from from_scratch.models.cgan import ConditionalGenerator
-from from_scratch.models.discriminator import ConditionalDiscriminator
-from from_scratch.training.backward import conditional_discriminator_backward, conditional_generator_backward
-from from_scratch.training.gradient_utils import spectral_norm_backward, clip_grad_norm, linear_backward
-from from_scratch.training.optimizers import AdamOptimizer
-from from_scratch.training.step import direct_parameters, controlled_v5_step
+from from_scratch.models.classical_conditional_generator import ConditionalGenerator
+from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
+from from_scratch.training.manual_backpropagation import conditional_discriminator_backward, conditional_generator_backward
+from from_scratch.training.gradient_utilities import spectral_norm_backward, clip_grad_norm, linear_backward
+from from_scratch.training.adam_optimizer import AdamOptimizer
+from from_scratch.training.synthetic_training_step import direct_parameters, controlled_v5_step
 
 
 class Phase7BReferenceTests(unittest.TestCase):
@@ -153,7 +153,7 @@ class Phase7BReferenceTests(unittest.TestCase):
 
     def test_gumbel_hard_forward_soft_surrogate_vjp(self):
         from from_scratch.models.gumbel import gumbel_softmax
-        from from_scratch.training.gradient_utils import softmax_backward
+        from from_scratch.training.gradient_utilities import softmax_backward
         logits=np.array([[.2,-.5],[1.1,.3]],dtype=np.float64);uniform=np.array([[.1,.7],[.8,.2]],dtype=np.float64);tau=.63;up=np.array([[.3,-.9],[.5,.2]])
         hard,cache=gumbel_softmax(logits,tau,uniform=uniform,hard=True,return_intermediates=True)
         soft=cache['soft'];manual=softmax_backward(soft,up)/tau
@@ -164,9 +164,9 @@ class Phase7BReferenceTests(unittest.TestCase):
     def test_pennylane_rotation_probability_and_hybrid_gradients_entangled_and_noent(self):
         import pennylane as qml
         from pennylane import numpy as pnp
-        from from_scratch.models.qgan import ConditionalQuantumGenerator
-        from from_scratch.training.quantum_gradients import parameter_shift_vjp
-        from from_scratch.training.backward import conditional_quantum_generator_backward
+        from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
+        from from_scratch.training.parameter_shift_gradients import parameter_shift_vjp
+        from from_scratch.training.manual_backpropagation import conditional_quantum_generator_backward
         from src.qgan.quantum_generator_v4 import ConditionalQuantumGeneratorV4
         from src.qgan.quantum_generator_v4_no_entanglement import ConditionalQuantumGeneratorV4NoEntanglement
         rng=np.random.default_rng(13);z=np.array([[.2,-.3,.1]],np.float64);c=np.array([[.087,.026]],np.float64)
@@ -207,7 +207,7 @@ class Phase7BReferenceTests(unittest.TestCase):
         self.assertGreater(result['grad_norm_g'],0);self.assertTrue(any(not np.array_equal(v,before_d[k]) for k,v in pd.items()))
         self.assertTrue(result['discriminator_parameters_unchanged_during_g_step'])
         self.assertFalse(any(np.shares_memory(v,p) for v in result['d_gradients'].values() for p in pg.values()))
-        from from_scratch.models.qgan import ConditionalQuantumGenerator
+        from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
         qg=ConditionalQuantumGenerator(latent_dim=2,dtype=np.float64,seed=12);qd=ConditionalDiscriminator(policy_dim=5,condition_dim=2,hidden_dims=(4,3),dropout=0,dtype=np.float64,seed=13)
         qpg=direct_parameters(qg,'generator');qpd=direct_parameters(qd,'discriminator');qog=AdamOptimizer(qpg,lr=1e-3);qod=AdamOptimizer(qpd,lr=1e-3);oldw=qg.weights.copy()
         qr=controlled_v5_step(qg,qd,qog,qod,real,condition,z[:,:2],qber_target=np.array([[.05],[.06]]))

@@ -9,13 +9,13 @@ from pathlib import Path
 import platform
 import numpy as np
 
-from from_scratch.bb84.engine import BB84Engine
+from from_scratch.bb84.protocol_simulator import BB84Engine
 from from_scratch.quantum.noise_models import (
     build_depolarizing_noise_model, build_amplitude_damping_noise_model,
     build_phase_damping_noise_model, build_thermal_relaxation_noise_model,
     build_combined_noise_model, compute_basis_qber_from_density_matrices,
 )
-from from_scratch.statistics.confidence import wilson_interval
+from from_scratch.statistics.confidence_intervals import wilson_interval
 from from_scratch.reproducibility import read_git_commit
 
 DATASET_VERSION = "1.0.0"
@@ -221,7 +221,7 @@ def save_dataset(records, directory):
         "python_version":platform.python_version(),"numpy_version":np.__version__,
         "platform":platform.platform(),"source_git_commit":read_git_commit(root),
         "generator_sha256":sha256_file(Path(__file__).resolve()),
-        "quantum_engine_sha256":sha256_file(root/"from_scratch"/"bb84"/"engine.py"),
+        "quantum_engine_sha256":sha256_file(root/"from_scratch"/"bb84"/"protocol_simulator.py"),
         "noise_models_sha256":sha256_file(root/"from_scratch"/"quantum"/"noise_models.py"),
         "rng_algorithm":"NumPy PCG64 via SeedSequence.spawn; protocol engine streams Alice, Bob, quantum outcome, Eve",
         "rng_stream_names":["scenario_replicate_root","sample_size_selection","protocol_seed_then_alice_bob_quantum_eve"],

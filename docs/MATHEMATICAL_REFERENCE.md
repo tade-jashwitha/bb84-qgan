@@ -11,7 +11,7 @@ This undergraduate guide summarizes the supported equations and points to the ex
 
 For a normalized state vector \(|\psi\rangle\in\mathbb C^d\), a unitary gate \(U\in\mathbb C^{d\times d}\) evolves the state as \(|\psi'\rangle=U|\psi\rangle\). A computational-basis measurement gives \(p_j=|\langle j|\psi'\rangle|^2\), with \(\sum_jp_j=1\). A mixed state is a positive semidefinite, unit-trace matrix \(\rho\); a channel with Kraus operators \(K_i\) maps \(\rho' =\sum_i K_i\rho K_i^\dagger\), where trace preservation requires \(\sum_iK_i^\dagger K_i=I\). Sources: `quantum/gates.py`, `statevector.py`, `density.py`, `channels.py`.
 
-BB84's four ideal states are \(|0\rangle,|1\rangle,|+\rangle=(|0\rangle+|1\rangle)/\sqrt2,| -\rangle=(|0\rangle-|1\rangle)/\sqrt2\). The simulator samples Alice bit/basis and Bob basis/outcome with supplied random streams. Sifting keeps matched bases. For \(e\) errors among \(n\) compared sifted bits, observed QBER is \(\hat q=e/n\) when \(n>0\). It is a sample statistic, not a composable finite-key bound. Sources: `bb84/engine.py`, `statistics/confidence.py`.
+BB84's four ideal states are \(|0\rangle,|1\rangle,|+\rangle=(|0\rangle+|1\rangle)/\sqrt2,| -\rangle=(|0\rangle-|1\rangle)/\sqrt2\). The simulator samples Alice bit/basis and Bob basis/outcome with supplied random streams. Sifting keeps matched bases. For \(e\) errors among \(n\) compared sifted bits, observed QBER is \(\hat q=e/n\) when \(n>0\). It is a sample statistic, not a composable finite-key bound. Sources: `bb84/protocol_simulator.py`, `statistics/confidence_intervals.py`.
 
 For independent fair bases the expected sifting fraction is \(1/2\); empirical sifting is matched-basis detections divided by transmitted signals. This expectation assumes ideal independent fair basis choices and is not a guarantee on a finite run.
 
@@ -22,21 +22,21 @@ For a binomial proportion \(\hat p=x/n\) and normal quantile \(z\), Wilson's int
  c=\frac{\hat p+z^2/(2n)}{1+z^2/n},\qquad
  h=\frac{z}{1+z^2/n}\sqrt{\frac{\hat p(1-\hat p)}n+\frac{z^2}{4n^2}}.
 \]
-The interval is \([c-h,c+h]\), for integers \(0\le x\le n, n>0\), and a selected nominal confidence level. Its binomial sampling interpretation does not cover Eve's quantum side information and does not substitute for theorem-specific sampling. Code: `statistics/confidence.py`.
+The interval is \([c-h,c+h]\), for integers \(0\le x\le n, n>0\), and a selected nominal confidence level. Its binomial sampling interpretation does not cover Eve's quantum side information and does not substitute for theorem-specific sampling. Code: `statistics/confidence_intervals.py`.
 
 Binary entropy is \(h_2(p)=-p\log_2p-(1-p)\log_2(1-p)\), continuously defined as zero at endpoints, for \(p\in[0,1]\). Empirical mutual information for a finite joint table is \(I(X;Y)=\sum_{x,y}p(x,y)\log_2[p(x,y)/(p(x)p(y))]\), omitting zero terms. The project's conditional information is a plug-in statistic on recorded labels; it is not Eve's quantum Holevo information. Code: `statistics/information.py` and Phase 1 mappings.
 
 ### Classical and hybrid networks
 
-An affine layer computes \(Y=XW^T+b\); activation and normalization functions are applied in source-defined order. Layer normalization standardizes each row using its feature mean and variance plus epsilon, then learned scale/shift. Spectral normalization scales a matrix by an estimated leading singular value. The cGAN conditions on two values and combines a 16-dimensional latent vector with condition features; the discriminator returns a logit. Exact tensor widths and parameter counts are given by instantiated models in the Phase 15 page and source: `models/cgan.py`, `models/discriminator.py`, `models/layers.py`.
+An affine layer computes \(Y=XW^T+b\); activation and normalization functions are applied in source-defined order. Layer normalization standardizes each row using its feature mean and variance plus epsilon, then learned scale/shift. Spectral normalization scales a matrix by an estimated leading singular value. The cGAN conditions on two values and combines a 16-dimensional latent vector with condition features; the discriminator returns a logit. Exact tensor widths and parameter counts are given by instantiated models in the Phase 15 page and source: `models/classical_conditional_generator.py`, `models/conditional_discriminator.py`, `models/layers.py`.
 
-The hybrid model has classical encoders, a two-qubit statevector circuit, rotation gates and (in its entangled variant) CNOT operations, then four computational-basis probabilities and a classical readout. The circuit's probabilities come from Born's rule. Circuit order must be read from `models/quantum_encoder.py` and `quantum_circuit.py`; the architecture is not an unspecified generic PQC. It is evaluated on a classical simulator.
+The hybrid model has classical encoders, a two-qubit statevector circuit, rotation gates and (in its entangled variant) CNOT operations, then four computational-basis probabilities and a classical readout. The circuit's probabilities come from Born's rule. Circuit order must be read from `models/quantum_input_encoder.py` and `parameterized_quantum_circuit.py`; the architecture is not an unspecified generic PQC. It is evaluated on a classical simulator.
 
 Binary cross entropy with logits has per-example form \(-[y\log\sigma(a)+(1-y)\log(1-\sigma(a))]\); the logit derivative is \(\sigma(a)-y\). Mean squared error is \(m^{-1}\sum_i(\hat y_i-y_i)^2\), with source-specific reduction and scaling. The manual implementations are in `training/losses.py`.
 
-For a supported Pauli rotation gate with one occurrence, \(\partial_\theta f(\theta)=\tfrac12[f(\theta+\pi/2)-f(\theta-\pi/2)]\). The project uses this for supported circuit expectation/probability derivatives and chains it through the hybrid classical readout. It is not a derivative rule for every arbitrary nonlinear loss or for arbitrary repeated gate parameters. Code: `training/quantum_gradients.py`, `backward.py`.
+For a supported Pauli rotation gate with one occurrence, \(\partial_\theta f(\theta)=\tfrac12[f(\theta+\pi/2)-f(\theta-\pi/2)]\). The project uses this for supported circuit expectation/probability derivatives and chains it through the hybrid classical readout. It is not a derivative rule for every arbitrary nonlinear loss or for arbitrary repeated gate parameters. Code: `training/parameter_shift_gradients.py`, `manual_backpropagation.py`.
 
-Global norm clipping uses \(g'=g\min(1,c/\|g\|_2)\) for threshold \(c>0\). Adam maintains first/second moments \(m_t=\beta_1m_{t-1}+(1-\beta_1)g_t\), \(v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2\), bias-corrects them, and applies the configured epsilon/weight-decay convention. Sources: `training/gradient_utils.py`, `optimizers.py`. Exact parity evidence applies to the tested convention and fixtures, not every optimizer variant.
+Global norm clipping uses \(g'=g\min(1,c/\|g\|_2)\) for threshold \(c>0\). Adam maintains first/second moments \(m_t=\beta_1m_{t-1}+(1-\beta_1)g_t\), \(v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2\), bias-corrects them, and applies the configured epsilon/weight-decay convention. Sources: `training/gradient_utilities.py`, `adam_optimizer.py`. Exact parity evidence applies to the tested convention and fixtures, not every optimizer variant.
 
 ### Defensive estimator and finite-key theorem
 
@@ -232,7 +232,7 @@ Notation: `B` is batch size, `d` feature width, `n` signal/sample count, `rho` a
 | `rho_pure=|psi><psi|`; `rho_mix=sum_i w_i |psi_i><psi_i|` | Density `(2^q,2^q)`; mixture weights normalized/validated. | `density.py:pure_state_density,mixed_state_density` | `test_density.py`, `test_reference_parity.py` | DensityMatrix construction; reduced density max error `1.39e-17` in Phase 1 fixture. |
 | `rho'=U rho U†` | Density evolution preserving Hermiticity/trace for unitary `U`. | `density.py:evolve_density` | `test_density.py` | Qiskit density evolution. |
 | `rho_A=Tr_B(rho_AB)` | Explicit index/reshape summation; outputs subsystem density of selected wires. | `density.py:partial_trace` | `test_density.py`, Qiskit reduced-state parity | Quantum-info partial trace; reduced matrix error `1.39e-17` in Phase 1 fixture. |
-| `Tr(rho)=1`; `rho=rho†`; all principal minors nonnegative | Physical-state checks. Determinant for dimensions ≤4 uses the project-owned permutation formula; no eigendecomposition. | `math/linalg.py:matrix_trace,is_hermitian,is_positive_semidefinite`; `density.py:validate_density` | `test_density.py`, `test_channels.py` | Replaces general library matrix checks for supported dimensions. Dimensions >4 intentionally unsupported. |
+| `Tr(rho)=1`; `rho=rho†`; all principal minors nonnegative | Physical-state checks. Determinant for dimensions ≤4 uses the project-owned permutation formula; no eigendecomposition. | `math/linear_algebra.py:matrix_trace,is_hermitian,is_positive_semidefinite`; `density.py:validate_density` | `test_density.py`, `test_channels.py` | Replaces general library matrix checks for supported dimensions. Dimensions >4 intentionally unsupported. |
 | `E(rho)=sum_j K_j rho K_j†`; `sum_j K_j†K_j=I` | CPTP channel map and trace-preserving Kraus completeness. | `quantum/channels.py:apply_kraus_channel,verify_kraus_completeness,compose_kraus_channels,apply_channel_sequence` | `test_channels.py`, `test_noise_reference_parity.py` | Qiskit `Kraus`, `SuperOp`, Aer channel; max density errors `8.88e-16`–`2.22e-15` for listed maps. |
 | `K_I=[I]`; depolarizing Kraus weights; amplitude damping `K0=[[1,0],[0,sqrt(1-g)]]`, `K1=[[0,sqrt(g)],[0,0]]`; phase damping diagonal Kraus | One-qubit channels; parameters are probability/decay values in `[0,1]`. | `quantum/noise_models.py:get_identity_kraus,get_depolarizing_kraus,get_amplitude_damping_kraus,get_phase_damping_kraus` | `test_noise_models.py`, `test_noise_reference_parity.py` | Qiskit/Aer channel constructors; errors in Phase 2 report, all below `1e-10`. |
 | `gamma=1-e^(-t/T1)`; residual phase rate `max(0,1/T2-1/(2T1))`; composition `GAD(gamma,q)` then phase damping | Thermal relaxation under source's T1/T2/population convention. | `noise_models.py:validate_thermal_parameters,get_thermal_relaxation_kraus` | `test_noise_models.py`, Aer SuperOp parity | Thermal relaxation instruction; largest documented SuperOp error `1.33e-15`. Model assumptions are not generalized beyond source convention. |
@@ -241,14 +241,14 @@ Notation: `B` is batch size, `d` feature width, `n` signal/sample count, `rho` a
 
 | Equation and symbols | Purpose; shapes | Source function | Verification/test | Original operation replaced / numerical result |
 |---|---|---|---|---|
-| `psi_(b,Z)=|b>`; `psi_(b,X)=H|b>` | Encode Alice's bit in one of two bases. | `bb84/alice.py:prepare_bb84_state` | `test_bb84_protocol.py`, Qiskit parity | Circuit preparation; deterministic four-state comparison max error `0`. |
-| `P(k|rho)=<k|rho|k>`; sample with categorical CDF | Bob measures in the chosen basis; X basis uses H before computational measurement. | `bb84/bob.py:measure_qubit`; `bb84/engine.py:BB84Engine.simulate` | `test_bb84_protocol.py`, `test_bb84_reference_parity.py` | Qiskit circuit/Aer sampling; stochastic streams intentionally need not match. |
-| `S={i:basis_A[i]=basis_B[i]}`; `eta_sift=|S|/n`; `QBER=k/n` | Reconcile basis, sift bits and count disagreements. Empty-key convention is tested. | `bb84/bob.py:reconcile_bases,error_statistics`; `engine.py:simulate` | `test_bb84_protocol.py` | Original circuit protocol; fixed-input sift/QBER parity exact. |
-| `I(A;E|Bpub)=sum p(a,e,b) log2[p(a,e|b)/(p(a|b)p(e|b))]` | Empirical conditional mutual information for the implemented probe observations. | `bb84/metrics.py:conditional_mutual_information` | `test_bb84_protocol.py`, `test_eve_information_cmi.py` | Replaces original metric aggregation, not an attack optimizer. |
-| `z=Phi^-1((1+C)/2)`; Wilson center `(p+z²/(2n))/(1+z²/n)`; half-width `z/(1+z²/n)*sqrt(p(1-p)/n+z²/(4n²))`, where `p=k/n` | 95% (or requested confidence) interval for binomial QBER, avoiding normal-Wald boundary behavior. | `statistics/confidence.py:standard_normal_critical,wilson_interval,evaluate_binomial_qber` | `test_statistics.py`; frozen record comparison | Replaces SciPy/reference Wilson calculations; exact equality on 2,304 records. |
-| `safe=max(Q_budget-margin,0)`; compare interval endpoints with safe/budget | Source feasibility categories and protocol-abort rule; no redefinition. | `confidence.py:classify_feasibility,protocol_aborted` | `test_statistics.py`; `test_dataset_reference_parity.py` | Source labels recompute exactly on all v2 records. |
-| `Q(a,x)=Gamma(a,x)/Gamma(a)` from lower-gamma power series or upper-gamma continued fraction; `erfc(x)=Q(1/2,x²)`; `log Gamma(z)` by Lanczos/reflection | Supplies the project-owned normal CDF/tails and log-beta prefactor; only elementary `exp`, `log`, `sin`, `sqrt` calls remain from `math`. | `statistics/special.py:log_gamma_positive,regularized_gamma_q,complementary_error_function` | `test_statistics.py:test_project_owned_special_functions_against_scipy` | Replaces `math.lgamma` and `math.erfc`; gamma-Q reference max error `3.61e-15`, log-gamma `1.78e-15` on the listed grid. |
-| `Phi(x)=0.5*erfc(-x/sqrt(2))`; inverse by Acklam rational approximation plus bounded Newton steps; `I_x(a,b)` by continued fraction; t CDF/quantile from incomplete beta | Source statistical CDF/quantile routines, paired t summaries and Wilcoxon signed rank. | `statistics/distributions.py`; `statistics/hypothesis_tests.py:regularized_incomplete_beta,student_t_cdf,student_t_quantile,wilcoxon_signed_rank,paired_statistical_comparison` | `test_statistics.py` | Replaces SciPy benchmark calls. Final Phase 9 normal CDF/quantile max errors `1.67e-16`/`1.78e-15`; Student-t `3.33e-15`/`4.01e-13`; paired t p-value difference `~7.2e-16`; Wilcoxon matched fixture. |
+| `psi_(b,Z)=|b>`; `psi_(b,X)=H|b>` | Encode Alice's bit in one of two bases. | `bb84/state_preparation.py:prepare_bb84_state` | `test_bb84_protocol.py`, Qiskit parity | Circuit preparation; deterministic four-state comparison max error `0`. |
+| `P(k|rho)=<k|rho|k>`; sample with categorical CDF | Bob measures in the chosen basis; X basis uses H before computational measurement. | `bb84/measurement.py:measure_qubit`; `bb84/protocol_simulator.py:BB84Engine.simulate` | `test_bb84_protocol.py`, `test_bb84_reference_parity.py` | Qiskit circuit/Aer sampling; stochastic streams intentionally need not match. |
+| `S={i:basis_A[i]=basis_B[i]}`; `eta_sift=|S|/n`; `QBER=k/n` | Reconcile basis, sift bits and count disagreements. Empty-key convention is tested. | `bb84/measurement.py:reconcile_bases,error_statistics`; `engine.py:simulate` | `test_bb84_protocol.py` | Original circuit protocol; fixed-input sift/QBER parity exact. |
+| `I(A;E|Bpub)=sum p(a,e,b) log2[p(a,e|b)/(p(a|b)p(e|b))]` | Empirical conditional mutual information for the implemented probe observations. | `bb84/protocol_metrics.py:conditional_mutual_information` | `test_bb84_protocol.py`, `test_eve_information_cmi.py` | Replaces original metric aggregation, not an attack optimizer. |
+| `z=Phi^-1((1+C)/2)`; Wilson center `(p+z²/(2n))/(1+z²/n)`; half-width `z/(1+z²/n)*sqrt(p(1-p)/n+z²/(4n²))`, where `p=k/n` | 95% (or requested confidence) interval for binomial QBER, avoiding normal-Wald boundary behavior. | `statistics/confidence_intervals.py:standard_normal_critical,wilson_interval,evaluate_binomial_qber` | `test_statistics.py`; frozen record comparison | Replaces SciPy/reference Wilson calculations; exact equality on 2,304 records. |
+| `safe=max(Q_budget-margin,0)`; compare interval endpoints with safe/budget | Source feasibility categories and protocol-abort rule; no redefinition. | `confidence_intervals.py:classify_feasibility,protocol_aborted` | `test_statistics.py`; `test_dataset_reference_parity.py` | Source labels recompute exactly on all v2 records. |
+| `Q(a,x)=Gamma(a,x)/Gamma(a)` from lower-gamma power series or upper-gamma continued fraction; `erfc(x)=Q(1/2,x²)`; `log Gamma(z)` by Lanczos/reflection | Supplies the project-owned normal CDF/tails and log-beta prefactor; only elementary `exp`, `log`, `sin`, `sqrt` calls remain from `math`. | `statistics/special_functions.py:log_gamma_positive,regularized_gamma_q,complementary_error_function` | `test_statistics.py:test_project_owned_special_functions_against_scipy` | Replaces `math.lgamma` and `math.erfc`; gamma-Q reference max error `3.61e-15`, log-gamma `1.78e-15` on the listed grid. |
+| `Phi(x)=0.5*erfc(-x/sqrt(2))`; inverse by Acklam rational approximation plus bounded Newton steps; `I_x(a,b)` by continued fraction; t CDF/quantile from incomplete beta | Source statistical CDF/quantile routines, paired t summaries and Wilcoxon signed rank. | `statistics/normal_distribution.py`; `statistics/hypothesis_tests.py:regularized_incomplete_beta,student_t_cdf,student_t_quantile,wilcoxon_signed_rank,paired_statistical_comparison` | `test_statistics.py` | Replaces SciPy benchmark calls. Final Phase 9 normal CDF/quantile max errors `1.67e-16`/`1.78e-15`; Student-t `3.33e-15`/`4.01e-13`; paired t p-value difference `~7.2e-16`; Wilcoxon matched fixture. |
 | `c=[q_budget,gamma_hat]`; `a=[w0,w1,w0 alpha,w0 beta,w1 theta_norm]` | Canonical observable and policy features; preserve existing partitions; normalization uses only training partition when fitted. | `dataset/schema.py:record_to_arrays`; `dataset/normalization.py:ConditionNormalizer`; `dataset/partitioning.py`; `dataset/sampling.py`; `dataset/batch_iterator.py` | schema/sampling/normalization/loader suites | Replaces source/Torch feature path and sampler; feature arrays/fixed batches matched; weighted frequency max deviation `9.2e-4` in 100,000 draws, within five standard errors. |
 
 ### Neural networks and learning
@@ -261,19 +261,19 @@ Notation: `B` is batch size, `d` feature width, `n` signal/sample count, `rho` a
 | `drop(x)=x*m/(1-p)` with Bernoulli mask `m`; identity in eval | Inverted dropout with injectable mask for reference comparison. | `models/layers.py:Dropout` | `test_model_layers.py`, parity tests | Torch dropout mask behavior. |
 | `W_eff=W/sigma`, `sigma=u^T W v`; power iteration updates `u,v` | Per-layer spectral normalization, with persistent vectors. | `models/layers.py:SpectralNormLinear` | `test_model_layers.py`, `test_cgan_reference_parity.py` | Torch spectral parametrization; weights, buffer update and derivative parity. |
 | `softmax_i(x)=exp(x_i-m)/sum_j exp(x_j-m)`; `g=-log(-log(u))`; `softmax((logits+g)/tau)` | Gumbel family choice; hard one-hot forward and soft straight-through backward. | `models/activations.py:softmax`; `models/gumbel.py:gumbel_softmax` | `test_gumbel.py`, `test_phase7b_reference.py` | Torch Gumbel-Softmax; fixed-uniform forward and VJP matched exactly in reported fixture. |
-| cGAN trunk: `[z,c]→Linear→LN→LeakyReLU→Dropout` twice; family `2`, PIR `2`, probe `1`; policy mask as above | Generate two-family distribution and bounded parameters, then canonical five outputs. | `models/cgan.py:ConditionalGenerator.forward,canonical_mask_policy` | cGAN forward/reference tests | Torch modules and source policy multiplication; all compared checkpoint intermediates and outputs. |
-| D: `[policy,c]→SN Linear→LeakyReLU→Dropout` twice→SN Linear(1) | Return real/fake logit without sigmoid. | `models/discriminator.py:ConditionalDiscriminator.forward` | discriminator/reference parity tests | Torch sequential discriminator; every layer/logit parity. |
-| `c_s=clip((c-c0)/s,-4,4)`; `phi_z=pi*tanh(W_z z+b_z)`; `phi_c=pi*tanh(W_c c_s+b_c)` | QGAN two encoders output two angles each. | `models/quantum_encoder.py:V4QuantumEncoder.forward` | `test_quantum_encoder.py`, QGAN reference tests | Torch encoder and clipping; float32 stage errors in validation table. |
-| `psi=U(phi) |00>`; `p_i=|psi_i|²`; readout `[p,c_s]→Linear(6,32)→tanh→Linear(32,5)` | Two-qubit hybrid generator; readout outputs family softmax, three sigmoid values, canonical mask. | `models/quantum_circuit.py:V4ParameterizedCircuit.run`; `models/qgan.py:ConditionalQuantumGenerator.forward`; `models/quantum_output.py:V4QuantumReadout.forward` | circuit/QGAN forward parity tests | PennyLane QNode/`probs` plus Torch layers; available E8 checkpoint state key/shape/dtype and forward parity verified. |
+| cGAN trunk: `[z,c]→Linear→LN→LeakyReLU→Dropout` twice; family `2`, PIR `2`, probe `1`; policy mask as above | Generate two-family distribution and bounded parameters, then canonical five outputs. | `models/classical_conditional_generator.py:ConditionalGenerator.forward,canonical_mask_policy` | cGAN forward/reference tests | Torch modules and source policy multiplication; all compared checkpoint intermediates and outputs. |
+| D: `[policy,c]→SN Linear→LeakyReLU→Dropout` twice→SN Linear(1) | Return real/fake logit without sigmoid. | `models/conditional_discriminator.py:ConditionalDiscriminator.forward` | discriminator/reference parity tests | Torch sequential discriminator; every layer/logit parity. |
+| `c_s=clip((c-c0)/s,-4,4)`; `phi_z=pi*tanh(W_z z+b_z)`; `phi_c=pi*tanh(W_c c_s+b_c)` | QGAN two encoders output two angles each. | `models/quantum_input_encoder.py:V4QuantumEncoder.forward` | `test_quantum_input_encoder.py`, QGAN reference tests | Torch encoder and clipping; float32 stage errors in validation table. |
+| `psi=U(phi) |00>`; `p_i=|psi_i|²`; readout `[p,c_s]→Linear(6,32)→tanh→Linear(32,5)` | Two-qubit hybrid generator; readout outputs family softmax, three sigmoid values, canonical mask. | `models/parameterized_quantum_circuit.py:V4ParameterizedCircuit.run`; `models/hybrid_quantum_generator.py:ConditionalQuantumGenerator.forward`; `models/quantum_probability_readout.py:V4QuantumReadout.forward` | circuit/QGAN forward parity tests | PennyLane QNode/`probs` plus Torch layers; available E8 checkpoint state key/shape/dtype and forward parity verified. |
 | `BCE(x,y)=max(x,0)-xy+log(1+e^-|x|)`; `dL/dx=sigmoid(x)-y` | Stable logit BCE and reduction-aware derivative. | `training/losses.py:binary_cross_entropy_with_logits` | manual finite-difference and Phase 7B reference tests | Torch BCE-with-logits; gradient max abs `1.39e-17`. |
 | `MSE=mean((x-y)^2)`; derivative `2(x-y)/N` | Mean/sum/none square error. | `training/losses.py:mean_squared_error` | manual and Phase 7B reference tests | Torch MSE; gradient max abs `0`. |
 | V3: `d_PIR=alpha/4`, `d_probe=sin²(theta)`; `q=n+d-2nd`; `L_feas=mean[w_PIR(max(q_PIR-safe,0)/.05)^2+w_probe(max(q_probe-safe,0)/.05)^2]` | Soft family-weighted V3 disturbance feasibility objective, with `safe=max(budget-.015,0)` under the source defaults. | `training/losses.py:feasibility_loss_v3` | Phase 7A/7B objective and finite-difference fixtures | Replaces source Torch objective; coefficients/margins retained. |
-| V5: `e=(1-sin(theta))/2`; `I_PIR=alpha/2`; `I_probe=(1-H2(e))/2`; `d_PIR=alpha/4`; `d_probe=(1-cos(theta))/4`; `q=n+d-2nd`; `P=mean[(max(q-target,0)/.05)^2]` | Hard-selected family forward with straight-through family derivative; generator loss `L_adv + .1 L_MSE + 2P - 2I`. `H2` is base-2 binary entropy with the source clamp. | `training/losses.py:physical_objective_v5,compose_v5_generator_loss`; `training/step.py:controlled_v5_step` | Phase 7B Torch values/gradients and synthetic G/D update | Preserves source V5 coefficients and selected-family behavior; this is a controlled synthetic step, not a historical training replay. |
-| `dX=G W`; `dW=G^T X`; `db=sum_rows(G)`; `dsoftmax=p*(g-sum(pg))` | Explicit VJPs through Linear, heads and softmax. | `training/gradient_utils.py`; `training/backward.py:conditional_generator_backward,conditional_discriminator_backward` | Phase 7A/7B tests, centered finite differences | Torch autograd; discriminator max grad abs `4.44e-16`, cGAN max `1.71e-15`. |
-| `dW=G/sigma - <G,W> uv^T/sigma²` for detached `u,v` | VJP through effective spectral-normalized weight. | `training/gradient_utils.py:spectral_norm_backward` | Phase 7B Torch parity | Max abs `2.22e-16`; source uses power iteration, not SVD. |
-| `dL/dphi=[L(phi+pi/2)-L(phi-pi/2)]/2` | Parameter-shift derivative per Pauli rotation; classical chain rule propagates to encoders/readout/inputs. | `training/quantum_gradients.py:parameter_shift_vjp`; `training/backward.py:conditional_quantum_generator_backward` | PennyLane, finite difference, entangled/CNOT-free tests | QNode autograd replaced by explicit shift; max parameter-gradient error `2.22e-16` entangled and `5.55e-17` CNOT-free. |
-| `g_bar=g*min(1,M/(||g||+1e-6))` | Global L2 norm clipping across gradient mapping. | `training/gradient_utils.py:clip_grad_norm` | `test_training_manual.py`, Phase 7B | Torch clip; matches fixture. |
-| `m_t=beta1*m+(1-beta1)g`, `v_t=beta2*v+(1-beta2)g²`; bias-correct; `p-=lr*mhat/(sqrt(vhat)+eps)` | Named, grouped non-AMSGrad Adam with source epsilon placement/weight decay. | `training/optimizers.py:AdamOptimizer.step` | Phase 7B six-step Torch parity; Phase 8 checkpoint resume | Torch Adam; parameter updates max absolute `0` across six updates. |
+| V5: `e=(1-sin(theta))/2`; `I_PIR=alpha/2`; `I_probe=(1-H2(e))/2`; `d_PIR=alpha/4`; `d_probe=(1-cos(theta))/4`; `q=n+d-2nd`; `P=mean[(max(q-target,0)/.05)^2]` | Hard-selected family forward with straight-through family derivative; generator loss `L_adv + .1 L_MSE + 2P - 2I`. `H2` is base-2 binary entropy with the source clamp. | `training/losses.py:physical_objective_v5,compose_v5_generator_loss`; `training/synthetic_training_step.py:controlled_v5_step` | Phase 7B Torch values/gradients and synthetic G/D update | Preserves source V5 coefficients and selected-family behavior; this is a controlled synthetic step, not a historical training replay. |
+| `dX=G W`; `dW=G^T X`; `db=sum_rows(G)`; `dsoftmax=p*(g-sum(pg))` | Explicit VJPs through Linear, heads and softmax. | `training/gradient_utilities.py`; `training/manual_backpropagation.py:conditional_generator_backward,conditional_discriminator_backward` | Phase 7A/7B tests, centered finite differences | Torch autograd; discriminator max grad abs `4.44e-16`, cGAN max `1.71e-15`. |
+| `dW=G/sigma - <G,W> uv^T/sigma²` for detached `u,v` | VJP through effective spectral-normalized weight. | `training/gradient_utilities.py:spectral_norm_backward` | Phase 7B Torch parity | Max abs `2.22e-16`; source uses power iteration, not SVD. |
+| `dL/dphi=[L(phi+pi/2)-L(phi-pi/2)]/2` | Parameter-shift derivative per Pauli rotation; classical chain rule propagates to encoders/readout/inputs. | `training/parameter_shift_gradients.py:parameter_shift_vjp`; `training/manual_backpropagation.py:conditional_quantum_generator_backward` | PennyLane, finite difference, entangled/CNOT-free tests | QNode autograd replaced by explicit shift; max parameter-gradient error `2.22e-16` entangled and `5.55e-17` CNOT-free. |
+| `g_bar=g*min(1,M/(||g||+1e-6))` | Global L2 norm clipping across gradient mapping. | `training/gradient_utilities.py:clip_grad_norm` | `test_training_manual.py`, Phase 7B | Torch clip; matches fixture. |
+| `m_t=beta1*m+(1-beta1)g`, `v_t=beta2*v+(1-beta2)g²`; bias-correct; `p-=lr*mhat/(sqrt(vhat)+eps)` | Named, grouped non-AMSGrad Adam with source epsilon placement/weight decay. | `training/adam_optimizer.py:AdamOptimizer.step` | Phase 7B six-step Torch parity; Phase 8 checkpoint resume | Torch Adam; parameter updates max absolute `0` across six updates. |
 
 ### Verification scope note
 
@@ -571,7 +571,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
    - Pauli/Hadamard: $I = \begin{pmatrix}1&0\\0&1\end{pmatrix}$, $X = \begin{pmatrix}0&1\\1&0\end{pmatrix}$, $Y = \begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $Z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$, $H = \frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
    - Rotations: $R_X(\theta) = \cos(\theta/2)I - i\sin(\theta/2)X$, $R_Y(\theta) = \cos(\theta/2)I - i\sin(\theta/2)Y$, $R_Z(\theta) = \text{diag}(e^{-i\theta/2}, e^{i\theta/2})$.
    - Two-qubit gates: $\text{CNOT}_{|q_1 q_0\rangle}$, $U_{\text{FPB}}(\theta_E)$, $U_{\text{CR}}(\theta_E) = \begin{pmatrix}1&0&0&0\\0&\cos\theta&0&-\sin\theta\\0&0&1&0\\0&\sin\theta&0&\cos\theta\end{pmatrix}$.
-2. **Source File:** `from_scratch/quantum/gates.py`; `from_scratch/bb84/attacks.py`
+2. **Source File:** `from_scratch/quantum/gates.py`; `from_scratch/bb84/eavesdropping_models.py`
 3. **Function / Class:** `I`, `X`, `Y`, `Z`, `H`, `RX`, `RY`, `RZ`, `CNOT`; `build_probe_unitary`, `ControlledRotationModel.__init__`
 4. **Line Numbers:** `gates.py:21–54`; `attacks.py:29–33, 50–54`
 5. **External Functions Used:** `np.eye`, `np.array`, `np.exp`, `np.isfinite`, `math.sqrt`, `math.cos`, `math.sin`, `math.isfinite`.
@@ -591,7 +591,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 3. Born Probability Calculations
 1. **Mathematical Formula:** Pure state $p_j = |\langle j|\psi\rangle|^2 = |\psi_j|^2$, $\sum_j p_j = 1$; density matrix $p_i = \langle i|\rho|i\rangle = \text{Re}(\rho_{ii})$; basis-rotated measurement applies $H$ before computational-basis readout when basis is $X$. Sampling draws $u \in [0,1)$ and returns smallest $k$ with $u < \sum_{i \le k} p_i$.
-2. **Source File:** `from_scratch/quantum/statevector.py`; `from_scratch/quantum/density.py`; `from_scratch/bb84/bob.py`
+2. **Source File:** `from_scratch/quantum/statevector.py`; `from_scratch/quantum/density.py`; `from_scratch/bb84/measurement.py`
 3. **Function / Class:** `probabilities`, `measure`; `measurement_probabilities`; `born_probabilities`, `measure_state`
 4. **Line Numbers:** `statevector.py:126–150`; `density.py:115–125`; `bob.py:19–32`
 5. **External Functions Used:** `np.abs`, `np.diag`, `np.maximum`, `np.zeros_like`, `np.any`, `sum`. Sampling delegates to `sample_categorical` (`rng.random()`).
@@ -601,13 +601,13 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 4. Density Matrix Construction
 1. **Mathematical Formula:** Pure $\rho = |\psi\rangle\langle\psi|$; mixed $\rho = \sum_k p_k |\psi_k\rangle\langle\psi_k|$; unitary evolution $\rho' = U\rho U^\dagger$. Physical validation: $\rho = \rho^\dagger$, $\text{Tr}(\rho) = 1$, and $\rho \succeq 0$ via closed-form $2\times 2$ eigenvalues $\lambda_\pm = \frac{a+d}{2} \pm \sqrt{\left(\frac{a-d}{2}\right)^2 + |b|^2}$ or Leibniz principal minors up to $4\times 4$.
-2. **Source File:** `from_scratch/quantum/density.py`; `from_scratch/math/linalg.py`
+2. **Source File:** `from_scratch/quantum/density.py`; `from_scratch/math/linear_algebra.py`
 3. **Function / Class:** `pure_state_density`, `mixed_state_density`, `evolve_density`, `validate_density`; `matrix_trace`, `is_hermitian`, `is_positive_semidefinite_2x2`, `_determinant_by_permutations`, `is_positive_semidefinite`
-4. **Line Numbers:** `density.py:14–77`; `linalg.py:18–92`
+4. **Line Numbers:** `density.py:14–77`; `linear_algebra.py:18–92`
 5. **External Functions Used:** `np.outer`, `np.zeros`, `np.asarray`, `np.allclose`, `np.eye`, `np.sqrt`, `np.ix_`, `@`, `.conj()`, `.T`, `itertools.permutations`, `sum`.
 6. **From-Scratch Status:** **Yes.** No `qiskit.quantum_info.DensityMatrix` and no `np.linalg.eig`/`det`.
 7. **Validation Evidence:** `test_density.py`, `test_channels.py`.
-8. **Limitations:** Explicit PSD minor validation raises `NotImplementedError` for dimension $> 4$ (`linalg.py:78–79`, `density.py:73–74`).
+8. **Limitations:** Explicit PSD minor validation raises `NotImplementedError` for dimension $> 4$ (`linear_algebra.py:78–79`, `density.py:73–74`).
 
 #### 5. Partial Trace
 1. **Mathematical Formula:** $(\rho_{\text{keep}})_{a,b} = \sum_e \rho_{(a,e),(b,e)}$ over matching bit patterns on `trace_out` wires, preserving ascending order of kept wires.
@@ -635,7 +635,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 7. QBER (Empirical & Analytical)
 1. **Mathematical Formula:** Empirical $\text{QBER} = \frac{k}{n_{\text{sifted}}} = \frac{1}{|S|}\sum_{i \in S}\mathbb{I}[a_i \neq b_i]$ overall and split by $Z/X$ bases. Analytical channel predictions: Depolarizing $p/2$; Amplitude damping $q_Z = f_1\gamma, q_X = (1-\sqrt{1-\gamma})/2$; Phase damping $q_Z = 0, q_X = (1-\sqrt{1-\lambda})/2$; Thermal $q_Z = (1-e^{-t/T_1})/2, q_X = (1-e^{-t/T_2})/2$; Compound $q_1 + q_2 - 2q_1q_2$; PIR $\alpha/4$; CR probe $(1-\cos\theta)/4$.
-2. **Source File:** `from_scratch/bb84/bob.py`; `from_scratch/bb84/engine.py`; `from_scratch/quantum/noise_models.py`; `from_scratch/bb84/attacks.py`
+2. **Source File:** `from_scratch/bb84/measurement.py`; `from_scratch/bb84/protocol_simulator.py`; `from_scratch/quantum/noise_models.py`; `from_scratch/bb84/eavesdropping_models.py`
 3. **Function / Class:** `reconcile_bases`, `error_statistics`; `BB84Engine.simulate`; `predict_*_qber`, `compute_basis_qber_from_density_matrices`; `ControlledRotationModel.theoretical_disturbance`
 4. **Line Numbers:** `bob.py:35–64`; `engine.py:62–173`; `noise_models.py:176–229, 264–293`; `attacks.py:20–21, 42, 56`
 5. **External Functions Used:** `np.flatnonzero`, `np.count_nonzero`, `np.char.strip`, `np.char.upper`, `np.isin`, `math.sqrt`, `math.expm1`, `math.cos`.
@@ -645,7 +645,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 8. Entropy
 1. **Mathematical Formula:** Binary Shannon entropy $H_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ with $H_2(0)=H_2(1)=0$. Truncated TLGR entropy: $h(x) = H_2(x)$ for $x \le 0.5$, else $1.0$. Clamped training entropy ($p \in [10^{-7}, 1-10^{-7}]$) and derivative $\frac{dH_2}{dp} = \log_2\left(\frac{1-p}{p}\right)$ (zero outside clamp).
-2. **Source File:** `from_scratch/math/probability.py`; `from_scratch/bb84/metrics.py`; `from_scratch/training/losses.py`; `from_scratch/finite_key_education/engine.py`
+2. **Source File:** `from_scratch/math/probability.py`; `from_scratch/bb84/protocol_metrics.py`; `from_scratch/training/losses.py`; `from_scratch/finite_key_education/engine.py`
 3. **Function / Class:** `binary_entropy`; `binary_entropy`; `_binary_entropy_and_derivative`; `binary_entropy_truncated`
 4. **Line Numbers:** `probability.py:60–72`; `metrics.py:7–13`; `losses.py:41–48`; `finite_key_education/engine.py:21–32`
 5. **External Functions Used:** `math.log2`, `math.isfinite`, `np.log2`, `np.clip`, `np.where`.
@@ -655,7 +655,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 9. Conditional Mutual Information (CMI)
 1. **Mathematical Formula:** $\hat{I}(A; E \mid B_{\text{pub}}) = \sum_{b \in \{Z,X\}} \frac{n_b}{n} \sum_{(a,e)} \frac{c_{b}(a,e)}{n_b} \log_2\left(\frac{c_b(a,e) \cdot n_b}{c_b(a) c_b(e)}\right)$, clamped $\ge 0$.
-2. **Source File:** `from_scratch/bb84/metrics.py`
+2. **Source File:** `from_scratch/bb84/protocol_metrics.py`
 3. **Function / Class:** `conditional_mutual_information`
 4. **Line Numbers:** `16–40`
 5. **External Functions Used:** `np.log2`, `np.generic` (scalar conversion), Python `dict` counting.
@@ -665,7 +665,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 10. Wilson Confidence Intervals
 1. **Mathematical Formula:** $z = \Phi^{-1}\left(\frac{1+C}{2}\right)$, $\hat{p} = \frac{k}{n}$, $\text{center} = \frac{k + z^2/2}{n + z^2}$, $\text{margin} = \frac{z}{1 + z^2/n}\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}$, $\text{LCB} = \max(0, \text{center}-\text{margin})$ ($0$ if $k=0$), $\text{UCB} = \min(1, \text{center}+\text{margin})$ ($1$ if $k=n$).
-2. **Source File:** `from_scratch/statistics/confidence.py`
+2. **Source File:** `from_scratch/statistics/confidence_intervals.py`
 3. **Function / Class:** `standard_normal_critical`, `wilson_interval`, `classify_feasibility`, `protocol_aborted`, `evaluate_binomial_qber`, `empirical_outcome_stats`
 4. **Line Numbers:** `30–96`
 5. **External Functions Used:** `math.sqrt`, `math.isfinite`. Uses project-owned `normal_quantile`.
@@ -680,9 +680,9 @@ This document verifies all **28 mathematical algorithms** specified in the origi
    - $\text{erfc}(x) = Q(1/2, x^2)$ for $x \ge 0$ (and $2 - Q(1/2, x^2)$ for $x < 0$).
    - Normal CDF $\Phi(x) = \frac{1}{2}\text{erfc}(-x/\sqrt{2})$; Inverse normal $\Phi^{-1}(p)$ via Acklam rational approximation + up to 3 Newton steps.
    - Categorical normalization & sampling; stable softmax $e^{x_i - \max x}/\sum_j e^{x_j - \max x}$.
-2. **Source File:** `from_scratch/statistics/special.py`; `from_scratch/statistics/distributions.py`; `from_scratch/math/probability.py`
+2. **Source File:** `from_scratch/statistics/special_functions.py`; `from_scratch/statistics/normal_distribution.py`; `from_scratch/math/probability.py`
 3. **Function / Class:** `log_gamma_positive`, `regularized_gamma_q`, `complementary_error_function`; `normal_cdf`, `normal_quantile`; `normalize_weights`, `validate_distribution`, `sample_categorical`, `softmax`
-4. **Line Numbers:** `special.py:24–106`; `distributions.py:7–55`; `probability.py:11–85`
+4. **Line Numbers:** `special_functions.py:24–106`; `normal_distribution.py:7–55`; `probability.py:11–85`
 5. **External Functions Used:** `math.log`, `math.exp`, `math.sin`, `math.sqrt`, `math.isfinite`, `math.isinf`, `math.isnan`; `np.max`, `np.exp`, `np.sum`; `rng.random()`.
 6. **From-Scratch Status:** **Yes.** Phase 9 removed even `math.lgamma` and `math.erfc`.
 7. **Validation Evidence:** `test_statistics.py`, `test_probability.py`. vs. SciPy: `log_gamma` max error `1.78e-15`, `gamma_q` `3.61e-15`, `normal_cdf` `1.67e-16`, `normal_quantile` `1.78e-15`.
@@ -746,9 +746,9 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 1. **Mathematical Formula:**
    - Generator: $h_0 = [z, c] \in \mathbb{R}^{B \times 18} \to [\text{Linear} \to \text{LayerNorm} \to \text{LeakyReLU}_{0.2} \to \text{Dropout}]^{\times 2} \to$ heads (`family` 2D softmax/Gumbel, `pir` 2D sigmoid, `probe` 1D sigmoid) $\to a_{\text{masked}} = [w_0, w_1, w_0\alpha, w_0\beta, w_1\theta_{\text{norm}}]$.
    - Discriminator: $[a_{\text{masked}}, c] \in \mathbb{R}^{B \times 7} \to [\text{SpectralLinear} \to \text{LeakyReLU}_{0.2} \to \text{Dropout}]^{\times 2} \to \text{SpectralLinear}(64, 1) \to \text{logit}$.
-2. **Source File:** `from_scratch/models/cgan.py`; `from_scratch/models/discriminator.py`
+2. **Source File:** `from_scratch/models/classical_conditional_generator.py`; `from_scratch/models/conditional_discriminator.py`
 3. **Function / Class:** `canonical_mask_policy`, `ConditionalGenerator`; `ConditionalDiscriminator`
-4. **Line Numbers:** `cgan.py:10–79`; `discriminator.py:8–63`
+4. **Line Numbers:** `classical_conditional_generator.py:10–79`; `conditional_discriminator.py:8–63`
 5. **External Functions Used:** `np.concatenate`, `np.asarray`, `@`, `math.pi`, `rng.random()`.
 6. **From-Scratch Status:** **Yes.** Replaces PyTorch `nn.Module` forward passes.
 7. **Validation Evidence:** `test_cgan_forward.py`, `test_discriminator_forward.py`, `test_cgan_reference_parity.py`. Generator float32 max error vs. Torch `1.1921e-6`, discriminator `1.1921e-7`.
@@ -759,19 +759,19 @@ This document verifies all **28 mathematical algorithms** specified in the origi
    - Encoder: $c_s = \text{clip}((c - c_0)/s, -4, 4)$; $\phi_z = \pi\tanh(W_z z + b_z)$; $\phi_c = \pi\tanh(W_c c_s + b_c)$.
    - Circuit: $|\psi(\phi, w)\rangle = \left(\prod_{\ell=0}^{L-1} \text{CNOT}_{0,1} \prod_{q=0}^1 R_Z(w_{\ell,q,1}) R_Y(w_{\ell,q,0})\right) \left(\prod_{q=0}^1 R_X(\phi_{c,q}) R_Y(\phi_{z,q})\right)|00\rangle$.
    - Readout: $[p_{00}, p_{01}, p_{10}, p_{11}, c_{s,0}, c_{s,1}] \to \text{Linear}(6,32) \to \tanh \to \text{Linear}(32,5) \to$ softmax/sigmoid heads + canonical 5D mask.
-2. **Source File:** `from_scratch/models/quantum_encoder.py`; `from_scratch/models/quantum_circuit.py`; `from_scratch/models/quantum_output.py`; `from_scratch/models/qgan.py`
+2. **Source File:** `from_scratch/models/quantum_input_encoder.py`; `from_scratch/models/parameterized_quantum_circuit.py`; `from_scratch/models/quantum_probability_readout.py`; `from_scratch/models/hybrid_quantum_generator.py`
 3. **Function / Class:** `V4QuantumEncoder`; `V4ParameterizedCircuit`; `V4QuantumReadout`; `ConditionalQuantumGenerator`
-4. **Line Numbers:** `quantum_encoder.py:8–41`; `quantum_circuit.py:7–53`; `quantum_output.py:8–23`; `qgan.py:9–58`
+4. **Line Numbers:** `quantum_input_encoder.py:8–41`; `parameterized_quantum_circuit.py:7–53`; `quantum_probability_readout.py:8–23`; `hybrid_quantum_generator.py:9–58`
 5. **External Functions Used:** `np.clip`, `np.pi`, `np.stack`, `np.concatenate`, `rng.standard_normal` (init only).
 6. **From-Scratch Status:** **Yes.** Replaces PennyLane `QNode` + PyTorch `nn.Module`.
-7. **Validation Evidence:** `test_quantum_encoder.py`, `test_parameterized_circuit.py`, `test_qgan_forward.py`, `test_qgan_reference_parity.py`. Quantum state error vs. PennyLane `1.2413e-16`; final policy float32 error vs. Torch/PennyLane `5.9605e-8`.
+7. **Validation Evidence:** `test_quantum_input_encoder.py`, `test_parameterized_circuit.py`, `test_qgan_forward.py`, `test_qgan_reference_parity.py`. Quantum state error vs. PennyLane `1.2413e-16`; final policy float32 error vs. Torch/PennyLane `5.9605e-8`.
 8. **Limitations:** Supports 2-qubit V4/V5 circuit topology (`entanglement=True/False`).
 
 #### 19. Quantum Probability Calculations (Parameterized Circuit)
 1. **Mathematical Formula:** $p_j = |\langle j | \psi_{\text{out}} \rangle|^2$ for $j \in \{00, 01, 10, 11\}$, translating PennyLane MSB wire ordering (`wire 0` MSB) to local LSB ordering (`local_wire = 1 - source_wire`).
-2. **Source File:** `from_scratch/models/quantum_circuit.py`; `from_scratch/quantum/statevector.py`
+2. **Source File:** `from_scratch/models/parameterized_quantum_circuit.py`; `from_scratch/quantum/statevector.py`
 3. **Function / Class:** `V4ParameterizedCircuit.run`, `V4ParameterizedCircuit.run_batch`; `probabilities`
-4. **Line Numbers:** `quantum_circuit.py:14–53`; `statevector.py:126–134`
+4. **Line Numbers:** `parameterized_quantum_circuit.py:14–53`; `statevector.py:126–134`
 5. **External Functions Used:** `np.abs`, `np.isclose`, `np.stack`.
 6. **From-Scratch Status:** **Yes.** Replaces `qml.probs(wires=[0, 1])`.
 7. **Validation Evidence:** `test_parameterized_circuit.py`, `test_qgan_reference_parity.py`. Probabilities match PennyLane (`2.6584e-8` across float64-vs-float32 comparison).
@@ -797,9 +797,9 @@ This document verifies all **28 mathematical algorithms** specified in the origi
    - Softmax VJP: $p \odot (g - \sum_k g_k p_k)$; Sigmoid VJP: $g \odot y(1-y)$; Tanh VJP: $g \odot (1-h^2)$; LeakyReLU VJP: $g \odot \mathbb{I}[y>0 ? 1 : 0.2]$.
    - SpectralNorm VJP (detached $u,v$): $\nabla_W = \frac{G}{\sigma} - \frac{\langle G, W\rangle}{\sigma^2} u v^T$.
    - ReLU MLP backprop in defensive baselines: $\delta = \frac{2(\hat{y}-y)}{N}$, $\nabla_{W_2} = H^T\delta$, $\nabla_{W_1} = X^T(\delta W_2^T \odot \mathbb{I}[Z_1 > 0])$.
-2. **Source File:** `from_scratch/training/gradient_utils.py`; `from_scratch/training/backward.py`; `from_scratch/defensive/baselines.py`
+2. **Source File:** `from_scratch/training/gradient_utilities.py`; `from_scratch/training/manual_backpropagation.py`; `from_scratch/defensive/baselines.py`
 3. **Function / Class:** `linear_backward`, `layer_norm_backward`, `softmax_backward`, `spectral_norm_backward`; `conditional_generator_backward`, `conditional_quantum_generator_backward`, `conditional_discriminator_backward`; `_mlp_train`
-4. **Line Numbers:** `gradient_utils.py:5–35`; `backward.py:7–130`; `baselines.py:43–56`
+4. **Line Numbers:** `gradient_utilities.py:5–35`; `manual_backpropagation.py:7–130`; `baselines.py:43–56`
 5. **External Functions Used:** `@`, `.T`, `np.sum`, `np.mean`, `np.sqrt`, `np.where`, `np.outer`, `np.concatenate`.
 6. **From-Scratch Status:** **Yes.** Full manual reverse-mode VJPs across cGAN, QGAN, discriminator, and defensive MLP.
 7. **Validation Evidence:** `test_phase7a_discovery.py`, `test_phase7b_reference.py`. Max param VJP errors vs. Torch: cGAN `1.71e-15`, Discriminator `4.44e-16`, SpectralNorm `2.22e-16`, Hybrid QGAN `2.22e-16` (entangled) / `5.55e-17` (no-CNOT).
@@ -808,7 +808,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 #### 22. Quantum Parameter-Shift Derivatives
 1. **Mathematical Formula:** For each independent Pauli rotation angle $\phi_k$ with generator eigenvalues $\pm 1/2$:
    $$\frac{\partial \mathcal{L}}{\partial \phi_k} = \frac{\mathcal{L}(\phi_k + \pi/2) - \mathcal{L}(\phi_k - \pi/2)}{2}, \quad \mathcal{L}(\phi) = \sum_{b,j} g_{b,j}\, p_j(\phi_b)$$
-2. **Source File:** `from_scratch/training/quantum_gradients.py`
+2. **Source File:** `from_scratch/training/parameter_shift_gradients.py`
 3. **Function / Class:** `parameter_shift_vjp`
 4. **Line Numbers:** `5–25`
 5. **External Functions Used:** `np.sum`, `np.ndindex`, `np.empty_like`, `np.result_type`, `np.pi`.
@@ -818,7 +818,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 23. Gradient Clipping
 1. **Mathematical Formula:** $\|g\|_p = \left(\sum_k \sum |g_k|^p\right)^{1/p}$, $\text{scale} = \min\left(1, \frac{M}{\|g\|_p + \epsilon}\right)$, $\bar{g}_k = \text{scale} \cdot g_k$ ($\epsilon = 10^{-6}$).
-2. **Source File:** `from_scratch/training/gradient_utils.py`
+2. **Source File:** `from_scratch/training/gradient_utilities.py`
 3. **Function / Class:** `clip_grad_norm`
 4. **Line Numbers:** `37–44`
 5. **External Functions Used:** `np.abs`, `np.sum`, `np.all`, `np.isfinite` (explicitly avoids `np.linalg.norm`).
@@ -828,9 +828,9 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 
 #### 24. Adam Optimization
 1. **Mathematical Formula:** $g_t \leftarrow g_t + \lambda_{\text{wd}} p_{t-1}$; $m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t$; $v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2$; $p_t = p_{t-1} - \frac{\alpha}{1-\beta_1^t} \cdot \frac{m_t}{\sqrt{v_t}/\sqrt{1-\beta_2^t} + \epsilon}$.
-2. **Source File:** `from_scratch/training/optimizers.py`; `from_scratch/defensive/baselines.py`
+2. **Source File:** `from_scratch/training/adam_optimizer.py`; `from_scratch/defensive/baselines.py`
 3. **Function / Class:** `AdamOptimizer`; `_mlp_train`
-4. **Line Numbers:** `optimizers.py:5–64`; `baselines.py:43–56`
+4. **Line Numbers:** `adam_optimizer.py:5–64`; `baselines.py:43–56`
 5. **External Functions Used:** `np.sqrt`, `np.zeros_like`, `np.issubdtype`, `np.all`, `np.isfinite`.
 6. **From-Scratch Status:** **Yes.** Replaces `torch.optim.Adam`.
 7. **Validation Evidence:** `test_phase7a_discovery.py`, `test_phase7b_reference.py`, `test_phase8_package.py`. Matches Torch non-AMSGrad Adam across 6 steps with `0.0` max error (`tol 2e-14`).
@@ -861,7 +861,7 @@ This document verifies all **28 mathematical algorithms** specified in the origi
 2. **Source File:** `from_scratch/defensive_assessment/engine.py`; `from_scratch/defensive_assessment/schema.py`
 3. **Function / Class:** `_basis_report`, `assess_observation`; `Observation`, `parse_observation`, `load_json_observations`
 4. **Line Numbers:** `engine.py:26–217`; `schema.py:49–258`
-5. **External Functions Used:** Standard Python + `from_scratch.statistics.confidence.wilson_interval` + `json` (`loads`). **Zero NumPy calls.**
+5. **External Functions Used:** Standard Python + `from_scratch.statistics.confidence_intervals.wilson_interval` + `json` (`loads`). **Zero NumPy calls.**
 6. **From-Scratch Status:** **Yes (100% pure Python + project-owned `wilson_interval`).**
 7. **Validation Evidence:** `test_phase13_defensive_assessment.py` (19 tests) and Phase 13 compatibility check across 360 Phase 11 records (`0.0` max Wilson difference).
 8. **Limitations:** Descriptive binomial statistics only; explicitly marks `is_finite_key_security_certification: False`.

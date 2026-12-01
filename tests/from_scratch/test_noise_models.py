@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from from_scratch.math.linalg import matrix_trace
+from from_scratch.math.linear_algebra import matrix_trace
 from from_scratch.quantum.channels import apply_kraus_channel, verify_kraus_completeness
 from from_scratch.quantum.noise_models import (
     build_combined_noise_model,

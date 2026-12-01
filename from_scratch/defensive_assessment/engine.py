@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from from_scratch.statistics.confidence import wilson_interval
+from from_scratch.statistics.confidence_intervals import wilson_interval
 from .schema import Observation
 
 

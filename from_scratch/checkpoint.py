@@ -16,7 +16,7 @@ import tempfile
 import numpy as np
 
 from from_scratch.config import ModelConfig,build_model,model_config_to_dict
-from from_scratch.training.step import direct_parameters
+from from_scratch.training.synthetic_training_step import direct_parameters
 
 FORMAT_ID="bb84-qgan-numpy-checkpoint"
 FORMAT_VERSION=1
@@ -181,7 +181,7 @@ def restore_model(checkpoint:LoadedCheckpoint):
 def restore_optimizer(model,checkpoint:LoadedCheckpoint):
     """Recreate a synthetic NumPy Adam state using the saved group metadata."""
     if checkpoint.optimizer_state is None:raise CheckpointError("checkpoint has no optimizer state")
-    from from_scratch.training.optimizers import AdamOptimizer
+    from from_scratch.training.adam_optimizer import AdamOptimizer
     params,buffers=model_arrays(model)
     if set(params)!=set(checkpoint.parameters):raise CheckpointError("optimizer target model parameter names do not match checkpoint")
     groups=[]

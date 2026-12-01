@@ -8,8 +8,8 @@ from src.bb84.attacks import InterceptResendAttack as ReferenceInterceptResend
 from src.bb84.alice import prepare_bb84_state as reference_prepare_state
 from src.bb84.bob import measure_bb84_circuits as reference_measure, reconcile_bases as reference_sift, compute_qber as reference_qber
 
-from from_scratch.bb84.alice import prepare_bb84_state
-from from_scratch.bb84.attacks import FuchsPeresBrandtModel, ControlledRotationModel, probe_joint_density
+from from_scratch.bb84.state_preparation import prepare_bb84_state
+from from_scratch.bb84.eavesdropping_models import FuchsPeresBrandtModel, ControlledRotationModel, probe_joint_density
 
 
 class BB84ReferenceParityTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class BB84ReferenceParityTests(unittest.TestCase):
     def test_fixed_input_protocol_matches_qiskit_reference(self):
         bits=np.array([0,1,1,0,0,1],dtype=np.int8)
         bases=np.array(["Z","Z","X","X","Z","X"])
-        manual=__import__("from_scratch.bb84.engine",fromlist=["BB84Engine"]).BB84Engine(seed=90).simulate(
+        manual=__import__("from_scratch.bb84.protocol_simulator",fromlist=["BB84Engine"]).BB84Engine(seed=90).simulate(
             len(bits),alice_bits=bits,alice_bases=bases,bob_bases=bases)
         circuits=[reference_prepare_state(int(bit),str(basis)) for bit,basis in zip(bits,bases)]
         reference_bits=reference_measure(circuits,bases,seed_simulator=111)
@@ -68,8 +68,8 @@ class BB84ReferenceParityTests(unittest.TestCase):
         ref_errors=ref_sifted=ref_matches=ref_n=0
         reps, pulses = 8, 1800
         for seed in range(reps):
-            manual=__import__("from_scratch.bb84.engine",fromlist=["BB84Engine"]).BB84Engine(seed=seed+900).simulate(
-                pulses,attack=__import__("from_scratch.bb84.attacks",fromlist=["InterceptResendModel"]).InterceptResendModel(.8,.5))
+            manual=__import__("from_scratch.bb84.protocol_simulator",fromlist=["BB84Engine"]).BB84Engine(seed=seed+900).simulate(
+                pulses,attack=__import__("from_scratch.bb84.eavesdropping_models",fromlist=["InterceptResendModel"]).InterceptResendModel(.8,.5))
             ref=ReferenceEngine(alice_seed=seed+900,bob_seed=seed+1900).run(
                 pulses,attack=ReferenceInterceptResend(alpha=.8,beta=.5,seed=seed+2900),seed_simulator=seed+3900)
             manual_errors+=manual.error_count; manual_sifted+=manual.sifted_key_length

@@ -10,10 +10,10 @@ from from_scratch.checkpoint import (CheckpointError, load_checkpoint, restore_m
     restore_optimizer, save_checkpoint)
 from from_scratch.config import (ModelConfig, PipelineConfig, pipeline_config_from_dict,
     pipeline_config_to_dict, build_model)
-from from_scratch.pipeline import run_demo, verify_reproducibility_and_checkpoint
+from from_scratch.synthetic_demo_pipeline import run_demo, verify_reproducibility_and_checkpoint
 from from_scratch.reproducibility import create_rng_streams
-from from_scratch.training.optimizers import AdamOptimizer
-from from_scratch.training.step import direct_parameters
+from from_scratch.training.adam_optimizer import AdamOptimizer
+from from_scratch.training.synthetic_training_step import direct_parameters
 
 
 class ConfigurationTests(unittest.TestCase):

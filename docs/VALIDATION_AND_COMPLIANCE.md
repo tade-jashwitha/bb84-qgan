@@ -209,19 +209,19 @@ This inventory records the AST scan of **71** `from_scratch/` files and **17** `
 | Function | Call Count (`from_scratch/`) | Call Count (`frontend/`) | Representative Locations | Purpose |
 |---|---:|---:|---|---|
 | `math.sqrt` | 31 | 2 | `quantum/gates.py:29`, `quantum/noise_models.py:60`, `finite_key_education/engine.py:183`, `frontend/pages/04_statistics.py:49` | Scalar square roots in gates, Kraus weights, Wilson margin, TLGR $\mu$ |
-| `math.isfinite` | 31 | 0 | `config.py:40`, `quantum/noise_models.py:42`, `statistics/special.py:27` | Scalar input finiteness guards |
-| `math.log` | 9 | 0 | `statistics/special.py:30`, `statistics/distributions.py:40`, `finite_key_education/engine.py:186` | Natural logarithm in Lanczos/lentz special functions and TLGR |
-| `math.sin` | 8 | 0 | `bb84/attacks.py:32`, `quantum/gates.py:36`, `statistics/special.py:30` | Scalar sine for probe unitaries, RX/RY gates, Euler reflection |
-| `math.cos` | 7 | 0 | `bb84/attacks.py:32`, `quantum/gates.py:36` | Scalar cosine for probe unitaries and RX/RY gates |
+| `math.isfinite` | 31 | 0 | `config.py:40`, `quantum/noise_models.py:42`, `statistics/special_functions.py:27` | Scalar input finiteness guards |
+| `math.log` | 9 | 0 | `statistics/special_functions.py:30`, `statistics/normal_distribution.py:40`, `finite_key_education/engine.py:186` | Natural logarithm in Lanczos/lentz special functions and TLGR |
+| `math.sin` | 8 | 0 | `bb84/eavesdropping_models.py:32`, `quantum/gates.py:36`, `statistics/special_functions.py:30` | Scalar sine for probe unitaries, RX/RY gates, Euler reflection |
+| `math.cos` | 7 | 0 | `bb84/eavesdropping_models.py:32`, `quantum/gates.py:36` | Scalar cosine for probe unitaries and RX/RY gates |
 | `math.log2` | 6 | 1 | `math/probability.py:72`, `finite_key_education/engine.py:32,190`, `frontend/pages/04_statistics.py:37` | Base-2 logarithm for Shannon binary entropy and TLGR terms |
-| `math.isinf` | 6 | 0 | `quantum/noise_models.py:127,149`, `statistics/special.py:56` | Infinite $T_1/T_2$/tail limit checks |
-| `math.isnan` | 6 | 0 | `quantum/noise_models.py:97`, `statistics/distributions.py:10`, `statistics/hypothesis_tests.py:49` | NaN rejection guards |
+| `math.isinf` | 6 | 0 | `quantum/noise_models.py:127,149`, `statistics/special_functions.py:56` | Infinite $T_1/T_2$/tail limit checks |
+| `math.isnan` | 6 | 0 | `quantum/noise_models.py:97`, `statistics/normal_distribution.py:10`, `statistics/hypothesis_tests.py:49` | NaN rejection guards |
 | `math.isclose` | 6 | 0 | `defensive/dataset.py:162,164,168,170,189` | Dataset validation consistency assertions |
-| `math.exp` | 4 | 0 | `statistics/distributions.py:48`, `statistics/hypothesis_tests.py:40`, `statistics/special.py:67,91` | Exponential in normal PDF and gamma/beta prefactors |
+| `math.exp` | 4 | 0 | `statistics/normal_distribution.py:48`, `statistics/hypothesis_tests.py:40`, `statistics/special_functions.py:67,91` | Exponential in normal PDF and gamma/beta prefactors |
 | `math.expm1` | 1 | 0 | `quantum/noise_models.py:129` | Numerically stable $1 - e^{-t/T_1}$ via $-\text{expm1}(-t/T_1)$ |
 | `math.floor` | 1 | 0 | `finite_key_education/engine.py:198` | Integer floor of finite-key length bound |
 | `math.log1p` | 1 | 0 | `statistics/hypothesis_tests.py:40` | Stable $\log(1-x)$ in regularized incomplete beta prefactor |
-| `itertools.permutations` | 1 | 0 | `math/linalg.py:59` | Leibniz determinant formula up to $4\times 4$ |
+| `itertools.permutations` | 1 | 0 | `math/linear_algebra.py:59` | Leibniz determinant formula up to $4\times 4$ |
 | `itertools.product` | 1 | 0 | `quantum/channels.py:138` | Cartesian product $\{L_j K_i\}$ for Kraus composition |
 
 *(Note: Standard Python built-ins `abs`, `all`, `any`, `sum`, `min`, `max`, `len`, `round`, `sorted`, `enumerate`, `zip`, `map`, `isinstance`, `range`, `set`, `dict`, `list`, `tuple`, `int`, `float`, `complex`, `bool`, `str` are used throughout as ordinary Python language operations.)*
@@ -234,24 +234,24 @@ This inventory records the AST scan of **71** `from_scratch/` files and **17** `
 | Function / Method | Count (`from_scratch/`) | Count (`frontend/`) | Representative Locations |
 |---|---:|---:|---|
 | `np.asarray` | 133 | 1 | Throughout `math/`, `quantum/`, `bb84/`, `models/`, `training/`, `statistics/`, `dataset/` |
-| `np.array` | 43 | 17 | `quantum/gates.py:23`, `quantum/noise_models.py:70`, `bb84/attacks.py:33`, `frontend/adapters/core.py:145` |
-| `np.zeros` | 10 | 0 | `quantum/statevector.py:42`, `quantum/density.py:30`, `quantum/channels.py:78`, `bb84/engine.py:80`, `defensive/baselines.py:23` |
-| `np.zeros_like` | 21 | 0 | `quantum/channels.py:39`, `models/gumbel.py:24`, `training/optimizers.py:28`, `defensive/baselines.py:45` |
+| `np.array` | 43 | 17 | `quantum/gates.py:23`, `quantum/noise_models.py:70`, `bb84/eavesdropping_models.py:33`, `frontend/adapters/core.py:145` |
+| `np.zeros` | 10 | 0 | `quantum/statevector.py:42`, `quantum/density.py:30`, `quantum/channels.py:78`, `bb84/protocol_simulator.py:80`, `defensive/baselines.py:23` |
+| `np.zeros_like` | 21 | 0 | `quantum/channels.py:39`, `models/gumbel.py:24`, `training/adam_optimizer.py:28`, `defensive/baselines.py:45` |
 | `np.ones` | 5 | 0 | `models/layers.py:39,87`, `defensive/baselines.py:23,62` |
-| `np.ones_like` | 4 | 1 | `training/step.py:56,72`, `pipeline.py:163`, `frontend/pages/02_quantum_gates_states.py:71` |
-| `np.empty` | 8 | 0 | `bb84/alice.py:45`, `bb84/engine.py:77`, `dataset/sampling.py:26`, `defensive/baselines.py:110` |
-| `np.empty_like` | 4 | 0 | `models/activations.py:19`, `training/quantum_gradients.py:20,22` |
-| `np.full` | 4 | 0 | `bb84/engine.py:78,79`, `defensive/baselines.py:61`, `pipeline.py:101` |
-| `np.eye` | 9 | 1 | `quantum/gates.py:21`, `quantum/channels.py:18,53`, `bb84/attacks.py:75`, `frontend/pages/03_noise_bb84.py:52` |
-| `np.diag` | 8 | 2 | `quantum/density.py:122`, `quantum/channels.py:168`, `bb84/engine.py:95,103,114` |
-| `np.arange` | 3 | 0 | `dataset/batch_iterator.py:35`, `pipeline.py:67`, `training/losses.py:59` |
+| `np.ones_like` | 4 | 1 | `training/synthetic_training_step.py:56,72`, `synthetic_demo_pipeline.py:163`, `frontend/pages/02_quantum_gates_states.py:71` |
+| `np.empty` | 8 | 0 | `bb84/state_preparation.py:45`, `bb84/protocol_simulator.py:77`, `dataset/sampling.py:26`, `defensive/baselines.py:110` |
+| `np.empty_like` | 4 | 0 | `models/activations.py:19`, `training/parameter_shift_gradients.py:20,22` |
+| `np.full` | 4 | 0 | `bb84/protocol_simulator.py:78,79`, `defensive/baselines.py:61`, `synthetic_demo_pipeline.py:101` |
+| `np.eye` | 9 | 1 | `quantum/gates.py:21`, `quantum/channels.py:18,53`, `bb84/eavesdropping_models.py:75`, `frontend/pages/03_noise_bb84.py:52` |
+| `np.diag` | 8 | 2 | `quantum/density.py:122`, `quantum/channels.py:168`, `bb84/protocol_simulator.py:95,103,114` |
+| `np.arange` | 3 | 0 | `dataset/batch_iterator.py:35`, `synthetic_demo_pipeline.py:67`, `training/losses.py:59` |
 | `np.linspace` | 0 | 3 | `frontend/adapters/core.py:144`, `frontend/pages/02_quantum_gates_states.py:70` |
-| `np.concatenate` | 10 | 0 | `models/cgan.py:21,59`, `models/discriminator.py:43`, `models/quantum_output.py:17`, `training/backward.py:35,76` |
+| `np.concatenate` | 10 | 0 | `models/classical_conditional_generator.py:21,59`, `models/conditional_discriminator.py:43`, `models/quantum_probability_readout.py:17`, `training/manual_backpropagation.py:35,76` |
 | `np.column_stack` | 2 | 0 | `defensive/baselines.py:23,62` |
-| `np.stack` | 4 | 0 | `models/quantum_circuit.py:51`, `defensive/baselines.py:94` |
-| `np.repeat` | 2 | 0 | `pipeline.py:88,104` |
+| `np.stack` | 4 | 0 | `models/parameterized_quantum_circuit.py:51`, `defensive/baselines.py:94` |
+| `np.repeat` | 2 | 0 | `synthetic_demo_pipeline.py:88,104` |
 | `np.expand_dims` | 1 | 0 | `models/gumbel.py:25` |
-| `np.ix_` | 1 | 0 | `math/linalg.py:88` (principal minor slicing for PSD check up to $4\times 4$) |
+| `np.ix_` | 1 | 0 | `math/linear_algebra.py:88` (principal minor slicing for PSD check up to $4\times 4$) |
 | `np.put_along_axis` | 1 | 0 | `models/gumbel.py:25` (one-hot scattering for hard Gumbel-Softmax) |
 | `.copy()` / `.astype()` / `.reshape()` / `.tolist()` | 82 / 21 / 17 / 11 | used | Array ownership, dtype casting, shape manipulation |
 | `np.dtype` / `np.result_type` / `np.issubdtype` / `np.iscomplexobj` | 7 / 5 / 2 / 1 | 0 | Type inspection and promotion |
@@ -259,21 +259,21 @@ This inventory records the AST scan of **71** `from_scratch/` files and **17** `
 #### 2.2 Elementary Arithmetic, Matrix Ops, Ufuncs, Reductions & Predicates
 | Function / Method | Count (`from_scratch/`) | Count (`frontend/`) | Representative Locations |
 |---|---:|---:|---|
-| `@` (matmul) & `.T` & `.conj()` | pervasive (10 `.conj()`) | used | `quantum/density.py`, `quantum/channels.py`, `models/layers.py`, `training/gradient_utils.py`, `defensive/baselines.py` |
+| `@` (matmul) & `.T` & `.conj()` | pervasive (10 `.conj()`) | used | `quantum/density.py`, `quantum/channels.py`, `models/layers.py`, `training/gradient_utilities.py`, `defensive/baselines.py` |
 | `np.vdot` | 1 | 0 | `quantum/statevector.py:33` ($\langle \psi | \psi \rangle$ squared norm check) |
-| `np.outer` | 3 | 3 | `quantum/density.py:17,32` ($|\psi\rangle\langle\psi|$), `training/gradient_utils.py:34` ($u v^T$), `frontend/pages/02_quantum_gates_states.py:71` (Bloch wireframe) |
-| `np.kron` | 4 | 1 | `quantum/statevector.py:66` (tensor product), `bb84/engine.py:51,112`, `frontend/pages/02_quantum_gates_states.py:31` |
-| `np.trace` | 1 | 1 | `demo.py:73` (`from_scratch`), `frontend/pages/03_noise_bb84.py:52` (display only; `math/linalg.py:matrix_trace` uses pure Python sum) |
-| `np.abs`, `np.sqrt` | 10, 11 | 0 | `quantum/statevector.py:129`, `models/layers.py:50,76`, `training/optimizers.py:48`, `defensive/baselines.py:34,55,80,109,119` |
-| `np.exp`, `np.log`, `np.log1p`, `np.log2` | 10, 2, 1, 6 | 0 | `models/activations.py`, `models/gumbel.py`, `training/losses.py`, `bb84/metrics.py`, `dataset/sampling.py` |
-| `np.sin`, `np.cos`, `np.tanh` | 6, 2, 1 | 3, 2, 0 | `bb84/attacks.py`, `bb84/metrics.py`, `models/activations.py`, `training/losses.py` |
-| `np.clip`, `np.where`, `np.maximum` | 5, 7, 9 | 0 | `models/activations.py`, `bb84/alice.py`, `bb84/bob.py`, `training/losses.py`, `defensive/baselines.py` |
-| `np.sum` / `.sum()` | 14 / 29 | 3 / used | `math/probability.py`, `models/activations.py`, `training/gradient_utils.py`, `statistics/hypothesis_tests.py` |
+| `np.outer` | 3 | 3 | `quantum/density.py:17,32` ($|\psi\rangle\langle\psi|$), `training/gradient_utilities.py:34` ($u v^T$), `frontend/pages/02_quantum_gates_states.py:71` (Bloch wireframe) |
+| `np.kron` | 4 | 1 | `quantum/statevector.py:66` (tensor product), `bb84/protocol_simulator.py:51,112`, `frontend/pages/02_quantum_gates_states.py:31` |
+| `np.trace` | 1 | 1 | `demo.py:73` (`from_scratch`), `frontend/pages/03_noise_bb84.py:52` (display only; `math/linear_algebra.py:matrix_trace` uses pure Python sum) |
+| `np.abs`, `np.sqrt` | 10, 11 | 0 | `quantum/statevector.py:129`, `models/layers.py:50,76`, `training/adam_optimizer.py:48`, `defensive/baselines.py:34,55,80,109,119` |
+| `np.exp`, `np.log`, `np.log1p`, `np.log2` | 10, 2, 1, 6 | 0 | `models/activations.py`, `models/gumbel.py`, `training/losses.py`, `bb84/protocol_metrics.py`, `dataset/sampling.py` |
+| `np.sin`, `np.cos`, `np.tanh` | 6, 2, 1 | 3, 2, 0 | `bb84/eavesdropping_models.py`, `bb84/protocol_metrics.py`, `models/activations.py`, `training/losses.py` |
+| `np.clip`, `np.where`, `np.maximum` | 5, 7, 9 | 0 | `models/activations.py`, `bb84/state_preparation.py`, `bb84/measurement.py`, `training/losses.py`, `defensive/baselines.py` |
+| `np.sum` / `.sum()` | 14 / 29 | 3 / used | `math/probability.py`, `models/activations.py`, `training/gradient_utilities.py`, `statistics/hypothesis_tests.py` |
 | `np.mean` / `.mean()`, `np.std` / `.std()` | 18 / 27, 2 / 3 | 3 / used | `models/layers.py` (`LayerNorm`), `dataset/normalization.py`, `defensive/baselines.py`, `statistics/hypothesis_tests.py` |
 | `np.min` / `.min()`, `np.max` / `.max()`, `np.argmax` / `.argmax()` | 1 / 1, 7 / 7, 2 / 2 | 0 | `dataset/normalization.py`, `models/activations.py`, `models/gumbel.py`, `training/losses.py` |
-| `np.count_nonzero`, `np.flatnonzero`, `np.rint` | 4, 1, 1 | 0 | `bb84/bob.py`, `bb84/engine.py`, `statistics/hypothesis_tests.py:108` |
+| `np.count_nonzero`, `np.flatnonzero`, `np.rint` | 4, 1, 1 | 0 | `bb84/measurement.py`, `bb84/protocol_simulator.py`, `statistics/hypothesis_tests.py:108` |
 | `np.all`, `np.any`, `np.isfinite`, `np.isin`, `np.array_equal`, `np.allclose`, `np.isclose` | 44, 18, 62, 7, 8, 4, 1 | `allclose` (1), `array_equal` (1) | Validation guards across all modules |
-| `np.char.strip`, `np.char.upper` | 3, 3 | 0 | `bb84/bob.py:39-40`, `bb84/engine.py:185` |
+| `np.char.strip`, `np.char.upper` | 3, 3 | 0 | `bb84/measurement.py:39-40`, `bb84/protocol_simulator.py:185` |
 
 ---
 
@@ -281,14 +281,14 @@ This inventory records the AST scan of **71** `from_scratch/` files and **17** `
 
 | Function / Method | Count | Exact Location(s) | Mathematical / Algorithmic Role | Audit Note |
 |---|---:|---|---|---|
-| `np.linalg.norm` | 2 | `from_scratch/pipeline.py:130, 131` | Computes L2 norm of Adam first-moment arrays in demo output summary | **Flagged:** Unused in core training (`clip_grad_norm` & `_unit` compute L2 norm manually); trivial to replace. |
+| `np.linalg.norm` | 2 | `from_scratch/synthetic_demo_pipeline.py:130, 131` | Computes L2 norm of Adam first-moment arrays in demo output summary | **Flagged:** Unused in core training (`clip_grad_norm` & `_unit` compute L2 norm manually); trivial to replace. |
 | `np.argsort(..., kind="mergesort")` | 1 | `from_scratch/statistics/hypothesis_tests.py:97` | Mergesort indices of `|differences|` for midrank assignment in `wilcoxon_signed_rank` | Algorithmic sorting primitive; Python `sorted()` is an exact equivalent. |
 | `np.quantile` | 0 production; 8 reference tests | `tests/from_scratch/test_quantiles.py` | Oracle used only to verify expected values and invalid-input behavior | No production call remains. `from_scratch/statistics/quantiles.py:10` implements sorting and linear interpolation. |
 | `np.histogram` | 1 | `frontend/pages/07_defensive_dataset.py:23` | Bins 360 observed QBER values into 20 intervals for bar-chart display | UI visualization binning only; not in `from_scratch/`. |
-| `np.random.SeedSequence` & `.spawn()` & `.generate_state()` | 5 / 4 / 5 | `bb84/engine.py:71-72`, `defensive/dataset.py:94-95`, `pipeline.py:30,71`, `reproducibility.py:18,20` | Cryptographic/hashing seed tree splitting into independent RNG streams | Infrastructure for independent reproducible streams. |
+| `np.random.SeedSequence` & `.spawn()` & `.generate_state()` | 5 / 4 / 5 | `bb84/protocol_simulator.py:71-72`, `defensive/dataset.py:94-95`, `synthetic_demo_pipeline.py:30,71`, `reproducibility.py:18,20` | Cryptographic/hashing seed tree splitting into independent RNG streams | Infrastructure for independent reproducible streams. |
 | `np.random.default_rng` (PCG64) & `.random()` | 19 & 10 | `bb84/`, `math/probability.py`, `models/`, `dataset/` | Uniform `[0, 1)` variates (`PCG64` PRNG) | Inverse-CDF categorical sampling in `sample_categorical` uses only `.random()`. |
-| `rng.integers()` | 4 | `bb84/alice.py:18,24`, `bb84/bob.py:16`, `dataset/batch_iterator.py:32` | Uniform discrete random bits, bases, and indices | Elementary uniform integer sampling from `PCG64`. |
-| `rng.uniform()`, `rng.normal()`, `rng.standard_normal()` | 3, 3, 2 | `models/parameters.py:65-66`, `models/qgan.py:17`, `pipeline.py:89`, `defensive/baselines.py:34-35`, `training/demo.py:53` | Continuous uniform & Gaussian variates (Ziggurat/Box-Muller) | Gaussian samplers (`normal`, `standard_normal`) use NumPy's Ziggurat algorithm instead of explicit Box-Muller. |
+| `rng.integers()` | 4 | `bb84/state_preparation.py:18,24`, `bb84/measurement.py:16`, `dataset/batch_iterator.py:32` | Uniform discrete random bits, bases, and indices | Elementary uniform integer sampling from `PCG64`. |
+| `rng.uniform()`, `rng.normal()`, `rng.standard_normal()` | 3, 3, 2 | `models/parameters.py:65-66`, `models/hybrid_quantum_generator.py:17`, `synthetic_demo_pipeline.py:89`, `defensive/baselines.py:34-35`, `training/manual_training_demo.py:53` | Continuous uniform & Gaussian variates (Ziggurat/Box-Muller) | Gaussian samplers (`normal`, `standard_normal`) use NumPy's Ziggurat algorithm instead of explicit Box-Muller. |
 | `rng.choice()`, `rng.permutation()` | 1, 1 | `defensive/baselines.py:111`, `dataset/batch_iterator.py:33` | Bootstrap resampling with replacement (`choice`) and epoch shuffling (`permutation`) | Built-in NumPy PRNG resampling / Fisher-Yates shuffle. |
 
 ---
@@ -310,16 +310,16 @@ This inventory records the AST scan of **71** `from_scratch/` files and **17** `
 - **Serialization & Hashing:** `json.load/loads/dump/dumps`, `hashlib.sha256`, `hashlib.sha1` (`frontend/adapters/core.py` Git blob check), `np.savez_compressed`, `np.load(..., allow_pickle=False)`.
 - **Filesystem, OS & CLI:** `pathlib.Path`, `os.environ.get`, `os.rename`, `shutil.rmtree`, `tempfile.mkdtemp`, `tempfile.TemporaryDirectory`, `platform.platform`, `platform.python_version`, `argparse.ArgumentParser`, `sys.stderr`.
 - **Data Modeling & Stdlib:** `dataclasses` (`dataclass`, `field`, `asdict`, `is_dataclass`, `replace`), `collections` (`OrderedDict`, `defaultdict`, `Counter`), `types.MappingProxyType`, `datetime`, `contextlib.redirect_stdout`, `io.StringIO`, `re`.
-- **Frontend & Plotting (strictly inside `frontend/`):** `streamlit.*` (page navigation, layout, forms, metrics, charts, code/latex rendering), `matplotlib.pyplot.figure/close` (`frontend/pages/02_quantum_gates_states.py:69,74`), `html.escape`, `np.array2string`, `np.set_printoptions` (`from_scratch/training/demo.py:52`).
+- **Frontend & Plotting (strictly inside `frontend/`):** `streamlit.*` (page navigation, layout, forms, metrics, charts, code/latex rendering), `matplotlib.pyplot.figure/close` (`frontend/pages/02_quantum_gates_states.py:69,74`), `html.escape`, `np.array2string`, `np.set_printoptions` (`from_scratch/training/manual_training_demo.py:52`).
 
 ---
 
 ### 6. Ambiguous Functions Requiring Faculty Clarification
 
-1. **`np.linalg.norm` (`from_scratch/pipeline.py:130–131`):** Technically belongs to `numpy.linalg`, even though it is only called to print two diagnostic norms in a demo dictionary (not in training). Should it be replaced with `math.sqrt(float(np.sum(x * x)))` to leave zero `numpy.linalg.*` calls?
-2. **NumPy PRNG Distribution Samplers (`rng.normal`, `rng.standard_normal`, `rng.choice`, `rng.permutation`):** While `sample_categorical` implements inverse-CDF sampling explicitly from `rng.random()`, weight initialization (`_mlp_init`, `qgan.py`), bootstrap (`evaluate_regression`), and shuffling (`BatchIterator`) call NumPy's `Generator` distribution methods directly. Should Box-Muller / Fisher-Yates also be written explicitly from `rng.random()`?
+1. **`np.linalg.norm` (`from_scratch/synthetic_demo_pipeline.py:130–131`):** Technically belongs to `numpy.linalg`, even though it is only called to print two diagnostic norms in a demo dictionary (not in training). Should it be replaced with `math.sqrt(float(np.sum(x * x)))` to leave zero `numpy.linalg.*` calls?
+2. **NumPy PRNG Distribution Samplers (`rng.normal`, `rng.standard_normal`, `rng.choice`, `rng.permutation`):** While `sample_categorical` implements inverse-CDF sampling explicitly from `rng.random()`, weight initialization (`_mlp_init`, `hybrid_quantum_generator.py`), bootstrap (`evaluate_regression`), and shuffling (`BatchIterator`) call NumPy's `Generator` distribution methods directly. Should Box-Muller / Fisher-Yates also be written explicitly from `rng.random()`?
 3. **`np.argsort` (`hypothesis_tests.py:97`):** Sorting (`mergesort`) remains a NumPy algorithmic primitive in the Wilcoxon ranking path. The percentile calculations formerly using `np.quantile` now call project-owned `linear_quantile`; its sort uses Python `sorted()` and its interpolation is explicit. Faculty can clarify whether the remaining `np.argsort` must also be replaced.
-4. **`np.allclose` / `np.isclose` (`math/linalg.py`, `quantum/channels.py`, `quantum/density.py`, `models/quantum_circuit.py`):** Used purely for tolerance checks (`|A - B| <= atol`). Acceptable as elementary array comparison, or preferred as `np.max(np.abs(A - B)) <= atol`?
+4. **`np.allclose` / `np.isclose` (`math/linear_algebra.py`, `quantum/channels.py`, `quantum/density.py`, `models/parameterized_quantum_circuit.py`):** Used purely for tolerance checks (`|A - B| <= atol`). Acceptable as elementary array comparison, or preferred as `np.max(np.abs(A - B)) <= atol`?
 5. **Transcendental Functions (`math.exp`, `math.log`, `math.sin`, `math.cos`, `math.sqrt` & NumPy equivalents):** Treated as Category A/B elementary hardware/math primitives. Confirm that Taylor-series/CORDIC reimplementation of `sin`/`cos`/`exp`/`log` is **not** expected.
 
 
@@ -358,8 +358,8 @@ This document verifies all direct and transitive dependencies across the `resear
 #### 2.2 Verification That Heavy Frameworks Are Not Required in Production
 - **PyTorch (`torch`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/models/` (NumPy forward layers, spectral normalization, LayerNorm, Gumbel-Softmax, V4 encoder/readout) and `from_scratch/training/` (manual VJPs, losses, `AdamOptimizer`, `clip_grad_norm`).
 - **Qiskit & Qiskit Aer (`qiskit`, `qiskit_aer`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/quantum/` (explicit complex128 gates, bit-masked statevector evolution, density matrices, partial trace, Kraus channels, thermal/depolarizing/damping noise profiles) and `from_scratch/bb84/`.
-- **PennyLane (`pennylane`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/models/quantum_circuit.py` (`V4ParameterizedCircuit`) and `from_scratch/training/quantum_gradients.py` (`parameter_shift_vjp`).
-- **SciPy (`scipy`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/statistics/special.py` (Lanczos log-gamma, Lentz regularized gamma-Q, erfc), `distributions.py` (Acklam + Newton normal quantile), `confidence.py` (Wilson interval), and `hypothesis_tests.py` (Lentz incomplete beta, Student-t CDF/quantile, exact DP Wilcoxon signed-rank). Note that even standard-library `math.erfc` and `math.lgamma` were removed in Phase 9.
+- **PennyLane (`pennylane`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/models/parameterized_quantum_circuit.py` (`V4ParameterizedCircuit`) and `from_scratch/training/parameter_shift_gradients.py` (`parameter_shift_vjp`).
+- **SciPy (`scipy`):** Not imported or called anywhere in `from_scratch/` or `frontend/`. Replaced by `from_scratch/statistics/special_functions.py` (Lanczos log-gamma, Lentz regularized gamma-Q, erfc), `normal_distribution.py` (Acklam + Newton normal quantile), `confidence_intervals.py` (Wilson interval), and `hypothesis_tests.py` (Lentz incomplete beta, Student-t CDF/quantile, exact DP Wilcoxon signed-rank). Note that even standard-library `math.erfc` and `math.lgamma` were removed in Phase 9.
 - **scikit-learn (`sklearn`):** Not imported anywhere in `from_scratch/` or `frontend/`. Phase 11 regression baselines (`_linear_train`, `_mlp_train` in `from_scratch/defensive/baselines.py`) use explicit NumPy gradient descent and manual ReLU backprop + Adam.
 
 ---
@@ -406,7 +406,7 @@ The manual percentile implementation is `from_scratch/statistics/quantiles.py:10
 
 | Interpretation Standard | Verdict | Summary Basis |
 |---|---|---|
-| **NumPy-Permitted Mathematical Implementation** *(Python stdlib + NumPy arrays/elementary operations)* | **COMPLIANT (with minor flagged Category C utilities)** | Zero imports or calls to PyTorch, Qiskit, Qiskit Aer, PennyLane, SciPy, or scikit-learn exist anywhere in `from_scratch/` or `frontend/`. All quantum gates, statevector/density evolution, partial trace, Kraus channels, special functions (Lanczos log-gamma, Lentz continued-fraction gamma/beta, Acklam normal quantile), Wilson intervals, hypothesis tests (Student-t, exact DP Wilcoxon signed-rank), neural layers, spectral normalization power iteration, Gumbel-Softmax, parameter-shift VJPs, manual backpropagation, Adam, ridge gradient descent, MLP training, defensive assessment, and finite-key arithmetic are explicitly coded. Only minor boundary utilities (`np.linalg.norm` in `pipeline.py` demo summary, `np.argsort`, `np.histogram`, and NumPy `Generator` distribution samplers) warrant faculty confirmation. |
+| **NumPy-Permitted Mathematical Implementation** *(Python stdlib + NumPy arrays/elementary operations)* | **COMPLIANT (with minor flagged Category C utilities)** | Zero imports or calls to PyTorch, Qiskit, Qiskit Aer, PennyLane, SciPy, or scikit-learn exist anywhere in `from_scratch/` or `frontend/`. All quantum gates, statevector/density evolution, partial trace, Kraus channels, special functions (Lanczos log-gamma, Lentz continued-fraction gamma/beta, Acklam normal quantile), Wilson intervals, hypothesis tests (Student-t, exact DP Wilcoxon signed-rank), neural layers, spectral normalization power iteration, Gumbel-Softmax, parameter-shift VJPs, manual backpropagation, Adam, ridge gradient descent, MLP training, defensive assessment, and finite-key arithmetic are explicitly coded. Only minor boundary utilities (`np.linalg.norm` in `synthetic_demo_pipeline.py` demo summary, `np.argsort`, `np.histogram`, and NumPy `Generator` distribution samplers) warrant faculty confirmation. |
 | **Strict Pure-Python Interpretation** *(Zero external numerical libraries, including NumPy)* | **NON-COMPLIANT (by design)** | The `from_scratch/` package intentionally uses NumPy (`numpy 2.4.6`) for multidimensional arrays, complex arithmetic, `@` matrix multiplication, `.T`/`.conj()`, `np.kron`, `np.outer`, `np.sum`/`np.mean`/`np.std`, transcendental ufuncs, and `PCG64` RNG (`np.random.default_rng`). Replacing NumPy across all 45 modules that import it would degrade computational throughput by ~10x–100x without changing the underlying mathematical equations. |
 
 **Key Bottom Line:** Do not claim complete library independence because **NumPy remains an explicit production dependency** of `from_scratch/` and `frontend/`. Complete framework independence (zero PyTorch, Qiskit, Aer, PennyLane, SciPy, scikit-learn) **is verified** for the entire production path.
@@ -459,7 +459,7 @@ All 28 mathematical algorithms listed in the audit specification were traced to 
    - Educational finite-key equations (TLGR Eqs. S3–S4 arithmetic, epsilon allocation checks, assumption gating).
 
 2. **Minor Higher-Level / Boundary Calls Identified (Category C / Ambiguous):**
-   - `numpy.linalg.norm` in `from_scratch/pipeline.py:130–131` (demo summary diagnostic norm of Adam `m` only; training core `clip_grad_norm` computes L2 norm manually).
+   - `numpy.linalg.norm` in `from_scratch/synthetic_demo_pipeline.py:130–131` (demo summary diagnostic norm of Adam `m` only; training core `clip_grad_norm` computes L2 norm manually).
    - `numpy.argsort(..., kind="mergesort")` in `from_scratch/statistics/hypothesis_tests.py:97` (ranking inside `wilcoxon_signed_rank`).
    - Quantiles: project-owned `linear_quantile` in `from_scratch/statistics/quantiles.py`; no production `np.quantile` call remains. Sorting uses Python `sorted()` and the default NumPy linear interpolation convention is implemented explicitly.
    - `numpy.histogram` in `frontend/pages/07_defensive_dataset.py:23` (UI binning only).
@@ -482,9 +482,9 @@ Inspection of all 88 production files confirms that all mathematical outputs (am
 
 Legitimate fixed constants and synthetic inputs were distinguished from fraudulent hardcoding:
 - **Exact mathematical/quantum constants:** Pauli/Hadamard/CNOT matrices, Lanczos coefficients, Acklam rational coefficients, `z=1.95996...` derived dynamically from `normal_quantile`.
-- **Analytic Z-basis Helstrom identity (`from_scratch/bb84/attacks.py:69–75`):** `controlled_rotation_eve_basis()` returns `np.eye(2, dtype=np.complex128)` directly because for $U_{\text{CR}}(\theta)$, $\rho_{E|0} - \rho_{E|1} = \text{diag}(\sin^2\theta, -\sin^2\theta)$ is strictly diagonal in the $Z$-basis for all $\theta$. This avoids an unnecessary eigensolver call, though it would not generalize if a non-diagonal probe unitary were passed.
+- **Analytic Z-basis Helstrom identity (`from_scratch/bb84/eavesdropping_models.py:69–75`):** `controlled_rotation_eve_basis()` returns `np.eye(2, dtype=np.complex128)` directly because for $U_{\text{CR}}(\theta)$, $\rho_{E|0} - \rho_{E|1} = \text{diag}(\sin^2\theta, -\sin^2\theta)$ is strictly diagonal in the $Z$-basis for all $\theta$. This avoids an unnecessary eigensolver call, though it would not generalize if a non-diagonal probe unitary were passed.
 - **Frozen normalizer & encoder buffers:** `ConditionNormalizer` defaults (`TRAIN_C01_C16_*`) and `V4QuantumEncoder` buffers (`[0.08, 0.02]`, `[0.03, 0.02]`) match frozen C01–C16/V4 training provenance; `fit_from_training_records` recomputes statistics dynamically.
-- **Synthetic demo & frozen artifacts:** Fixed demo inputs (`demo*.py`, `pipeline.py`, `defensive_assessment/cli.py`, `finite_key_education/cli.py`) are explicitly labeled synthetic; Phase 11 (`results/defensive_v1/`) and Phase 10 (`results/final_bb84_*`) artifacts are read-only verified outputs, never presented as freshly calculated when read from disk.
+- **Synthetic demo & frozen artifacts:** Fixed demo inputs (`demo*.py`, `synthetic_demo_pipeline.py`, `defensive_assessment/cli.py`, `finite_key_education/cli.py`) are explicitly labeled synthetic; Phase 11 (`results/defensive_v1/`) and Phase 10 (`results/final_bb84_*`) artifacts are read-only verified outputs, never presented as freshly calculated when read from disk.
 
 ---
 
@@ -519,8 +519,8 @@ In this worktree, `tests/from_scratch/` contains 139 Phase 1-9 tests, 36 focused
 
 ### 7. Recommendations
 
-1. **Clarify Category C Boundary Items with Faculty:** Obtain explicit sign-off on whether `np.linalg.norm` (used only in `pipeline.py:130–131` diagnostic summary), `np.argsort`, `np.histogram`, and NumPy's `Generator` (`normal`, `uniform`, `choice`, `permutation`) are permitted under the NumPy-allowed standard.
-2. **Low-Effort Cleanup (Only If Requested Later):** Replacing `np.linalg.norm(...)` in `pipeline.py:130–131` with `math.sqrt(float(np.sum(m * m)))` takes 2 lines and eliminates the sole `numpy.linalg` import/call in the entire repository.
+1. **Clarify Category C Boundary Items with Faculty:** Obtain explicit sign-off on whether `np.linalg.norm` (used only in `synthetic_demo_pipeline.py:130–131` diagnostic summary), `np.argsort`, `np.histogram`, and NumPy's `Generator` (`normal`, `uniform`, `choice`, `permutation`) are permitted under the NumPy-allowed standard.
+2. **Low-Effort Cleanup (Only If Requested Later):** Replacing `np.linalg.norm(...)` in `synthetic_demo_pipeline.py:130–131` with `math.sqrt(float(np.sum(m * m)))` takes 2 lines and eliminates the sole `numpy.linalg` import/call in the entire repository.
 3. **Preserve Strict Scope Boundaries:** Continue keeping `from_scratch` mathematically independent of PyTorch/Qiskit/PennyLane/SciPy, keep `frontend` isolated, and retain the explicit limitation notices that neither Phase 13 nor Phase 14 certifies QKD security.
 
 
@@ -540,9 +540,9 @@ Eight isolated reference tests compare supported numeric cases with `np.quantile
 ### 1. Summary Overview
 
 Across `from_scratch/`, **46 of 72** Python files import `numpy` after addition of the explicit quantile module. Modules that already operate in **strict pure Python + `math`** (zero NumPy) include:
-- `from_scratch/statistics/special.py`
-- `from_scratch/statistics/distributions.py`
-- `from_scratch/statistics/confidence.py`
+- `from_scratch/statistics/special_functions.py`
+- `from_scratch/statistics/normal_distribution.py`
+- `from_scratch/statistics/confidence_intervals.py`
 - `from_scratch/defensive_assessment/engine.py` and `schema.py`
 - `from_scratch/finite_key_education/engine.py` and `schema.py`
 - `from_scratch/dataset/partitioning.py` and `loader.py`
@@ -554,7 +554,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 ### 2. Operation-by-Operation Assessment (All 10 Required Operations)
 
 #### 2.1 Matrix Multiplication (`@`)
-- **Current Implementation:** Operator `@` on NumPy arrays in `quantum/density.py:48`, `quantum/channels.py:41, 121, 138`, `quantum/statevector.py:122`, `models/layers.py:31, 102, 103, 105, 112`, `training/gradient_utils.py:9`, `defensive/baselines.py:25, 26, 39, 49, 50, 51, 62`.
+- **Current Implementation:** Operator `@` on NumPy arrays in `quantum/density.py:48`, `quantum/channels.py:41, 121, 138`, `quantum/statevector.py:122`, `models/layers.py:31, 102, 103, 105, 112`, `training/gradient_utilities.py:9`, `defensive/baselines.py:25, 26, 39, 49, 50, 51, 62`.
 - **Possible Pure-Python Equivalent:** Nested `for i`, `for j`, `sum(A[i][k] * B[k][j] for k in range(K))` over Python `list[list[float | complex]]`.
 - **Mathematical Purpose:** Unitary density evolution $U\rho U^\dagger$, Kraus maps $K_i \rho K_i^\dagger$, affine neural forward passes $X W^T + b$, reverse-mode weight/input gradients $G W$ and $G^T X$, and spectral power iteration $W v$.
 - **Performance Implications:** **Severe degradation (20x–200x slower).** A single $128 \times 128$ forward/backward pass in `ConditionalGenerator` (`B=64`) drops from microseconds in BLAS `sgemm`/`dgemm` to tens of milliseconds in interpreted Python loops; 1,200 ridge epochs or 900 MLP epochs in Phase 11 would slow dramatically.
@@ -562,7 +562,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low.** Matrix multiplication is already mathematically transparent as `@` and `Linear.__call__`; replacing BLAS `@` with triple loops obscures batch structure and adds massive runtime friction without teaching new mathematics. *(Note: `quantum/statevector.py:apply_single_qubit_gate` already uses an explicit bit-pair loop over $2\times 2$ amplitudes rather than building a full $2^n\times 2^n$ matrix!)*
 
 #### 2.2 Transpose (`.T`)
-- **Current Implementation:** `.T` view on 2D NumPy arrays (`models/layers.py:31, 103, 112`, `training/gradient_utils.py:9`, `defensive/baselines.py:26, 49, 50, 51`).
+- **Current Implementation:** `.T` view on 2D NumPy arrays (`models/layers.py:31, 103, 112`, `training/gradient_utilities.py:9`, `defensive/baselines.py:26, 49, 50, 51`).
 - **Possible Pure-Python Equivalent:** `[[A[r][c] for r in range(rows)] for c in range(cols)]` or `[list(col) for col in zip(*A)]`.
 - **Mathematical Purpose:** Evaluates $W^T$ in $Y = X W^T + b$, $W^T u$ in spectral power iteration, $G^T X$ in weight gradients, and $X^T r$ in ridge regression.
 - **Performance Implications:** Moderate cost — NumPy `.T` is an $O(1)$ stride metadata view; Python list transposition allocates $O(R \cdot C)$ new lists and copies references every forward/backward step.
@@ -570,7 +570,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low.** Index swapping is elementary and self-evident from `.T`.
 
 #### 2.3 Conjugate Transpose (`.conj().T`)
-- **Current Implementation:** `value.conj().T` in `math/linalg.py:29`, `quantum/statevector.py:74`, `quantum/density.py:46, 48`, `quantum/channels.py:41, 121`, `quantum/noise_models.py:228` (`vm.conj()`).
+- **Current Implementation:** `value.conj().T` in `math/linear_algebra.py:29`, `quantum/statevector.py:74`, `quantum/density.py:46, 48`, `quantum/channels.py:41, 121`, `quantum/noise_models.py:228` (`vm.conj()`).
 - **Possible Pure-Python Equivalent:** `[[A[r][c].conjugate() for r in range(rows)] for c in range(cols)]`.
 - **Mathematical Purpose:** Hermitian adjoint $A^\dagger$ for checking $\rho = \rho^\dagger$, unitarity $U^\dagger U = I$, Kraus completeness $\sum K_i^\dagger K_i = I$, and channel evolution $K_i \rho K_i^\dagger$.
 - **Performance Implications:** Minimal for $2\times 2$ and $4\times 4$ quantum matrices, though ~5x–15x slower than NumPy array operations over thousands of BB84 pulses.
@@ -578,7 +578,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low.** For $2\times 2$ and $4\times 4$ operators, `.conj().T` maps directly to textbook Dirac notation $A^\dagger$.
 
 #### 2.4 Tensor Products (`np.kron`)
-- **Current Implementation:** `np.kron` in `quantum/statevector.py:66` (`tensor_product`) and `bb84/engine.py:51, 112` (building $H \otimes I$, $I \otimes H$, and $E_{\text{basis}} \otimes I$ on 2-qubit spaces).
+- **Current Implementation:** `np.kron` in `quantum/statevector.py:66` (`tensor_product`) and `bb84/protocol_simulator.py:51, 112` (building $H \otimes I$, $I \otimes H$, and $E_{\text{basis}} \otimes I$ on 2-qubit spaces).
 - **Possible Pure-Python Equivalent:** Explicit 2- or 4-loop block indexing: `(A \otimes B)[r_A * R_B + r_B][c_A * C_B + c_B] = A[r_A][c_A] * B[r_B][c_B]`.
 - **Mathematical Purpose:** Forms composite multi-qubit Hilbert space vectors $|\psi_A\rangle \otimes |\psi_B\rangle$ and local-wire operators $U \otimes I$.
 - **Performance Implications:** Very small impact for 2-qubit ($4\times 4$) systems; noticeable if scaled to $n \ge 6$ qubits.
@@ -586,7 +586,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Moderate.** Writing a 10-line explicit `kron(A, B)` helper can clarify Kronecker index arithmetic for students, though `quantum/channels.py:_embedded_operator` already demonstrates explicit bitwise operator embedding without calling `np.kron`.
 
 #### 2.5 Outer Products (`np.outer`)
-- **Current Implementation:** `np.outer` in `quantum/density.py:17, 32` ($|\psi\rangle\langle\psi|$) and `training/gradient_utils.py:34` ($u v^T$ in `spectral_norm_backward`). (Also used in `frontend/pages/02_quantum_gates_states.py:71` for 3D Bloch wireframe plotting.)
+- **Current Implementation:** `np.outer` in `quantum/density.py:17, 32` ($|\psi\rangle\langle\psi|$) and `training/gradient_utilities.py:34` ($u v^T$ in `spectral_norm_backward`). (Also used in `frontend/pages/02_quantum_gates_states.py:71` for 3D Bloch wireframe plotting.)
 - **Possible Pure-Python Equivalent:** `[[a[i] * b[j] for j in range(len(b))] for i in range(len(a))]`.
 - **Mathematical Purpose:** Pure-state density projection $|\psi\rangle\langle\psi| = \psi \psi^\dagger$ and rank-1 spectral gradient correction $u v^T$.
 - **Performance Implications:** Negligible on 2- or 4-element quantum statevectors; moderate cost on $128\times 128$ discriminator weight matrices during `spectral_norm_backward`.
@@ -594,7 +594,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low-to-Moderate.** A nested list comprehension is concise, yet `np.outer(psi, psi.conj())` already reads almost identically to $|\psi\rangle\langle\psi|$.
 
 #### 2.6 Summation (`np.sum`, `.sum()`)
-- **Current Implementation:** `np.sum` / `.sum()` across `math/probability.py:84`, `models/layers.py:76`, `models/activations.py:39`, `training/gradient_utils.py:9, 19, 20, 26, 34, 42`, `statistics/hypothesis_tests.py:103, 109`, `bb84/engine.py:115, 139`, `defensive/baselines.py:49, 51, 117`. *(Note: `math/linalg.py:21` and `math/probability.py:18, 35` already use Python `sum()`.)*
+- **Current Implementation:** `np.sum` / `.sum()` across `math/probability.py:84`, `models/layers.py:76`, `models/activations.py:39`, `training/gradient_utilities.py:9, 19, 20, 26, 34, 42`, `statistics/hypothesis_tests.py:103, 109`, `bb84/protocol_simulator.py:115, 139`, `defensive/baselines.py:49, 51, 117`. *(Note: `math/linear_algebra.py:21` and `math/probability.py:18, 35` already use Python `sum()`.)*
 - **Possible Pure-Python Equivalent:** `sum(x for ...)` or `math.fsum(...)`.
 - **Mathematical Purpose:** Partition functions $\sum e^{x_i}$, bias gradients $\sum_b G_{b,j}$, squared L2 norms $\sum |g|^2$, rank sums $W^+$, and trace sums.
 - **Performance Implications:** Moderate-to-high on batched neural tensors ($B \times 128$); negligible on small 1D vectors.
@@ -602,7 +602,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low.** Summation notation $\sum$ is already idiomatic.
 
 #### 2.7 Mean (`np.mean`, `.mean()`)
-- **Current Implementation:** `np.mean` / `.mean()` in `models/layers.py:48, 49` (`LayerNorm`), `training/gradient_utils.py:17`, `training/losses.py:15, 69, 70, 104`, `dataset/normalization.py:52`, `statistics/hypothesis_tests.py:137, 146`, `defensive/baselines.py:16, 71, 80, 109, 117, 119, 121, 122`.
+- **Current Implementation:** `np.mean` / `.mean()` in `models/layers.py:48, 49` (`LayerNorm`), `training/gradient_utilities.py:17`, `training/losses.py:15, 69, 70, 104`, `dataset/normalization.py:52`, `statistics/hypothesis_tests.py:137, 146`, `defensive/baselines.py:16, 71, 80, 109, 117, 119, 121, 122`.
 - **Possible Pure-Python Equivalent:** `sum(xs) / len(xs)` (or axis-wise loop over rows/columns).
 - **Mathematical Purpose:** Sample mean $\mu = \frac{1}{N}\sum x_i$ in `LayerNorm`, loss reductions, feature standardization, paired differences, and MAE/bias metrics.
 - **Performance Implications:** Moderate overhead on batch-level `LayerNorm` and 1,000-rep bootstrap metrics.
@@ -610,7 +610,7 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 - **Educational Justification:** **Low.** $\frac{1}{n}\sum x_i$ is trivial; `np.mean` clearly signals sample averaging.
 
 #### 2.8 Variance / Standard Deviation (`np.mean((a - mean)**2)`, `np.std`)
-- **Current Implementation:** Explicit formula `np.mean((a - mean) ** 2, axis=-1, keepdims=True)` in `models/layers.py:49` (`LayerNorm`) and `np.mean(centered * centered, ...)` in `training/gradient_utils.py:17`; `np.std(..., ddof=0)` in `dataset/normalization.py:52`, `defensive/baselines.py:16`, and `np.std(..., ddof=1)` in `statistics/hypothesis_tests.py:138`.
+- **Current Implementation:** Explicit formula `np.mean((a - mean) ** 2, axis=-1, keepdims=True)` in `models/layers.py:49` (`LayerNorm`) and `np.mean(centered * centered, ...)` in `training/gradient_utilities.py:17`; `np.std(..., ddof=0)` in `dataset/normalization.py:52`, `defensive/baselines.py:16`, and `np.std(..., ddof=1)` in `statistics/hypothesis_tests.py:138`.
 - **Possible Pure-Python Equivalent:** Two-pass loop: `mu = sum(x)/n`; `var = sum((xi - mu)**2 for xi in x) / (n - ddof)`; `sd = math.sqrt(var)`.
 - **Mathematical Purpose:** Feature standardization (`ddof=0` in `ConditionNormalizer` and `_scale_fit`), `LayerNorm` variance (`ddof=0`), and sample SD (`ddof=1` in paired $t$-test).
 - **Performance Implications:** Small for 1D paired tests ($n=8$); moderate for `LayerNorm` over batches.
@@ -619,16 +619,16 @@ In contrast, `quantum/`, `bb84/`, `models/`, `training/`, and `defensive/baselin
 
 #### 2.9 Vector Norms (`np.linalg.norm`, `np.sqrt(np.sum(v*v))`)
 - **Current Implementation:**
-  - Core training (`training/gradient_utils.py:42`, `clip_grad_norm`) and spectral norm (`models/layers.py:76`, `_unit`): **manual** `float(sum(np.sum(np.abs(g)**norm_type) for g in gs.values())**(1.0/norm_type))` and `np.sqrt(np.sum(v * v))`.
-  - Demo summary (`pipeline.py:130–131`): calls `np.linalg.norm(...)` on Adam's first-moment array.
+  - Core training (`training/gradient_utilities.py:42`, `clip_grad_norm`) and spectral norm (`models/layers.py:76`, `_unit`): **manual** `float(sum(np.sum(np.abs(g)**norm_type) for g in gs.values())**(1.0/norm_type))` and `np.sqrt(np.sum(v * v))`.
+  - Demo summary (`synthetic_demo_pipeline.py:130–131`): calls `np.linalg.norm(...)` on Adam's first-moment array.
 - **Possible Pure-Python Equivalent:** `math.sqrt(sum(float(x) * float(x) for x in flat))` (or `math.hypot(*flat)`).
 - **Mathematical Purpose:** Euclidean / $L_p$ norm $\|v\|_2 = \sqrt{\sum_i v_i^2}$ for unit normalization in spectral power iteration, global gradient clipping, and diagnostic reporting.
-- **Performance Implications:** Minimal for 1D vectors; replacing `np.linalg.norm` in `pipeline.py:130–131` with `math.sqrt(float(np.sum(m * m)))` has zero performance penalty.
+- **Performance Implications:** Minimal for 1D vectors; replacing `np.linalg.norm` in `synthetic_demo_pipeline.py:130–131` with `math.sqrt(float(np.sum(m * m)))` has zero performance penalty.
 - **Numerical Precision Implications:** `np.linalg.norm` handles overflow scaling internally; manual `sqrt(sum(x*x))` is exact for normal float ranges here (gradient/moment values $\sim 10^{-5}$ to $10^1$).
-- **Educational Justification:** **High for removing `np.linalg.norm` in `pipeline.py`** (for consistency with `clip_grad_norm` and `_unit`, which already avoid `np.linalg`); **Low** for replacing elementary `np.sum(v * v)`.
+- **Educational Justification:** **High for removing `np.linalg.norm` in `synthetic_demo_pipeline.py`** (for consistency with `clip_grad_norm` and `_unit`, which already avoid `np.linalg`); **Low** for replacing elementary `np.sum(v * v)`.
 
 #### 2.10 Array Reshaping (`.reshape()`, `.ravel()`, `np.expand_dims`)
-- **Current Implementation:** `.reshape()` (17 calls in `from_scratch/`, e.g., `dataset/sampling.py:71–73`, `training/losses.py:53–54`, `training/backward.py:85, 88`, `defensive/baselines.py:39`), `np.expand_dims` (`models/gumbel.py:25`), `[None, :]` / `[:, None]` slicing.
+- **Current Implementation:** `.reshape()` (17 calls in `from_scratch/`, e.g., `dataset/sampling.py:71–73`, `training/losses.py:53–54`, `training/manual_backpropagation.py:85, 88`, `defensive/baselines.py:39`), `np.expand_dims` (`models/gumbel.py:25`), `[None, :]` / `[:, None]` slicing.
 - **Possible Pure-Python Equivalent:** Re-indexing nested lists via `[flat[i*cols:(i+1)*cols] for i in range(rows)]`.
 - **Mathematical Purpose:** Aligns 1D/2D tensor shapes `(B, 1)`, `(B, 5)`, `(n, 2)` for broadcasting and batch matrix operations.
 - **Performance Implications:** NumPy `.reshape()` is typically an $O(1)$ metadata view; pure-Python list slicing copies elements into newly allocated list objects.
@@ -715,9 +715,9 @@ This document lists all verified technical boundaries, remaining higher-level li
 ### 1. NumPy & Category C Boundary Items in `from_scratch/` and `frontend/`
 
 1. **NumPy Dependency Remains:** `from_scratch/` imports `numpy` in 46 of 72 files. Complete library independence (strict pure Python with zero third-party packages) does **not** hold and must not be claimed.
-2. **`np.linalg.norm` in Synthetic Demo Summary (`from_scratch/pipeline.py:130–131`):**
+2. **`np.linalg.norm` in Synthetic Demo Summary (`from_scratch/synthetic_demo_pipeline.py:130–131`):**
    - `run_demo()` calls `np.linalg.norm` twice to summarize the L2 norm of Adam's first-moment tensor (`g_first_moment_norm`, `d_first_moment_norm`).
-   - Meanwhile, the training modules (`clip_grad_norm` in `training/gradient_utils.py:42` and `_unit` in `models/layers.py:76`) already compute vector/global L2 norms manually without `numpy.linalg`.
+   - Meanwhile, the training modules (`clip_grad_norm` in `training/gradient_utilities.py:42` and `_unit` in `models/layers.py:76`) already compute vector/global L2 norms manually without `numpy.linalg`.
    - **Impact:** Zero effect on production math or training; easily replaceable with `math.sqrt(float(np.sum(m * m)))` if faculty requires zero `numpy.linalg` calls.
 3. **`np.argsort` in Wilcoxon Signed-Rank Test (`from_scratch/statistics/hypothesis_tests.py:97`):**
    - Uses `np.argsort(absvals, kind="mergesort")` to rank non-zero absolute differences. Python's built-in `sorted(range(n), key=...)` is a trivial standard-library alternative if required.
@@ -727,28 +727,28 @@ This document lists all verified technical boundaries, remaining higher-level li
    - Used solely to bin 360 observed QBER values into 20 intervals for a Streamlit bar chart; isolated outside `from_scratch/`.
 6. **NumPy `Generator` (`PCG64`) Distribution & Resampling Methods:**
    - `sample_categorical` (`math/probability.py`) and `sample_indices` (`dataset/sampling.py`) implement inverse-CDF categorical sampling using only `rng.random()`.
-   - However, `rng.normal()` (`defensive/baselines.py:34–35`, `training/demo.py:53`), `rng.standard_normal()` (`models/qgan.py:17`, `pipeline.py:89`), `rng.uniform()` (`models/parameters.py:65–66`), `rng.choice()` (`defensive/baselines.py:111`), and `rng.permutation()` (`dataset/batch_iterator.py:33`) invoke NumPy's `PCG64` distribution/shuffle routines rather than explicit Box-Muller or Fisher-Yates loops.
+   - However, `rng.normal()` (`defensive/baselines.py:34–35`, `training/manual_training_demo.py:53`), `rng.standard_normal()` (`models/hybrid_quantum_generator.py:17`, `synthetic_demo_pipeline.py:89`), `rng.uniform()` (`models/parameters.py:65–66`), `rng.choice()` (`defensive/baselines.py:111`), and `rng.permutation()` (`dataset/batch_iterator.py:33`) invoke NumPy's `PCG64` distribution/shuffle routines rather than explicit Box-Muller or Fisher-Yates loops.
 
 ---
 
 ### 2. Algorithmic Scope & Analytical Shortcuts
 
-1. **`controlled_rotation_eve_basis` Analytical Z-Basis Return (`from_scratch/bb84/attacks.py:69–75`):**
+1. **`controlled_rotation_eve_basis` Analytical Z-Basis Return (`from_scratch/bb84/eavesdropping_models.py:69–75`):**
    - Returns `np.eye(2, dtype=np.complex128)` directly rather than solving a $2\times 2$ eigenvalue problem dynamically.
-   - **Mathematical validity:** For `ControlledRotationModel`, $\rho_{E|0} = \text{diag}(1,0)$ and $\rho_{E|1} = \text{diag}(\cos^2\theta, \sin^2\theta)$, so $\rho_{E|0} - \rho_{E|1} = \text{diag}(\sin^2\theta, -\sin^2\theta)$ is strictly diagonal in the $Z$-basis for all $\theta$. It is **not** a bug or fabricated output for CR probes, though passing an arbitrary non-diagonal probe unitary would require computing the $2\times 2$ eigenvectors explicitly (closed-form $2\times 2$ eigendecomposition is straightforward because `linalg.py` already computes closed-form $2\times 2$ eigenvalues).
-2. **PSD Validation Dimension Cap (`from_scratch/math/linalg.py:78–79`, `density.py:73–74`):**
+   - **Mathematical validity:** For `ControlledRotationModel`, $\rho_{E|0} = \text{diag}(1,0)$ and $\rho_{E|1} = \text{diag}(\cos^2\theta, \sin^2\theta)$, so $\rho_{E|0} - \rho_{E|1} = \text{diag}(\sin^2\theta, -\sin^2\theta)$ is strictly diagonal in the $Z$-basis for all $\theta$. It is **not** a bug or fabricated output for CR probes, though passing an arbitrary non-diagonal probe unitary would require computing the $2\times 2$ eigenvectors explicitly (closed-form $2\times 2$ eigendecomposition is straightforward because `linear_algebra.py` already computes closed-form $2\times 2$ eigenvalues).
+2. **PSD Validation Dimension Cap (`from_scratch/math/linear_algebra.py:78–79`, `density.py:73–74`):**
    - `is_positive_semidefinite` and `validate_density(..., check_positivity=True)` support up to $4 \times 4$ matrices (1 and 2 qubits) via closed-form $2\times 2$ eigenvalues and Leibniz principal minors (`permutations`), raising `NotImplementedError` for dimension $> 4$. General $n$-qubit eigendecomposition (e.g., Jacobi/QR) is intentionally omitted.
 3. **Gate & Circuit Scope:**
    - `from_scratch/quantum/` supports 1- and 2-qubit gates (`I, X, Y, Z, H, RX, RY, RZ, CNOT`, probe unitaries); `V4ParameterizedCircuit` is fixed to 2 qubits (`n_qubits=2`) and assumes each rotation parameter appears once per forward pass (`parameter_shift_vjp`).
 4. **Statistical & Loss Boundaries:**
-   - `conditional_mutual_information` (`bb84/metrics.py`) computes uncorrected plug-in CMI (does not include a standalone 100-permutation bias-adjustment module inside `from_scratch/`).
+   - `conditional_mutual_information` (`bb84/protocol_metrics.py`) computes uncorrected plug-in CMI (does not include a standalone 100-permutation bias-adjustment module inside `from_scratch/`).
    - `physical_objective_v5` treats `condition` and `qber_target` as fixed constants w.r.t. generator gradients, matching the preserved `src/qgan/physical_objective_v5.py` contract.
 
 ---
 
 ### 3. Excluded Production Training & Policy-Engine Paths
 
-1. **No Full-Scale Retraining Loop in `from_scratch/`:** `from_scratch/training/step.py` implements `controlled_v5_step` for controlled synthetic updates and verification; a full multi-epoch `train_cgan` / `train_qgan_v5_physical` orchestrator reading `full_training_dataset_v2.json` and writing `.pt` checkpoints was intentionally omitted to avoid altering or overwriting frozen research checkpoints.
+1. **No Full-Scale Retraining Loop in `from_scratch/`:** `from_scratch/training/synthetic_training_step.py` implements `controlled_v5_step` for controlled synthetic updates and verification; a full multi-epoch `train_cgan` / `train_qgan_v5_physical` orchestrator reading `full_training_dataset_v2.json` and writing `.pt` checkpoints was intentionally omitted to avoid altering or overwriting frozen research checkpoints.
 2. **No Runtime `cGANPolicyEngine` (`src/cgan/policy_engine.py`) in `from_scratch/`:** Consistent with defensive security constraints (no new adaptive attack-generation tools), `from_scratch/` implements forward models and backward math for reproducibility parity without re-implementing the runtime K=16 attack selection engine.
 3. **Legacy Torch Checkpoint Converter Gap:** Available `.pt` files can be inspected via `tools/from_scratch/inspect_reference_checkpoints.py` (which uses optional `torch`), and their model weights map to `from_scratch` NumPy models in parity tests, but automated Torch-to-NPZ optimizer-state migration is unvalidated (`VALIDATION_RESULTS.md:80`).
 

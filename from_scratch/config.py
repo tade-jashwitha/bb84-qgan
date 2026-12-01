@@ -150,12 +150,12 @@ def build_model(config:ModelConfig,parameters=None):
     """Construct one existing research architecture from explicit config."""
     dtype=np.dtype(config.dtype)
     if config.architecture=="classical_generator":
-        from from_scratch.models.cgan import ConditionalGenerator
+        from from_scratch.models.classical_conditional_generator import ConditionalGenerator
         return ConditionalGenerator(config.latent_dim,config.condition_dim,config.hidden_dims,config.dropout,parameters=parameters,seed=config.seed,dtype=dtype)
     if config.architecture=="quantum_generator_v4":
-        from from_scratch.models.qgan import ConditionalQuantumGenerator
+        from from_scratch.models.hybrid_quantum_generator import ConditionalQuantumGenerator
         return ConditionalQuantumGenerator(config.latent_dim,config.n_qubits,config.n_layers,parameters=parameters,seed=config.seed,dtype=dtype,entanglement=config.entanglement)
     if config.architecture=="conditional_discriminator":
-        from from_scratch.models.discriminator import ConditionalDiscriminator
+        from from_scratch.models.conditional_discriminator import ConditionalDiscriminator
         return ConditionalDiscriminator(config.policy_dim,config.condition_dim,config.hidden_dims,config.dropout,config.use_spectral_norm,parameters=parameters,seed=config.seed,dtype=dtype)
     raise ValueError(f"unsupported architecture: {config.architecture}")

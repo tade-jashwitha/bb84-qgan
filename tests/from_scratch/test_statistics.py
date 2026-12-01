@@ -11,7 +11,7 @@ from from_scratch.statistics import (normal_cdf,normal_quantile,standard_normal_
     student_t_quantile,wilcoxon_signed_rank,paired_statistical_comparison)
 from from_scratch.statistics import (protocol_aborted,student_t_two_sided_pvalue,
     evaluate_binomial_qber)
-from from_scratch.statistics.special import (complementary_error_function,
+from from_scratch.statistics.special_functions import (complementary_error_function,
     log_gamma_positive,regularized_gamma_q)
 
 

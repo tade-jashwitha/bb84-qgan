@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from from_scratch.math.linalg import is_positive_semidefinite_2x2, matrix_trace
+from from_scratch.math.linear_algebra import is_positive_semidefinite_2x2, matrix_trace
 from from_scratch.quantum.density import (
     evolve_density,
     measurement_probabilities,

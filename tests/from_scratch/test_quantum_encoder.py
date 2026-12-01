@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from src.qgan.quantum_generator_v4 import ConditionalQuantumGeneratorV4 as TorchQGAN
-from from_scratch.models.quantum_encoder import V4QuantumEncoder
+from from_scratch.models.quantum_input_encoder import V4QuantumEncoder
 
 ROOT=Path(__file__).resolve().parents[2]
 

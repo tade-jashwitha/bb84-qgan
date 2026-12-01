@@ -1,7 +1,7 @@
 """Standard normal CDF and inverse quantile using project-owned approximations."""
 from __future__ import annotations
 import math
-from from_scratch.statistics.special import complementary_error_function
+from from_scratch.statistics.special_functions import complementary_error_function
 
 
 def normal_cdf(x: float) -> float:

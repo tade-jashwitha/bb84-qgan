@@ -4,7 +4,7 @@ import streamlit as st
 from frontend.adapters.core import training_example,fixed_models
 from frontend.components.common import header,disclaimer
 from from_scratch.training.losses import binary_cross_entropy_with_logits,mean_squared_error
-from from_scratch.training.quantum_gradients import parameter_shift_vjp
+from from_scratch.training.parameter_shift_gradients import parameter_shift_vjp
 
 header("MODEL LABORATORY", "Manual training mathematics", "A button-triggered, two-sample synthetic update through existing Phase 7 NumPy training code. Every model and optimizer state is disposable.")
 st.latex(r"\text{BCE}(z,y)=\max(z,0)-zy+\log(1+e^{-|z|}),\quad \text{MSE}=\frac{1}{m}\sum_i(\hat y_i-y_i)^2")

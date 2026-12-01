@@ -2,7 +2,7 @@
 import numpy as np
 from .layers import Linear
 from .activations import tanh,softmax,sigmoid
-from .cgan import canonical_mask_policy
+from .classical_conditional_generator import canonical_mask_policy
 
 
 class V4QuantumReadout:

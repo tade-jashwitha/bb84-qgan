@@ -21,7 +21,7 @@ class InterceptResendModel:
         return 0.5 * alpha * (1-beta), 0.5 * alpha * beta
 
     def theoretical_information_gain(self):
-        from from_scratch.bb84.metrics import binary_entropy
+        from from_scratch.bb84.protocol_metrics import binary_entropy
         pz, px = 0.5 - 0.5*self.alpha*self.beta, 0.5 - 0.5*self.alpha*(1-self.beta)
         return 0.5 * ((1-binary_entropy(pz)) + (1-binary_entropy(px)))
 
@@ -41,7 +41,7 @@ class FuchsPeresBrandtModel:
 
     def theoretical_disturbance(self): return float(np.sin(self.theta_E)**2)
     def theoretical_information_gain(self):
-        from from_scratch.bb84.metrics import theoretical_probe_information
+        from from_scratch.bb84.protocol_metrics import theoretical_probe_information
         return theoretical_probe_information(self.theta_E)
 
 
@@ -56,7 +56,7 @@ class ControlledRotationModel(FuchsPeresBrandtModel):
     def theoretical_disturbance(self): return float((1-math.cos(self.theta_E))/4)
     def theoretical_information_gain(self):
         p = (1-math.sin(self.theta_E))/2
-        from from_scratch.bb84.metrics import binary_entropy
+        from from_scratch.bb84.protocol_metrics import binary_entropy
         return float(0.5*(1-binary_entropy(p)))
 
 

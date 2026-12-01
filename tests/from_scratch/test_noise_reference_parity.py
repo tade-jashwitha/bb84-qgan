@@ -20,7 +20,7 @@ from src.channel.noise_models import (
     predict_thermal_relaxation_qber as reference_thermal_qber,
 )
 
-from from_scratch.math.linalg import matrix_trace
+from from_scratch.math.linear_algebra import matrix_trace
 from from_scratch.quantum.channels import apply_kraus_channel, compose_kraus_channels
 from from_scratch.quantum.density import pure_state_density
 from from_scratch.quantum.noise_models import (

@@ -5,7 +5,7 @@ from frontend.components.common import header,disclaimer
 from frontend.adapters.core import defensive_assessment
 from from_scratch.math.probability import binary_entropy
 from from_scratch.statistics.hypothesis_tests import student_t_two_sided_pvalue,wilcoxon_signed_rank
-from from_scratch.bb84.metrics import conditional_mutual_information
+from from_scratch.bb84.protocol_metrics import conditional_mutual_information
 
 header("STATISTICAL MATHEMATICS", "Finite samples & descriptive statistics", "Interactive count-based calculations using project-owned entropy and Wilson functions, with explicit statistical—not cryptographic—interpretation.")
 k,n=st.columns(2)
