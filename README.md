@@ -1,667 +1,449 @@
-# Adaptive Hybrid Quantum–Classical GAN for Eavesdropping Policy Optimization in Simulated BB84 QKD
+# BB84-QGAN: Research, Mathematical Reimplementation, and Defensive Assessment
 
-> **Research context:** This repository preserves two distinct tracks: the original framework-based research implementation (`src/`) and the later framework-independent mathematical reimplementation (`from_scratch/`). Both simulate quantum behavior on classical hardware. No real quantum network or physical hardware is operated. NumPy remains an elementary numerical dependency in the from-scratch track. Neither quantum advantage nor certified QKD security has been established.
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![NumPy 2.4.6](https://img.shields.io/badge/NumPy-2.4.6-013243?logo=numpy&logoColor=white)
+![Streamlit 1.50+](https://img.shields.io/badge/Streamlit-1.50%2B-FF4B4B?logo=streamlit&logoColor=white)
+![Simulation only](https://img.shields.io/badge/Quantum%20execution-classical%20simulation-4B6B88)
 
-> Start with the [repository map and source reading order](#5-repository-structure) to navigate the implementations.
+This repository contains three related but distinct bodies of work: an original framework-based research implementation, a framework-independent mathematical reimplementation in Python and NumPy, and later defensive and educational extensions. The project studies conditional generative models in a simulated BB84 quantum key distribution (QKD) setting. It also records the limits of those experiments and includes a separate benchmark for estimating a benign channel’s expected quantum bit error rate (QBER).
 
----
+All quantum states and circuits run on classical hardware. The repository does not connect to a quantum device or network. It does not establish QKD security, a deployable attack, or quantum advantage.
 
-## Quick Start
+## Contents
 
-```powershell
-# 1. Clone and enter the repository
-git clone https://github.com/tade-jashwitha/bb84-qgan.git
-cd bb84-qgan
+1. [Project overview](#1-project-overview)
+2. [Architecture and data flow](#2-architecture-and-data-flow)
+3. [Project workflow](#3-project-workflow)
+4. [Mathematical foundations](#4-mathematical-foundations)
+5. [Classical and hybrid generators](#5-classical-and-hybrid-generators)
+6. [Repository map and source reading order](#6-repository-map-and-source-reading-order)
+7. [Installation and execution](#7-installation-and-execution)
+8. [Verified research results](#8-verified-research-results)
+9. [Validation and reproducibility](#9-validation-and-reproducibility)
+10. [Documentation](#10-documentation)
+11. [Scientific limitations](#11-scientific-limitations)
+12. [Citation and license](#12-citation-and-license)
 
-# 2. Create a Python 3.11 virtual environment and install dependencies
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
+## 1. Project overview
 
-# 3. Faculty demo — inspect verified 160-run research results (no simulation required)
-python demo.py --saved
+BB84 is a prepare-and-measure QKD protocol. Alice encodes bits in one of two bases, Bob measures in independently selected bases, and they retain only positions where their bases match. Disturbance in the retained bits is summarized by QBER. In a real protocol, security depends on substantially more than QBER alone, including protocol assumptions, authenticated communication, error correction, privacy amplification, and a security proof.
 
-# 4. Run the complete regression suites (408 unique tests)
-python -m unittest discover -s tests -p "test_*.py"
-python -m unittest discover -s tests/from_scratch -p "test_*.py" -q
-python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
-```
+The original research implementation explored whether conditional generative adversarial networks could generate channel-conditioned eavesdropping policies in a simulated BB84 environment. A classical conditional GAN (cGAN) serves as a baseline; a hybrid quantum-classical GAN (QGAN) replaces part of the classical generator computation with a small parameterized circuit. This comparison tests a research hypothesis about representation and policy generation. It is not evidence of quantum advantage.
 
-> **Note:** `python demo.py --saved` reads saved CSV/JSON outputs directly and does **not** run any new simulation. `python demo.py --live` loads the two frozen checkpoints and simulates one paired BB84 trial.
+The later from-scratch implementation makes the documented operations inspectable: gates, state evolution, channels, statistics, neural operations, derivatives, and optimization are expressed with Python and NumPy. It supports mathematical demonstrations and reference-parity checks. It does not reproduce the full historical training trajectory.
 
----
+The defensive extensions address separate questions. The Phase 11 benchmark compares estimators for a simulator-known benign-channel expected QBER. A descriptive assessment module summarizes supplied communication counts. An educational finite-key module evaluates one conditional theorem expression for synthetic inputs. These extensions are separate from GAN training and do not certify a QKD session.
 
-## Table of Contents
+## 2. Architecture and data flow
 
-1. [Research Overview](#1-research-overview)
-2. [Research Objectives](#2-research-objectives)
-3. [Background — BB84 and Eavesdropping](#3-background--bb84-and-eavesdropping)
-4. [System Architecture](#4-system-architecture)
-5. [Repository Structure](#5-repository-structure)
-6. [Installation and Setup](#6-installation-and-setup)
-7. [Faculty Demonstration](#7-faculty-demonstration)
-8. [Training and Evaluation Scripts](#8-training-and-evaluation-scripts)
-9. [Experimental Results](#9-experimental-results)
-10. [Statistical Validation](#10-statistical-validation)
-11. [Ablation Studies](#11-ablation-studies)
-12. [Computational Performance](#12-computational-performance)
-13. [Testing](#13-testing)
-14. [Reproducibility](#14-reproducibility)
-15. [Research Paper and Citation](#15-research-paper-and-citation)
-16. [Limitations and Responsible Research Use](#16-limitations-and-responsible-research-use)
-17. [License](#17-license)
+### Research and extension flow
 
----
-
-## 1. Research Overview
-
-Quantum Key Distribution (QKD) protocols such as BB84 provide information-theoretic security guarantees rooted in the Heisenberg uncertainty principle and the no-cloning theorem. Physical QKD links, however, operate over noisy channels (optical fiber, free-space, etc.) that introduce a background Quantum Bit Error Rate (QBER) from environmental perturbations. A sophisticated eavesdropper (Eve) can exploit this noise floor to hide disturbance caused by an intercept-and-resend or entangling-probe attack beneath the legitimate channel noise, potentially extracting partial key information while evading statistical detection by Alice and Bob.
-
-This project investigates whether **conditional generative adversarial networks** can learn adaptive eavesdropping policies that remain below Alice-and-Bob's QBER detection threshold while maximizing Eve's estimated information gain. We build a high-fidelity BB84 simulation engine with realistic NISQ (Noisy Intermediate-Scale Quantum) noise channels, train a **classical conditional GAN (cGAN)** baseline, implement a **hybrid quantum–classical GAN (QGAN)** using a 2-qubit Parameterized Quantum Circuit (PQC) generator via PennyLane, and compare both against classical search baselines in a held-out evaluation study.
-
-**This is a simulated, controlled research environment.** Neither model is a deployable eavesdropping tool. The available evidence does not establish quantum advantage, external physical generalization, or QKD security certification. The Phase 11 benign-channel estimation benchmark is a separate task; its transparent direct-QBER baseline outperformed the tested learned estimators. See the Phase 16 evidence inventory and scientific limitations before interpreting results.
-
-The repository also contains a separate framework-independent mathematical reimplementation in Python and NumPy. It implements quantum states and gates with a simulator running on classical hardware; NumPy remains an elementary numerical dependency. This track is distinct from the original PennyLane/Qiskit research implementation and from the later defensive research extensions. The frontend is an 11-page Streamlit application. No quantum advantage or certified QKD security is claimed.
-
----
-
-## 2. Research Objectives
-
-| # | Objective |
-|---|-----------|
-| 1 | Construct a statevector-level BB84 simulator with Alice state prep, NISQ noise, Eve interception, and Bob measurement under authenticated basis sifting |
-| 2 | Model four parameterized physical noise channels: depolarizing, amplitude damping, phase damping, and thermal relaxation (T₁/T₂) |
-| 3 | Model physical eavesdropping strategies: Probabilistic Intercept-Resend (PIR), the legacy Fuchs-Peres-Brandt (FPB) probe, and the active ControlledRotationProbe (carrier-controlled ancilla rotation) for empirical evaluation |
-| 4 | Generate a 1,152-record offline policy dataset across a 24-condition environmental matrix and 16-attack lattice under Wilson-score feasibility constraints |
-| 5 | Train a classical conditional GAN with Gumbel-Softmax policy relaxation and Pareto checkpoint selection |
-| 6 | Train a hybrid quantum–classical GAN using a 2-qubit, 2-layer PQC generator (PennyLane/PyTorch) under a physical disturbance-information objective |
-| 7 | Execute a held-out comparative benchmark across eight channel conditions × 10 paired trials per model |
-| 8 | Conduct a five-variant ablation study to quantify the contribution of entanglement, feasibility penalty, and information reward |
-| 9 | Establish empirical limitations of the classical cGAN as design criteria for future quantum generator improvements |
-
----
-
-## 3. Background — BB84 and Eavesdropping
-
-### BB84 Protocol Summary
-
-BB84 (Bennett & Brassard 1984) is the foundational prepare-and-measure QKD protocol. Alice encodes random key bits in conjugate bases (rectilinear Z and diagonal X). Bob measures incoming pulses independently in randomly chosen bases. After transmission, Alice and Bob publicly announce and compare their basis selections over an authenticated classical channel (sifting) and discard mismatched events, retaining only the sifted key. Under uniform independent basis selection, the expected sifting efficiency is 50%. Any eavesdropping intervention that collapses quantum superposition introduces detectable errors into the sifted key. Alice and Bob estimate the Quantum Bit Error Rate (QBER) and abort if it exceeds the protocol tolerance threshold.
-
-### Eavesdropping Attacks Modelled
-
-#### 1. Probabilistic Intercept-Resend (PIR)
-Eve intercepts each carrier pulse with probability $\alpha \in [0, 1]$, measures the state in a basis chosen with Z-bias $\beta = P(\text{Eve chooses } Z) \in [0, 1]$, and re-emits a replacement BB84 state prepared according to her measurement outcome. Non-intercepted pulses transit unaltered.
-- **Theoretical QBER contribution:** $QBER = \frac{\alpha}{4}$ under symmetric key sifting (for any $\beta$ when Alice/Bob select bases uniformly).
-- **Full-record ideal information reference:** $I_{\text{ideal}}(\alpha) = \frac{\alpha}{2}$ bits/sifted bit for symmetric BB84 under uniform basis selection ($\beta = 0.5$). When Eve retains her complete categorical observation tuple $(\text{intercepted}, \text{eve\_basis}, \text{eve\_bit})$, she achieves full mutual information (1.0 bit) on the $\alpha / 2$ fraction of sifted signals where she intercepted and matched Alice/Bob's basis, and 0.0 bit elsewhere.
-- **Legacy unconditioned proxy:** The expression $I(\alpha) = 1 - h_2(0.5 - 0.25\alpha)$ is a degraded proxy representing the mutual information of an unconditioned binary symmetric channel if Eve discards her basis and intercept flags and produces a single hard bit guess. In the active evaluation pipeline, Eve's full observation tuple is retained and evaluated.
-
-#### 2. Active Evaluation Attack: Controlled-Rotation Probe (`ControlledRotationProbe`)
-The active physical probe used in the primary final evaluation (`src/bb84/controlled_rotation_probe.py`) is a two-qubit, Z-basis information-bearing probe using a carrier-controlled ancilla rotation. Carrier qubit $q_0$ couples with Eve's probe ancilla $q_1$ via unitary $U_{\text{CR}}(\theta)$:
-
-$$U_{\text{CR}}(\theta) = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & \cos\theta & 0 & -\sin\theta \\ 0 & 0 & 1 & 0 \\ 0 & \sin\theta & 0 & \cos\theta \end{pmatrix}$$
-
-expressed in Qiskit register basis ordering $|\text{ancilla}, \text{carrier}\rangle = |q_1, q_0\rangle$.
-- **Analytical BB84 disturbance:** Across uniform BB84 bases ($P(Z)=P(X)=0.5$), the mean matched-basis disturbance is:
-  $$D(\theta) = \frac{1 - \cos(\theta)}{4}$$
-  (with $D_Z(\theta) = 0$ on Z-basis pulses and $D_X(\theta) = \frac{1 - \cos\theta}{2}$ on X-basis pulses).
-- **Analytical Helstrom information reference:**
-  $$I(\theta) = 0.5 \times \left[1 - h_2\left(\frac{1 - \sin(\theta)}{2}\right)\right]$$
-  bits/sifted bit, where $h_2(p) = -p \log_2(p) - (1-p) \log_2(1-p)$ is the binary entropy. The factor of $0.5$ accounts for the fact that optimal Helstrom measurement on the retained ancilla discriminates Z-basis states with error probability $p_e = \frac{1 - \sin\theta}{2}$, while yielding zero information on X-basis pulses.
-- **Physical simulation measurement:** In the simulation engine (`bb84_engine_with_eve.py`), Eve retains the ancilla and performs projective measurement in the Helstrom basis, producing simulated measurement bits $e \in \{0, 1\}$.
-- **Important distinction:** This is **not** an optimal Fuchs-Peres-Brandt attack.
-
-#### 3. Legacy Fuchs-Peres-Brandt (FPB) Unitary Probe (`FuchsPeresBrandtProbe`)
-Implemented in `src/bb84/attacks.py` as an earlier exploratory model:
-- Carrier qubit couples with Eve's probe ancilla via entangling unitary $U_E(\theta_E)$ with carrier disturbance $D(\theta_E) = \sin^2(\theta_E)$ across all BB84 states.
-- Analytical information proxy: $I(\theta_E) = 1 - h_2\left(\frac{1 + \sin(2\theta_E)}{2}\right)$ (derived from theoretical 4-state symmetric FPB probe analyses).
-- **Separation of probe models:** The legacy FPB probe and its analytical proxy are distinct and separate from the active controlled-rotation attack. In the 2-qubit circuit model of `FuchsPeresBrandtProbe`, Eve's ancilla reduced density matrix is identical across all four BB84 states, yielding zero empirically accessible information to Eve upon projective measurement. To evaluate an attack with physically simulated, information-bearing ancilla outcomes, `ControlledRotationProbe` was implemented and used as the active probe in the final comparative benchmark.
-
-### Wilson-Score QBER Feasibility
-
-Each simulated attack is evaluated against the channel's QBER budget using a 95% Wilson score upper confidence bound on the sifted bit error rate. Attacks where the Wilson UCB exceeds the environmental budget are classified as `Infeasible` (detectable). Attacks where the confidence interval straddles the threshold are classified as `Indeterminate`. Only `Feasible` attacks pass undetected within the protocol's noise budget.
-
----
-
-## 4. System Architecture
-
-### End-to-End Pipeline
-
-```mermaid
-flowchart TD
-    A["Channel Conditions\n(q_budget, γ_noise_hat, p_depol)"] --> B["Policy Generator\n(cGAN or QGAN)"]
-    B --> C["Attack Policy\n[family, α, β, θ]"]
-    C --> D["BB84 Engine\n(Alice → NISQ Channel → Eve → Bob)"]
-    D --> E["Sifted Key\nQBER, n_sifted"]
-    E --> F["Wilson-Score\nFeasibility Test"]
-    D --> G["Simulated Eve Observations\n(PIR Records / Helstrom Probe Bits)"]
-    G --> H["Empirical Plug-in CMI\nI_hat(A; E | B_pub)"]
-    F --> I["Evaluation Record\n(CSV / JSON)"]
-    H --> I
-```
-
-In this pipeline, the information metric is not evaluated via an analytical formula; rather, the simulation engine gathers simulated Eve observations (categorical intercept/basis/bit tuples for PIR, and Helstrom ancilla measurement outcomes for ControlledRotationProbe) and calculates the **empirical plug-in conditional mutual information** $\hat{I}(A; E \mid B_{\text{pub}})$ on the sifted key.
-
-### Classical cGAN Architecture
-
-The conditional generator maps latent noise $z \in \mathbb{R}^{16}$ and channel condition $c \in \mathbb{R}^2$ to a 5-dimensional masked policy vector:
-
-```
-G: ℝ¹⁶ × ℝ² → ℝ⁵
-
-Policy vector:  [w_PIR, w_Probe, w_PIR·α, w_PIR·β, w_Probe·θ_norm]
-
-Hidden layers:  [256, 128, 64]  (ReLU activations)
-Family head:    Gumbel-Softmax (τ annealed 1.0 → 0.2)
-Parameter heads: Sigmoid-bounded α, β ∈ [0,1]; θ_norm ∈ [0,1]
-```
-
-The spectral-normalized conditional discriminator $D$ takes $(\text{policy}, \text{condition}) \to \text{feasibility logit}$. Training uses non-saturating minimax with `BCEWithLogitsLoss` and alternating Adam optimization.
-
-**Selected checkpoint:** `cgan_v5_matched_epoch_010.pt` (Epoch 10, 20,101 total parameters)
-
-### Hybrid QGAN Architecture
+The figure below is a source-checked Mermaid diagram. It describes the separation between historical GAN research, from-scratch mathematics, and the later defensive and educational extensions.
 
 ```mermaid
 flowchart LR
-    Z["Latent z ∈ ℝ¹⁶"] --> LE["Linear Encoder\n16 → 2"]
-    C["Condition c ∈ ℝ²"] --> CE["Linear Encoder\n2 → 2"]
-    LE --> QC["2-Qubit PQC\nRY·RX encoding\n2 layers (RY, RZ, CNOT)"]
-    CE --> QC
-    QC --> PR["Prob Readout\n4 expectation values"]
-    PR --> RO["Readout MLP\n6→32→5 (Tanh)"]
-    C --> RO
-    RO --> P["Policy ℝ⁵"]
+    C[Channel conditions] --> G{Generator}
+    Z[Latent vector] --> G
+    G --> P[Five-value policy]
+    P --> D[Conditional discriminator: reference vs generated samples]
+    P --> B[BB84 research simulator]
+    B --> Q[QBER and sifted-bit statistics]
+    B --> E[Simulated Eve observations]
+    Q --> W[Wilson feasibility analysis]
+    E --> I[Empirical conditional mutual information]
+    W --> R[Historical evaluation records]
+    I --> R
+
+    F[Python and NumPy mathematical modules] --> M[Parity checks and synthetic demonstrations]
+    M -. separate from historical training .-> G
+
+    DS[Phase 11 synthetic benign-channel dataset] --> DB[Direct, ridge, and NumPy MLP baselines]
+    DB --> DR[Defensive benchmark report]
+    O[Supplied observation counts] --> A[Descriptive assessment]
+    T[Synthetic theorem inputs] --> K[Conditional finite-key arithmetic]
+
+    classDef core fill:#ffffff,stroke:#2866a6,color:#12253a,stroke-width:1.5px;
+    class C,Z,G,P,D,B,Q,E,W,I,R,F,M,DS,DB,DR,O,A,T,K core;
 ```
 
-- **Quantum backend:** PennyLane `default.qubit` (classically simulated)
-- **Circuit:** 2 qubits, 2 variational layers, RY+RX encoding, CNOT entanglement
-- **Total parameters:** 437 (8 quantum + 429 classical readout)
-- **Selected checkpoint:** `qgan_v5_epoch_008.pt` (Epoch 8)
-- **Training objective:** Physical disturbance-information objective with Wilson feasibility penalty
+The discriminator returns a raw logit. A sigmoid may be used to interpret it as a score, but that score is not an operational quantum attack detector. The defensive dataset, observation assessment, and finite-key example do not feed the GAN training path.
 
-### NISQ Noise Channels
+### Exact two-qubit circuit in the from-scratch hybrid generator
 
-| Channel | Parameter | QBER Formula |
-|---------|-----------|--------------|
-| Depolarizing | p_depol | QBER = p/2 |
-| Amplitude Damping | γ | QBER_X = (1 − √(1−γ)) / 2 |
-| Phase Damping | λ | QBER_X = (1 − √(1−λ)) / 2 |
-| Thermal Relaxation | T₁, T₂, t | QBER_Z = (1 − e^(−t/T₁)) / 2 |
+The circuit uses separate 16-to-2 latent and 2-to-2 condition encoders. They produce four input-encoding angles: two RY angles from the latent input and two RX angles from the condition. The two variational layers store eight angles total (four per layer), and each layer ends with a CNOT. This gives 14 gate operations: four input rotations, eight variational rotations, and two CNOTs. The outputs are four Born probabilities.
 
----
+```mermaid
+flowchart TB
+    z[Latent z: 16 values] --> ZE[Latent encoder: 16 to 2]
+    c[Condition c: 2 values] --> CS[Condition normalization]
+    CS --> CE[Condition encoder: 2 to 2]
+    ZE --> ZA[Two latent rotation angles]
+    CE --> CA[Two condition rotation angles]
+    ZA --> G1[1. RY z0 on q0]
+    CA --> G2[2. RX c0 on q0]
+    G1 --> G2 --> G3[3. RY z1 on q1] --> G4[4. RX c1 on q1]
+    G4 --> G5[5. RY w0,0,0 on q0] --> G6[6. RZ w0,0,1 on q0]
+    G6 --> G7[7. RY w0,1,0 on q1] --> G8[8. RZ w0,1,1 on q1]
+    G8 --> G9[9. CNOT q0 to q1]
+    G9 --> G10[10. RY w1,0,0 on q0] --> G11[11. RZ w1,0,1 on q0]
+    G11 --> G12[12. RY w1,1,0 on q1] --> G13[13. RZ w1,1,1 on q1]
+    G13 --> G14[14. CNOT q0 to q1]
+    G14 --> P[Four probabilities p00, p01, p10, p11]
+    P --> R[Classical probability readout: 6 to 32 to 5]
+    CS --> R
+    R --> Y[Five-value policy]
+    classDef quantum fill:#ffffff,stroke:#2866a6,color:#12253a,stroke-width:1.5px;
+    class z,c,CS,ZE,CE,ZA,CA,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,G11,G12,G13,G14,P,R,Y quantum;
+```
 
-## 5. Repository Structure
+For each variational layer, the implementation applies RY and RZ to q0, then RY and RZ to q1, followed by CNOT from q0 to q1. The displayed weights are indexed by layer, source wire, and rotation. The circuit is a classical statevector simulation, not quantum hardware execution. The CNOT-free variant is an ablation and is not the circuit shown above.
 
-The repository has two implementation tracks. **`from_scratch/` is the primary mathematical implementation** using Python and NumPy; its quantum simulator runs on classical hardware. **`src/` preserves the original framework-based research implementation**. The frontend calls existing from-scratch modules through adapters and does not duplicate their algorithms.
+## 3. Project workflow
+
+### Connected research workflow
+
+1. **Quantum mathematics:** define states, gates, measurements, density matrices, and channels.
+2. **BB84 state preparation:** encode Alice’s bit in the selected Z or X basis.
+3. **Channel and noise simulation:** pass the state through the configured simulated channel.
+4. **Measurement and sifting:** measure Bob’s state and retain matched-basis events.
+5. **QBER and uncertainty:** compute bit errors and the documented Wilson interval or feasibility classification.
+6. **Dataset preparation:** validate records, preserve condition-level partitions, normalize features, and form batches.
+7. **Classical generator:** map latent and condition vectors through the cGAN’s NumPy forward architecture.
+8. **Quantum input encoding:** independently map latent and normalized condition inputs to circuit angles.
+9. **Parameterized circuit:** evaluate the two-qubit, two-layer circuit with 14 operations.
+10. **Quantum readout:** pass the four output probabilities and two condition values through a classical readout.
+11. **Hybrid generator:** map the readout to the same five-value policy representation used for comparison.
+12. **Conditional discriminator:** distinguish reference and generated policy samples during GAN training; its output is a logit.
+13. **Training mathematics:** use the recorded objectives, manual derivatives, parameter-shift rule, clipping, and Adam implementation where applicable.
+14. **Research evaluation:** evaluate saved model checkpoints with the historical simulated BB84 protocol and report QBER, feasibility, and empirical Eve-information measures.
+15. **Defensive benchmark:** separately compare direct observed QBER, ridge regression, and a small NumPy MLP on synthetic benign-channel records.
+16. **Finite-key education:** separately evaluate a caller-supplied synthetic input under one conditional theorem allocation; it never certifies a key.
+17. **Frontend:** browse the research evidence, mathematical demonstrations, and limitations using the read-only Streamlit interface.
+
+This is the conceptual workflow across the repository. Not every stage is executed by the from-scratch package: its GAN update is a controlled synthetic step, not a full research-training replay. The Phase 11 benchmark and Phase 13/14 educational modules are separate paths.
+
+### Recommended source-reading order
+
+This order is for learning the code; it is not a runtime data-flow description.
+
+1. Start with quantum gates, statevector and density operations, then channels: [gates](from_scratch/quantum/gates.py), [statevector](from_scratch/quantum/statevector.py), [density matrices](from_scratch/quantum/density.py), and [Kraus channels](from_scratch/quantum/channels.py).
+2. Follow one BB84 round: [state preparation](from_scratch/bb84/state_preparation.py), [measurement and sifting](from_scratch/bb84/measurement.py), [protocol simulator](from_scratch/bb84/protocol_simulator.py), and [protocol metrics](from_scratch/bb84/protocol_metrics.py).
+3. Read [dataset schema](from_scratch/dataset/schema.py), [normalization](from_scratch/dataset/normalization.py), and [batch iterator](from_scratch/dataset/batch_iterator.py), then the [statistics modules](from_scratch/statistics/).
+4. Compare the [classical generator](from_scratch/models/classical_conditional_generator.py) and [conditional discriminator](from_scratch/models/conditional_discriminator.py) with the [quantum input encoder](from_scratch/models/quantum_input_encoder.py), [parameterized circuit](from_scratch/models/parameterized_quantum_circuit.py), [probability readout](from_scratch/models/quantum_probability_readout.py), and [hybrid generator](from_scratch/models/hybrid_quantum_generator.py).
+5. Trace the training mathematics through [losses](from_scratch/training/losses.py), [manual backpropagation](from_scratch/training/manual_backpropagation.py), [parameter-shift gradients](from_scratch/training/parameter_shift_gradients.py), [gradient utilities](from_scratch/training/gradient_utilities.py), [Adam](from_scratch/training/adam_optimizer.py), and the [synthetic training step](from_scratch/training/synthetic_training_step.py).
+6. Run the [command-line interface](from_scratch/command_line_interface.py) and [synthetic demo pipeline](from_scratch/synthetic_demo_pipeline.py); then read the defensive, finite-key, and validation references.
+
+## 4. Mathematical foundations
+
+These equations summarize the implemented conventions. The [mathematical reference](docs/MATHEMATICAL_REFERENCE.md) gives the full derivations and formula-to-code map.
+
+### Quantum state, gates, and measurement
+
+A normalized qubit is represented by
+
+$$
+|\psi\rangle = a|0\rangle+b|1\rangle,\qquad |a|^2+|b|^2=1.
+$$
+
+A gate is a unitary matrix U acting on a state, $|\psi'\rangle=U|\psi\rangle$. The Born probability of basis outcome j is
+
+$$
+p(j)=|\langle j|\psi\rangle|^2.
+$$
+
+A pure-state density matrix is $\rho=|\psi\rangle\langle\psi|$; a mixture is $\rho=\sum_i p_i\rho_i$. The implemented Kraus channel is
+
+$$
+\mathcal{E}(\rho)=\sum_i K_i\rho K_i^\dagger,\qquad \sum_i K_i^\dagger K_i=I,
+$$
+
+where the second relation is the trace-preserving completeness condition.
+
+### QBER and Wilson interval
+
+For k disagreements among n compared sifted bits, $\hat q=k/n$ when n is positive. The two-sided Wilson interval at normal quantile z is
+
+$$
+\left[\frac{\hat q+z^2/(2n)}{1+z^2/n}-\frac{z}{1+z^2/n}\sqrt{\frac{\hat q(1-\hat q)}{n}+\frac{z^2}{4n^2}},\quad
+\frac{\hat q+z^2/(2n)}{1+z^2/n}+\frac{z}{1+z^2/n}\sqrt{\frac{\hat q(1-\hat q)}{n}+\frac{z^2}{4n^2}}\right].
+$$
+
+The implemented interval is clipped to [0,1]. It describes sampling uncertainty under a binomial model; it is not a composable QKD security bound.
+
+### Neural and training operations
+
+A linear layer computes $y=xW^T+b$. Layer normalization uses the per-sample feature mean and population variance:
+
+$$
+\operatorname{LN}(x)=\gamma\odot\frac{x-\mu}{\sqrt{\sigma^2+10^{-5}}}+\beta.
+$$
+
+The from-scratch modules implement ReLU/LeakyReLU, sigmoid, tanh, softmax, Gumbel-Softmax, and stable binary cross-entropy with logits. For logit x and target y, the elementwise loss is
+
+$$
+\ell(x,y)=\max(x,0)-xy+\log(1+e^{-|x|}).
+$$
+
+Manual backpropagation computes vector-Jacobian products for the supported classical models. For each independent supported Pauli rotation occurrence, parameter-shift differentiation uses
+
+$$
+\frac{\partial f}{\partial\theta}=\frac{f(\theta+\pi/2)-f(\theta-\pi/2)}{2}.
+$$
+
+This rule is implemented for the documented V4 circuit, where each stored rotation parameter occurs once; it is not claimed for arbitrary circuits or repeated parameter occurrences.
+
+The NumPy Adam optimizer tracks first and second moments and applies bias correction. Its update follows the implementation’s epsilon placement:
+
+$$
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,
+$$
+
+$$
+\theta_{t+1}=\theta_t-\frac{\eta}{1-\beta_1^t}\,\frac{m_t}{\sqrt{v_t}/\sqrt{1-\beta_2^t}+\epsilon}.
+$$
+
+### Implemented V5 generator objective
+
+The historical V5 GAN objective is more specific than a generic GAN loss. The discriminator minimizes real/fake binary cross-entropy with logits. The generator objective combines adversarial loss, policy matching, a feasibility penalty, and the selected-family information term:
+
+$$
+L_G=L_{adv}+0.1L_{MSE}+2P_{feas}-2I.
+$$
+
+For the PIR family, the implemented estimates are $d_{PIR}=\alpha/4$ and $I_{PIR}=\alpha/2$. For the probe family, with $p_e=(1-\sin\theta)/2$, the implementation uses $d_{probe}=(1-\cos\theta)/4$ and $I_{probe}=[1-h_2(p_e)]/2$. It combines channel QBER q and disturbance d as $q_{pred}=q+d-2qd$, and uses
+
+$$
+P_{feas}=\operatorname{mean}\left[\left(\frac{\max(q_{pred}-q_{target},0)}{0.05}\right)^2\right].
+$$
+
+The family selection and straight-through gradient convention, entropy clamp, and gradient scaling are documented in the [mathematical reference](docs/MATHEMATICAL_REFERENCE.md). These formulas describe the recorded implementation; they do not establish physical security.
+
+## 5. Classical and hybrid generators
+
+| Property | Classical conditional generator | Hybrid quantum-classical generator |
+|---|---|---|
+| Latent input | 16 values | 16 values |
+| Condition input | 2 values | 2 values |
+| Policy output | 5 values | 5 values |
+| Main path | 18 → 128 → 128, with three output heads totaling 5 values | Separate encoders → 2-qubit PQC → classical readout |
+| Circuit | None | 2 qubits, 2 variational layers, 14 gate operations |
+| Trainable parameters | 20,101 | 437: 8 circuit and 429 classical |
+
+The hybrid generator has approximately **97.83% fewer trainable parameters** than the cGAN generator in the recorded checkpoint comparison: $(20{,}101-437)/20{,}101$. This is parameter efficiency only. It does not show superior performance, computational efficiency, generalization, or quantum advantage. The saved CPU benchmark reports higher latency for the simulated QGAN than for the cGAN; see [the recorded benchmark](results/cgan_vs_qgan_v5_cpu_benchmark.json).
+
+The conditional discriminator concatenates the five-value policy and two-value condition, then applies a spectral-normalized 7 → 128 → 64 → 1 network with LeakyReLU and dropout between hidden layers. Its final output is a raw logit. It distinguishes reference and generated samples in the GAN objective; it is not an operational QKD monitor or attack detector.
+
+## 6. Repository map and source reading order
 
 ```text
-from_scratch/   Python/NumPy mathematical implementation
-src/            Original framework-based research implementation
-frontend/       11-page Streamlit interface and read-only adapters
-experiments/    Research training, evaluation, and benchmark entry points
-tests/          Original, from-scratch, and frontend regression suites
-checkpoints/    Two frozen trained checkpoints
-results/        Frozen datasets, benchmark outputs, and Phase 11 evidence
-docs/
-  PROJECT_ARCHITECTURE.md
-  MATHEMATICAL_REFERENCE.md
-  RESEARCH_AND_REPRODUCIBILITY.md
-  VALIDATION_AND_COMPLIANCE.md
-  DEFENSIVE_ASSESSMENT.md
-  FINITE_KEY_EDUCATION.md
-  FACULTY_GUIDE.md
-  GETTING_STARTED.md
-  LITERATURE_REVIEW.md
-  DEVELOPMENT_HISTORY.md
-tools/          Research utilities
-                The unpublished manuscript and publication figures are excluded
-README.md       Project guide and research summary
-requirements.txt       Original research/reference dependencies
-frontend/requirements.txt  Frontend-only dependencies
+.
+├── src/                    Original framework-based research implementation
+├── from_scratch/           Python/NumPy mathematical implementation
+│   ├── bb84/               State preparation, measurement, simulation, metrics
+│   ├── dataset/            Schemas, normalization, partitions, batching
+│   ├── defensive/          Phase 11 synthetic benchmark
+│   ├── defensive_assessment/ Descriptive assessment of supplied counts
+│   ├── finite_key_education/ Conditional educational theorem arithmetic
+│   ├── math/               Linear algebra and probability routines
+│   ├── models/             Classical and hybrid quantum generators
+│   ├── quantum/            Gates, statevectors, density matrices, channels
+│   ├── statistics/         Quantiles, intervals, distributions, tests
+│   └── training/           Losses, derivatives, parameter shift, Adam
+├── frontend/               Streamlit research and education interface
+├── experiments/            Original research experiment entry points
+├── tests/                  Original, from-scratch, and frontend tests
+├── checkpoints/            Two available frozen trained checkpoints
+├── results/                Frozen datasets, metrics, and research records
+├── docs/                   Consolidated technical and research references
+├── demo.py                 Saved-result and optional paired-trial demo
+├── requirements.txt        Original research/reference environment
+└── README.md
 ```
 
-No source, dataset, checkpoint, or result files were relocated. Frozen artifact paths remain stable for reproducibility.
+Important source files:
 
-### Important implementation files
-
-| Responsibility | From-scratch implementation |
+| Area | Source files |
 |---|---|
-| Linear algebra and probabilities | [`linear_algebra.py`](from_scratch/math/linear_algebra.py), [`probability.py`](from_scratch/math/probability.py) |
-| Quantum gate matrices | [`gates.py`](from_scratch/quantum/gates.py) |
-| Statevector evolution and density matrices | [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py) |
-| Quantum noise channels | [`channels.py`](from_scratch/quantum/channels.py), [`noise_models.py`](from_scratch/quantum/noise_models.py) |
-| BB84 state preparation, measurement, modeled eavesdropping, protocol and sifting | [`state_preparation.py`](from_scratch/bb84/state_preparation.py), [`measurement.py`](from_scratch/bb84/measurement.py), [`eavesdropping_models.py`](from_scratch/bb84/eavesdropping_models.py), [`protocol_simulator.py`](from_scratch/bb84/protocol_simulator.py) |
-| BB84 and statistical metrics | [`protocol_metrics.py`](from_scratch/bb84/protocol_metrics.py), [`confidence_intervals.py`](from_scratch/statistics/confidence_intervals.py), [`hypothesis_tests.py`](from_scratch/statistics/hypothesis_tests.py), [`quantiles.py`](from_scratch/statistics/quantiles.py) |
-| Dataset schema and processing | [`schema.py`](from_scratch/dataset/schema.py), [`sampling.py`](from_scratch/dataset/sampling.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), [`normalization.py`](from_scratch/dataset/normalization.py), [`loader.py`](from_scratch/dataset/loader.py) |
-| Classical generator and discriminator | [`classical_conditional_generator.py`](from_scratch/models/classical_conditional_generator.py), [`conditional_discriminator.py`](from_scratch/models/conditional_discriminator.py), [`layers.py`](from_scratch/models/layers.py) |
-| Quantum encoder, circuit, and readout | [`quantum_input_encoder.py`](from_scratch/models/quantum_input_encoder.py), [`parameterized_quantum_circuit.py`](from_scratch/models/parameterized_quantum_circuit.py), [`quantum_probability_readout.py`](from_scratch/models/quantum_probability_readout.py), [`hybrid_quantum_generator.py`](from_scratch/models/hybrid_quantum_generator.py) |
-| Losses, manual gradients, parameter shift, and Adam | [`losses.py`](from_scratch/training/losses.py), [`manual_backpropagation.py`](from_scratch/training/manual_backpropagation.py), [`parameter_shift_gradients.py`](from_scratch/training/parameter_shift_gradients.py), [`adam_optimizer.py`](from_scratch/training/adam_optimizer.py), [`synthetic_training_step.py`](from_scratch/training/synthetic_training_step.py) |
-| End-to-end mathematical pipeline | [`synthetic_demo_pipeline.py`](from_scratch/synthetic_demo_pipeline.py), [`config.py`](from_scratch/config.py), [`command_line_interface.py`](from_scratch/command_line_interface.py) |
-| Original implementation | [`src/`](src/) - BB84, noise, classical GAN, QGAN, dataset, and evaluation packages |
-| Frontend | [`frontend/app.py`](frontend/app.py), [`frontend/adapters/core.py`](frontend/adapters/core.py), [`frontend/pages/`](frontend/pages/) |
+| BB84 | [State preparation](from_scratch/bb84/state_preparation.py), [measurement](from_scratch/bb84/measurement.py), [protocol simulator](from_scratch/bb84/protocol_simulator.py), [metrics](from_scratch/bb84/protocol_metrics.py) |
+| Quantum mathematics | [Gates](from_scratch/quantum/gates.py), [statevector](from_scratch/quantum/statevector.py), [density matrices](from_scratch/quantum/density.py), [channels](from_scratch/quantum/channels.py) |
+| Statistics and datasets | [Manual quantiles](from_scratch/statistics/quantiles.py), [confidence intervals](from_scratch/statistics/confidence_intervals.py), [normal distribution](from_scratch/statistics/normal_distribution.py), [special functions](from_scratch/statistics/special_functions.py), [schema](from_scratch/dataset/schema.py), [normalization](from_scratch/dataset/normalization.py), [batching](from_scratch/dataset/batch_iterator.py) |
+| Generative models | [Classical generator](from_scratch/models/classical_conditional_generator.py), [quantum input encoder](from_scratch/models/quantum_input_encoder.py), [parameterized circuit](from_scratch/models/parameterized_quantum_circuit.py), [probability readout](from_scratch/models/quantum_probability_readout.py), [hybrid generator](from_scratch/models/hybrid_quantum_generator.py), [discriminator](from_scratch/models/conditional_discriminator.py), [layers](from_scratch/models/layers.py), [activations](from_scratch/models/activations.py), [Gumbel-Softmax](from_scratch/models/gumbel.py) |
+| Training mathematics | [Losses](from_scratch/training/losses.py), [manual backpropagation](from_scratch/training/manual_backpropagation.py), [parameter shift](from_scratch/training/parameter_shift_gradients.py), [gradient utilities](from_scratch/training/gradient_utilities.py), [Adam](from_scratch/training/adam_optimizer.py), [synthetic training step](from_scratch/training/synthetic_training_step.py) |
+| Integration | [CLI](from_scratch/command_line_interface.py), [synthetic pipeline](from_scratch/synthetic_demo_pipeline.py), [Streamlit app](frontend/app.py) |
 
-### Suggested source-code reading order
+The repository has **no tracked architecture image**. The Mermaid diagrams above are rendered by GitHub and are described from the implemented circuit and module flow. A supplied, approved blue-and-white figure can be added in a later README-only update.
 
-1. Start with [`linear_algebra.py`](from_scratch/math/linear_algebra.py) and [`probability.py`](from_scratch/math/probability.py), then read the quantum primitives: [`gates.py`](from_scratch/quantum/gates.py), [`statevector.py`](from_scratch/quantum/statevector.py), [`density.py`](from_scratch/quantum/density.py), and [`channels.py`](from_scratch/quantum/channels.py).
-2. Follow a BB84 round through [`state_preparation.py`](from_scratch/bb84/state_preparation.py), [`measurement.py`](from_scratch/bb84/measurement.py), [`eavesdropping_models.py`](from_scratch/bb84/eavesdropping_models.py), and [`protocol_simulator.py`](from_scratch/bb84/protocol_simulator.py); inspect [`protocol_metrics.py`](from_scratch/bb84/protocol_metrics.py) for protocol statistics.
-3. Read dataset preparation in [`schema.py`](from_scratch/dataset/schema.py), [`partitioning.py`](from_scratch/dataset/partitioning.py), and [`loader.py`](from_scratch/dataset/loader.py), then the confidence/statistics modules.
-4. Follow the classical GAN through [`layers.py`](from_scratch/models/layers.py), [`classical_conditional_generator.py`](from_scratch/models/classical_conditional_generator.py), and [`conditional_discriminator.py`](from_scratch/models/conditional_discriminator.py).
-5. Follow the hybrid generator through [`quantum_input_encoder.py`](from_scratch/models/quantum_input_encoder.py), [`parameterized_quantum_circuit.py`](from_scratch/models/parameterized_quantum_circuit.py), [`quantum_probability_readout.py`](from_scratch/models/quantum_probability_readout.py), and [`hybrid_quantum_generator.py`](from_scratch/models/hybrid_quantum_generator.py).
-6. See how training connects the models in [`losses.py`](from_scratch/training/losses.py), [`manual_backpropagation.py`](from_scratch/training/manual_backpropagation.py), [`parameter_shift_gradients.py`](from_scratch/training/parameter_shift_gradients.py), [`adam_optimizer.py`](from_scratch/training/adam_optimizer.py), [`synthetic_training_step.py`](from_scratch/training/synthetic_training_step.py), and finally [`synthetic_demo_pipeline.py`](from_scratch/synthetic_demo_pipeline.py).
-7. Read [`from_scratch/defensive/`](from_scratch/defensive/), [`from_scratch/defensive_assessment/`](from_scratch/defensive_assessment/), and [`from_scratch/finite_key_education/`](from_scratch/finite_key_education/) as separate research/educational extensions.
+## 7. Installation and execution
 
-The BB84 engine produces protocol observations; dataset modules validate, partition, and load records; model modules map conditions and latent inputs to policies; the training modules calculate losses and updates; and `synthetic_demo_pipeline.py` connects these components. The frontend presents selected existing functions and artifacts through fixed adapters.
+The from-scratch mathematical demonstrations need Python and NumPy. The original research workflows use the pinned framework stack in requirements.txt. The Streamlit interface has a separate frontend requirements file. Use separate virtual environments to avoid mixing those dependency sets. Python 3.11 was the recorded validation environment; the NumPy-only path is suitable for supported Python platforms, but the full framework test stack has not been independently verified on every operating system.
 
-### Install and run the mathematical implementation
+### NumPy mathematical implementation
 
-From the repository root, install NumPy for the framework-independent package:
+Windows PowerShell:
 
-```powershell
-python -m pip install numpy
+~~~powershell
+py -3.11 -m venv .venv-core
+.\.venv-core\Scripts\Activate.ps1
+python -m pip install numpy==2.4.6
 python -m from_scratch --help
-python -m from_scratch demo --seed 2026 --precision float64
-```
+python -m from_scratch demo
+~~~
 
-The original research scripts use the dependencies in [`requirements.txt`](requirements.txt). The frontend uses its separate [`requirements.txt`](frontend/requirements.txt):
+Linux or macOS:
 
-```powershell
+~~~sh
+python3.11 -m venv .venv-core
+source .venv-core/bin/activate
+python -m pip install numpy==2.4.6
+python -m from_scratch --help
+python -m from_scratch demo
+~~~
+
+### Original framework-based research implementation
+
+Use a separate Python 3.11 environment and install the pinned requirements from the repository root:
+
+~~~powershell
+py -3.11 -m venv .venv-research
+.\.venv-research\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+~~~
+
+On Linux or macOS, replace the activation command with source .venv-research/bin/activate. Framework wheel availability and accelerator support depend on the operating system and hardware. This validation does not claim cross-platform training reproduction.
+
+### Frontend
+
+Install NumPy and the frontend-specific packages in a separate environment, then run Streamlit from the repository root:
+
+~~~powershell
+py -3.11 -m venv .venv-frontend
+.\.venv-frontend\Scripts\Activate.ps1
+python -m pip install numpy==2.4.6
 python -m pip install -r frontend/requirements.txt
 python -m streamlit run frontend/app.py --server.address 127.0.0.1
-```
+~~~
 
-### Tests and documentation
+On Linux or macOS, activate with source .venv-frontend/bin/activate. The app binds to loopback and reads fixed repository artifacts through read-only adapters.
 
-Run the three existing regression groups from the repository root:
+### Available mathematical commands
 
-```powershell
+Run these from the repository root:
+
+~~~sh
+python -m from_scratch --help
+python -m from_scratch demo
+python -m from_scratch quantum-demo
+python -m from_scratch classical-demo
+python -m from_scratch training-demo
+python -m from_scratch verify
+~~~
+
+These commands run mathematical examples, deterministic checks, or disposable synthetic updates. They do not retrain the historical models or modify research checkpoints. To inspect stored original research results, use python demo.py --saved. The optional python demo.py --live command loads available checkpoints for one paired simulated BB84 trial.
+
+### Regression suites
+
+Use a dedicated regression environment so test dependencies do not alter the NumPy-only or original research environments. From the repository root:
+
+~~~sh
+python -m venv .venv-test
+# Windows PowerShell: .\.venv-test\Scripts\Activate.ps1
+# Linux/macOS: source .venv-test/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -r frontend/requirements.txt
 python -m unittest discover -s tests -p 'test_*.py' -q
 python -m unittest discover -s tests/from_scratch -p 'test_*.py' -q
 python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
-```
+~~~
 
-These suites contain 217 original tests, 183 from-scratch tests (including the 8 quantile tests), and 8 frontend tests: **408 unique tests**. See the [validation and compliance reference](docs/VALIDATION_AND_COMPLIANCE.md), [mathematical reference and formula map](docs/MATHEMATICAL_REFERENCE.md), [installation and execution guide](docs/GETTING_STARTED.md), and [research evidence and limitations](docs/RESEARCH_AND_REPRODUCIBILITY.md).
+The first command covers the 217 original tests; the second covers 183 from-scratch tests, including the eight quantile tests; the last covers eight frontend tests. The unique total is 408. The quantile tests are included once in the 183-test suite.
 
----
+## 8. Verified research results
 
-## 6. Installation and Setup
+The values below are from the checked-in research records and consolidated research reference. Original trained-checkpoint results, synthetic mathematical demonstrations, and the later defensive benchmark are distinct evidence types.
 
-### Prerequisites
+### Historical trained-checkpoint comparison
 
-| Requirement | Verified version |
-|-------------|-----------------|
-| Python | 3.11.9 (Windows) |
-| PyTorch | 2.15.0 (CPU) |
-| Qiskit | 2.6.2 |
-| Qiskit Aer | 0.18.2 |
-| PennyLane | 0.45.1 |
-| PennyLane-Lightning | 0.45.0 |
-| NumPy | 2.4.6 |
-| SciPy | 1.17.1 |
-| Matplotlib | 3.11.2 |
+| Saved model | Mean empirical Eve-information | Mean QBER | Feasible simulator trials |
+|---|---:|---:|---:|
+| cGAN E10 | 0.0444647 | 0.031588 | 80/80 |
+| QGAN V5 E8 | 0.0668932 | 0.040189 | 78/80 |
 
-The verified execution environment is **Python 3.11.9 on Windows 10/11**.
+This saved comparison covers eight conditions and ten trials per condition. These are empirical simulator outputs under the stored protocol, not cryptographic guarantees. The run is small and is not a fully controlled quantum-versus-classical advantage study. The QGAN has a higher reported empirical information value and also a higher QBER with fewer feasible trials; do not reduce this result to a claim of superiority.
 
-### Setup Steps
+### Phase 11 defensive estimator benchmark
 
-```powershell
-# 1. Clone repository
-git clone https://github.com/tade-jashwitha/bb84-qgan.git
-cd bb84-qgan
+The prediction target is the simulator-known expected mean QBER for benign channels. MAE is in probability units.
 
-# 2. Create and activate a virtual environment
-python -m venv .venv
-.\.venv\Scripts\activate      # Windows PowerShell
-# source .venv/bin/activate   # Linux / macOS
+| Estimator | Test MAE | Held-out-condition MAE |
+|---|---:|---:|
+| Direct observed QBER | **0.00605** | **0.00550** |
+| Ridge regression | 0.00704 | 0.00604 |
+| NumPy MLP, three-seed mean | 0.04297 | 0.03676 |
+| Training-mean constant | 0.08156 | 0.07453 |
 
-# 3. Install pinned dependencies
-pip install -r requirements.txt
-```
+The direct statistic outperformed the tested learned estimators on these fixed simulator partitions. The held-out configurations remain within the simulator’s designed parameter support. They are not external-device or site validation. Wilson intervals covered the simulator expectation for 52/54 test records and 35/36 held-out-condition records; those empirical coverage counts have small denominators and do not make the intervals security bounds.
 
-CUDA-enabled PyTorch is **not required**; all experiments were conducted on CPU.
+### Mathematical and reproducibility evidence
 
----
+The from-scratch implementation passed its documented operation-level, checkpoint-forward, gradient, parameter-shift, and optimizer reference checks in the supported domains. This supports source-specific mathematical parity on the tested fixtures; it does not establish full historical training reproduction. The frozen records include the checkpoints, datasets, and results verified in the validation section below.
 
-## 7. Faculty Demonstration
+## 9. Validation and reproducibility
 
-The `demo.py` script provides two operating modes:
+These are the results of the validated published release immediately before this README-only update:
 
-### Saved-Results Mode (Recommended for Faculty Review)
+| Check | Result |
+|---|---:|
+| Original regression suite | 217/217 passed |
+| From-scratch regression suite, including 8 quantile tests | 183/183 passed |
+| Frontend regression suite | 8/8 passed |
+| Unique regression tests | **408/408 passed** |
+| Mathematical and synthetic demonstrations | 9/9 passed |
+| Frozen artifact hashes | 15/15 matched |
+| Checkpoint compatibility | Passed for the available mapped checkpoint and reference tests |
+| Phase 11 dataset digest and baseline-results integrity | Passed |
+| Frontend startup and health endpoint | Passed; HTTP 200 |
+| Syntax compilation and dependency-boundary checks | Passed |
+| Documentation relative links | Passed |
 
-```powershell
-python demo.py --saved
-```
+The 408 count is unique: the eight quantile tests are part of the 183 from-scratch tests. A separate quantile rerun is not added a second time. Validation was performed in a clean export of the published tree.
 
-Reads the previously completed 160-run research CSV files directly. **No simulation is performed. No checkpoint is loaded.** Only the standard library and `csv` / `json` modules are used.
+#### Windows line endings and frozen dataset bytes
 
-This mode displays:
-- Per-model mean raw Eve CMI, bias-adjusted CMI, mean test QBER, and Wilson-feasible trial counts.
-- Condition breakdown (10 trials per model for a selected condition).
-- Aggregate QGAN vs. CGAN bias-adjusted CMI difference and relative improvement.
+Windows Git checkout settings can convert the Phase 11 JSONL working copy to CRLF. Its frozen SHA-256 is defined over the original repository blob bytes. In the validated clean export, the dataset bytes were restored from that Git blob for the integrity and frontend checks. The Git object itself matched the frozen expected digest; no dataset or result file was changed. Avoid saving or reformatting the frozen JSONL when checking its byte-level digest.
 
-You can optionally select a specific condition:
+For provenance, the Phase 11 dataset SHA-256 is bc87d99433362ae83d2ad8494725b02562ae8be81596f63e465cf67e1aef23b7. The baseline-results Git blob matches the recorded starting object in the validation reference.
 
-```powershell
-python demo.py --saved --condition FINAL03
-```
+## 10. Documentation
 
-Valid conditions: `FINAL01` through `FINAL08`.
+| Topic | Reference |
+|---|---|
+| Project architecture | [PROJECT_ARCHITECTURE.md](docs/PROJECT_ARCHITECTURE.md) |
+| Mathematical derivations and formula-to-code map | [MATHEMATICAL_REFERENCE.md](docs/MATHEMATICAL_REFERENCE.md) |
+| Research evidence and reproducibility | [RESEARCH_AND_REPRODUCIBILITY.md](docs/RESEARCH_AND_REPRODUCIBILITY.md) |
+| Validation and compliance | [VALIDATION_AND_COMPLIANCE.md](docs/VALIDATION_AND_COMPLIANCE.md) |
+| Defensive assessment | [DEFENSIVE_ASSESSMENT.md](docs/DEFENSIVE_ASSESSMENT.md) |
+| Educational finite-key evaluator | [FINITE_KEY_EDUCATION.md](docs/FINITE_KEY_EDUCATION.md) |
+| Faculty guide | [FACULTY_GUIDE.md](docs/FACULTY_GUIDE.md) |
+| Installation and execution | [GETTING_STARTED.md](docs/GETTING_STARTED.md) |
+| Literature review | [LITERATURE_REVIEW.md](docs/LITERATURE_REVIEW.md) |
+| Development history | [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md) |
 
-### Live Simulation Mode
+Suggested sequence: Getting Started → Project Architecture → Mathematical Reference → Research and Reproducibility → Validation and Compliance → Defensive Assessment → Finite-Key Education → Faculty Guide. Read the Literature Review for context and Development History for phase-by-phase provenance.
 
-```powershell
-python demo.py --live
-python demo.py --live --condition FINAL02 --trial 3 --signals 2000
-```
+## 11. Scientific limitations
 
-Loads the two frozen checkpoints (`cgan_v5_matched_epoch_010.pt`, `qgan_v5_epoch_008.pt`) and runs **one paired BB84 trial** (not 160). This mode requires the full dependency stack (PyTorch, Qiskit, PennyLane).
+- The quantum circuits are simulated on classical hardware; no physical quantum device was used.
+- No experimentally demonstrated quantum advantage, superior generalization from quantum computation, or fair/tuned classical-model victory is claimed.
+- The NumPy implementation covers the documented operations and domains. It is not a general quantum-computing or statistics library.
+- Mathematical parity on fixed fixtures does not reproduce the complete historical training trajectory or independently reproduce all research results.
+- The Phase 11 benchmark uses one synthetic simulator and designed channel support. QBER summarizes observed disagreement; it does not identify its cause or prove whether an adversary is present.
+- Wilson intervals are descriptive sampling intervals, not composable QKD security bounds.
+- The finite-key evaluator is conditional educational arithmetic. It does not verify theorem assumptions, generate a key, or certify QKD security.
+- Physical-device validation, external-site testing, independent scientific review, and publication acceptance remain outside the completed validation.
 
-**Mandatory paths:**
-- `checkpoints/cgan_v5_matched_run1/cgan_v5_matched_epoch_010.pt`
-- `checkpoints/qgan_v5_physical_run1/qgan_v5_epoch_008.pt`
-- `results/final_bb84_evaluation_plan.json`
+## 12. Citation and license
 
-> **Important:** Live mode reports **raw plug-in CMI** for the single trial, which is subject to finite-sample variance. Use `--saved` for the complete 160-run evidence with permutation bias adjustment.
+No project license is included. All rights remain with the copyright holders; no open-source redistribution license is granted by this repository. Do not infer permission to reuse datasets, checkpoints, or research content beyond the permissions stated by their owners.
 
----
-
-## 8. Training and Evaluation Scripts
-
-> **For evaluation and review**, retraining is not required; frozen checkpoints and completed results are included. The scripts below are documented for inspection.
-
-### BB84 Simulation Verification
-```powershell
-python experiments/run_bb84_simulation.py
-```
-Verifies end-to-end BB84 protocol mechanics.
-
-### Classical cGAN Training
-```powershell
-python experiments/train_cgan_v5_matched.py
-```
-Trains the classical cGAN using the V5 physical-objective protocol. Saves checkpoints under `checkpoints/cgan_v5_matched_run<N>/`.
-
-### Hybrid QGAN Training
-```powershell
-python experiments/train_qgan_v5_physical.py
-```
-Trains the 2-qubit PQC QGAN under the physical disturbance-information objective. Saves checkpoints under `checkpoints/qgan_v5_physical_run<N>/`.
-
-### Five-Model Ablation Training
-```powershell
-python experiments/train_qgan_ablation.py
-```
-Trains the five ablation variants.
-
-### Four-Method Baseline Benchmark
-```powershell
-python experiments/benchmark_baselines.py
-```
-Compares cGAN against Uniform Random, Grid-Search, and Analytical Probe baselines on held-out conditions using a two-stage protocol (K=16 candidate selection + 10 confirmation trials).
-
-### Outstanding Reproducibility Requirement: 160-Run Benchmark Script
-> [!IMPORTANT]
-> The repository currently lacks a single, turnkey, standalone reproduction script to regenerate the full 160-run evaluation dataset (`final_bb84_cgan_vs_qgan.csv` and `final_bb84_cmi_permutation_audit.csv`) across `FINAL01`–`FINAL08` from scratch. The saved results are verified and inspectable via `demo.py --saved`, and single trials can be run via `demo.py --live`, but the automated end-to-end 160-run re-execution script is an outstanding reproducibility deliverable. See [Section 14 (Reproducibility)](#14-reproducibility) for details.
-
----
-
-## 9. Experimental Results
-
-### Design
-
-| Parameter | Value |
-|-----------|-------|
-| Channel conditions | 8 held-out conditions (FINAL01–FINAL08) |
-| Trials per condition | 10 |
-| Signals per trial | 2,000 BB84 pulses |
-| Total simulator evaluations | 160 (80 per model) |
-| Selection rule | Both models fixed before evaluation |
-| Information metric | Empirical plug-in CMI (basis-conditioned) |
-| Bias correction | Within-public-basis permutation null (100 permutations) |
-
-### Primary Results
-
-| Metric | Classical cGAN (E10) | Hybrid QGAN (E8) |
-|--------|---------------------:|------------------:|
-| Raw mean Eve CMI (bits/sifted bit) | 0.044465 | 0.066893 |
-| Bias-adjusted mean CMI | 0.043020 | 0.065265 |
-| Mean test QBER | 3.16% | 4.02% |
-| Wilson-feasible trials | 80 / 80 | 78 / 80 |
-| Wilson-infeasible trials | 0 | 2 |
-
-> These figures are verified directly from `results/final_bb84_cgan_vs_qgan.csv` and `results/final_bb84_cmi_permutation_summary.json`.
-
-### Paired Comparison
-
-| Statistic | Value |
-|-----------|-------|
-| Mean bias-adjusted QGAN − CGAN difference | +0.02225 bits/sifted bit |
-| Relative improvement over CGAN | +51.7% |
-| Bootstrap 95% CI for the mean difference | [+0.01262, +0.03434] |
-| Sign-flip permutation p-value (8 condition-level differences) | 0.0078 |
-
-**Interpretation caveats:**
-- The sign-flip p-value uses only 8 paired condition differences ($2^8 = 256$ possible sign assignments). Statistical power is limited.
-- The CMI estimator has a known finite-sample upward bias; bias adjustment is performed via a permutation null but is not an unbiased estimator.
-- In the saved, narrow simulated evaluation, the QGAN had higher estimated empirical Eve CMI but also higher mean QBER (4.02% vs. 3.16%) and two Wilson-infeasible trials. This is descriptive of those stored trials, not independent replication or unambiguous superiority.
-- Neither model demonstrates quantum computational advantage or constitutes a universal optimal eavesdropping strategy.
-
-### Eve Information Metric — Important Distinction
-
-The column `eve_info_gain` in `results/final_bb84_cgan_vs_qgan.csv` is an **empirical plug-in conditional mutual information** (CMI) estimator:
-
-$$\hat{I}(A; E \mid B_{\text{pub}}) = \hat{H}(A \mid B_{\text{pub}}) - \hat{H}(A \mid E, B_{\text{pub}})$$
-
-computed from simulated Eve observations (categorical intercept flag, basis, and bit tuples for PIR; Helstrom ancilla measurement outcomes for ControlledRotationProbe) aligned with Alice's secret key on matched-basis sifted pulses.
-
-It is **not** an analytical proxy (such as the Fuchs proxy or the analytical reference formulas), nor does it represent unconditioned classical mutual information. As a finite-sample plug-in estimator on empirical frequency counts, it exhibits positive finite-sample bias, which is characterized and heuristically adjusted via the permutation audit.
-
----
-
-## 10. Statistical Validation
-
-### Estimator Description
-
-The raw `eve_info_gain` metric is computed as a **plug-in conditional mutual information** estimator:
-
-$$\hat{I}(A; E \mid B_{\text{pub}}) = \hat{H}(A \mid B_{\text{pub}}) - \hat{H}(A \mid E, B_{\text{pub}})$$
-
-where conditioning on public bases $B_{\text{pub}}$ restricts the estimator to matched-basis sifted bits. The plug-in estimator uses empirical frequency counts, which introduces a systematic **upward bias** for small sample sizes (finite $n$).
-
-### Permutation Bias Adjustment
-
-A within-public-basis permutation null is applied to estimate this upward bias:
-- For each trial, **Eve's simulated observations were shuffled (permuted) 100 times within each public-basis stratum** ($B_{\text{pub}} \in \{Z, X\}$), breaking the correlation between Alice's bits and Eve's observations while preserving marginal outcome distributions.
-- The mean CMI computed across these 100 permutations ($\hat{I}_{\text{null\_mean}}$) estimates the positive finite-sample bias resulting from chance sample coincidences.
-- The bias-adjusted CMI is computed as $\hat{I}_{\text{adjusted}} = \hat{I}_{\text{raw}} - \hat{I}_{\text{null\_mean}}$.
-
-This correction is an exploratory heuristic adjustment rather than an unbiased information estimator, and adjusted values carry their own estimation variance.
-
-### Paired Statistical Analysis
-
-| Test | Value | Note |
-|------|-------|------|
-| Mean adjusted difference | +0.02225 bits | QGAN − CGAN across 8 conditions |
-| Bootstrap 95% CI | [+0.01262, +0.03434] | 10,000 bootstrap resamples |
-| Sign-flip permutation p | 0.0078 | 8 paired differences, all positive |
-
-The sign-flip test is exploratory: with only 8 independent condition-level pairs, the minimum achievable two-sided p-value is $2/256 = 0.0078$. The result meets this minimum, indicating that all 8 conditions showed QGAN > CGAN, but the small $n$ limits interpretability.
-
----
-
-## 11. Ablation Studies
-
-Five model variants were evaluated across 4 conditions × 10 trials × 2,000 signals = 200 total simulation episodes:
-
-| Variant | Description |
-|---------|-------------|
-| `Matched CGAN E10` | Classical cGAN baseline (Epoch 10) |
-| `QGAN V5 E8` | Full hybrid QGAN (2-qubit PQC, 2 layers, CNOT entanglement) |
-| `QGAN no entanglement E10` | 2-qubit PQC with CNOT removed |
-| `QGAN no feas penalty E10` | Full QGAN without Wilson feasibility penalty in training loss |
-| `QGAN no info reward E10` | Full QGAN without information reward in training loss |
-
-The ablation results are stored in `results/qgan_5model_ablation_4c_10t_2000s.csv` and `.json`. These 4 conditions are distinct from the 8 FINAL conditions used in the primary evaluation.
-
-> **Interpretive caution:** The ablation study uses 4 conditions and 10 trials per variant (40 episodes per model). Effect sizes between closely performing variants should not support strong conclusions about which architectural components are independently responsible for performance differences.
-
----
-
-## 12. Computational Performance
-
-All experiments were conducted on CPU (Windows 10, 1 thread, no GPU). The quantum circuit is classically simulated via PennyLane's `default.qubit` backend.
-
-### Model Parameter Counts
-
-| Model | Total | Quantum | Classical |
-|-------|------:|--------:|----------:|
-| Matched CGAN E10 | 20,101 | 0 | 20,101 |
-| QGAN V5 E8 | 437 | 8 | 429 |
-
-The QGAN has dramatically fewer total parameters because the quantum circuit replaces most of the classical hidden layers with 8 trainable quantum rotation angles. The readout MLP (429 parameters) produces the final policy vector.
-
-### Inference Latency (CPU, batch size 1, median over 50 timed runs)
-
-| Model | Mode | Median latency (ms) | Throughput (samples/s) |
-|-------|------|--------------------:|-----------------------:|
-| Matched CGAN E10 | raw | 0.124 | 8,068 |
-| QGAN V5 E8 | raw | 4.451 | 225 |
-| Matched CGAN E10 | Wilson decode | 0.605 | 1,653 |
-| QGAN V5 E8 | Wilson decode | 3.087 | 324 |
-
-QGAN inference is ~36× slower than CGAN at batch size 1 due to PennyLane circuit simulation overhead. This overhead is a property of classical simulation; a physical quantum processor would possess different execution characteristics.
-
-> Source: `results/cgan_vs_qgan_v5_cpu_benchmark.json`
-
----
-
-## 13. Testing
-
-### Running the Full Test Suite
-
-```powershell
-python -m unittest discover -s tests -p "test_*.py"
-python -m unittest discover -s tests/from_scratch -p "test_*.py" -q
-python -m unittest frontend.tests.test_frontend_adapters frontend.tests.test_app_smoke -q
-```
-
-The verified exact release-candidate counts are 217 original tests, 183 from-scratch tests (including the 8 quantile tests), and 8 frontend tests: **408 unique tests passed**. The commands run each suite separately. The isolated quantile-reference rerun is a subset of the 183 and is not added again. See the release-candidate table in [the validation and compliance reference](docs/VALIDATION_AND_COMPLIANCE.md).
-
-### Test Coverage
-
-| Test file | Coverage |
-|-----------|----------|
-| `test_alice.py` | Alice state preparation (Z/X bases, all 4 BB84 states) |
-| `test_bob.py` | Bob measurement and basis sifting |
-| `test_attacks.py` | PIR and FPB attack physics, disturbance formulas |
-| `test_bb84_engine.py` | End-to-end BB84 protocol coordination |
-| `test_noise_models.py` | All four NISQ noise channel implementations |
-| `test_noisy_channel.py` | Qiskit Aer noise integration |
-| `test_cgan_pipeline.py` | cGAN model, masked policy vector, training pass |
-| `test_cgan_v5_matched_smoke.py` | V5 cGAN training smoke test |
-| `test_dataset_pipeline.py` | Dataset schema validation and DataLoader creation |
-| `test_eve_information_cmi.py` | CMI estimator and permutation correction |
-| `test_benchmark_baselines.py` | Baseline engine APIs (Random, Grid, Analytical) |
-| `test_quantum_physics_audit.py` | BB84 probe physics correctness validation |
-| `test_phase5a_corrections.py` | Dataset normalization and policy engine corrections |
-| `test_phase5b_corrections.py` | Statistical and policy engine edge case corrections |
-
----
-
-## 14. Reproducibility
-
-### Artifact Hashes (SHA-256)
-
-| Artifact | SHA-256 |
-|----------|---------|
-| `results/full_training_dataset.json` | `07C03E810470B3376EB48C51C13138DCF347D915F78E911F74A81E96F27CFB80` |
-| `checkpoints/cgan_v5_matched_run1/cgan_v5_matched_epoch_010.pt` | `79A91EC05EC7430B90C72E796E2F3D2DDD5EC2AF2E88743E7E2282EB103A2263` |
-| `checkpoints/qgan_v5_physical_run1/qgan_v5_epoch_008.pt` | `F4374EA1E05F4218CE5A48712D7A439AE3A51B6181904AFAF027B1199A6155C9` |
-
-### Evaluation Design
-
-| Parameter | Value |
-|-----------|-------|
-| Evaluation conditions | FINAL01–FINAL08 (held-out, not used in training) |
-| Trials per condition | 10 |
-| Signals per trial | 2,000 BB84 pulses |
-| Seed schedule | `43717 + condition_index * 1000 + trial` |
-| Selection rule | Both checkpoints fixed before any evaluation run |
-
-### Fully Reproducible from Repository
-- All 217 unit tests (deterministic under verified environment).
-- Saved results demonstration via `demo.py --saved`.
-- Single-trial simulation mechanics via `demo.py --live` under identical dependency versions.
-
-### Outstanding Reproducibility Requirements
-- **Absence of complete standalone 160-run reproduction scripts:** The repository preserves the frozen checkpoints, the full evaluation plan (`final_bb84_evaluation_plan.json`), and the primary 160-run evaluation outputs (`final_bb84_cgan_vs_qgan.csv`, `final_bb84_cmi_permutation_audit.csv`). However, a single turnkey script to regenerate all 160 simulation runs across `FINAL01`–`FINAL08` and the 100-permutation audit from scratch is currently not included. Developing an automated standalone reproduction script remains an outstanding reproducibility deliverable.
-- **PennyLane platform determinism:** QGAN training and simulation with PennyLane can exhibit subtle floating-point variations across different CPU hardware even when seeds are specified.
-- **Ablation re-training:** Ablation training scripts are provided, but multi-checkpoint convergence has not been verified across non-reference hardware environments.
-
----
-
-## 15. Research Paper and Citation
-
-No manuscript or publication figures are included in this release snapshot. The proposed IEEE-style manuscript and its six figures remain in the preserved local research source branch and are excluded pending author and coauthor disclosure approval. Because the generative-policy study and Phase 11 benign-channel estimator have distinct objectives and datasets, any future manuscripts should address them separately. Publication documents are outside this public release; the local research source branch retains the draft materials.
-
----
-
-## 16. Limitations and Responsible Research Use
-
-### Simulation-Only Scope
-
-All results in this project come from a **classical simulation** of quantum protocols using Qiskit Aer and PennyLane's `default.qubit` backend. No real quantum hardware, optical fiber, or physical QKD device was operated or tested. The findings cannot be directly extrapolated to physical quantum network deployments without experimental physical-layer validation.
-
-### Estimator Limitations
-
-- **Expected sifted-key size:** Under uniform independent basis selection ($P(Z) = P(X) = 0.5$ for both Alice and Bob), the expected sifting efficiency is 50%. For a trial of 2,000 transmitted pulses, the expected sifted-key size is **approximately 1,000 bits** ($\mathbb{E}[n_{\text{sifted}}] \approx 1,000$), with approximately 450–550 bits in each public-basis stratum ($Z$ and $X$).
-- **Finite-sample plug-in bias:** At this sample size ($n_{\text{sifted}} \approx 1,000$), the plug-in CMI estimator exhibits a systematic positive bias. The within-stratum permutation null provides a heuristic bias adjustment, but is not an unbiased estimator.
-- **Analytical references vs. empirical CMI:** The analytical references ($D(\theta) = \frac{1 - \cos\theta}{4}$ and $I(\theta) = 0.5 \left[1 - h_2\left(\frac{1 - \sin\theta}{2}\right)\right]$ for ControlledRotationProbe; $I_{\text{ideal}} = \frac{\alpha}{2}$ for PIR) serve as theoretical benchmarks for infinite-sample, noise-free scenarios. They are distinct from the empirical plug-in CMI measured from simulated Eve observations in noisy channels.
-
-### QBER Trade-Off
-
-In the saved simulated comparison, the QGAN had higher estimated empirical CMI (+51.7% relative) but also:
-- Higher mean QBER (4.02% vs. 3.16%)
-- Two Wilson-infeasible trials out of 80 (the CGAN had none)
-
-This trade-off means the QGAN does not unconditionally dominate the CGAN under the information–disturbance constraint.
-
-### Statistical Power
-
-The primary evaluation uses 8 independent condition pairs. With $n=8$, any parametric test has very limited power. The sign-flip permutation test achieves its minimum possible p-value (0.0078) only because all 8 conditions show the same direction, but this result should be treated as exploratory.
-
-### Attack Model Scope
-
-- Only symmetric single-qubit BB84 is modeled (Z and X conjugate bases, 4 states).
-- The active final-evaluation probe is `ControlledRotationProbe`, which targets the Z basis and induces disturbance $D(\theta) = \frac{1 - \cos\theta}{4}$. It is distinct from the legacy FPB probe and does not represent an optimal 4-state Fuchs-Peres-Brandt attack.
-- Coherent multi-pulse collective attacks, continuous-variable QKD, decoy-state protocols, and device imperfections beyond the four modeled NISQ noise channels are outside the current scope.
-- Both PIR and ControlledRotationProbe are individual-pulse strategies; multi-qubit coherent attacks could exhibit different trade-off boundaries.
-
-### Responsible Use
-
-This research is intended for academic study of the information–disturbance trade-off in QKD and machine learning–based policy optimization. The simulation framework is not suitable for, and should not be applied to, attacks on real quantum cryptographic systems or networks.
-
----
-
-## 17. License
-
-No open-source license has been added. Default copyright applies; public availability does not grant a general license to copy, modify, or redistribute this project.
-
----
-
-*Repository prepared for academic review and research paper code submission.*
-*All numerical results are verified directly from saved output files in `results/`. No results are fabricated.*
-
-## Project documentation
-
-- [Project architecture](docs/PROJECT_ARCHITECTURE.md)
-- [Mathematical reference and formula mappings](docs/MATHEMATICAL_REFERENCE.md)
-- [Research evidence and reproducibility](docs/RESEARCH_AND_REPRODUCIBILITY.md)
-- [Validation and implementation compliance](docs/VALIDATION_AND_COMPLIANCE.md)
-- [Defensive assessment reference](docs/DEFENSIVE_ASSESSMENT.md)
-- [Finite-key educational reference](docs/FINITE_KEY_EDUCATION.md)
-- [Faculty and viva guide](docs/FACULTY_GUIDE.md)
-- [Installation and execution](docs/GETTING_STARTED.md)
-- [Literature review](docs/LITERATURE_REVIEW.md)
-- [Consolidated development history](docs/DEVELOPMENT_HISTORY.md)
-
-The unpublished manuscript and publication figures are excluded. No open-source license is included; default copyright applies.
+Use the repository URL when citing the software: https://github.com/tade-jashwitha/bb84-qgan. Consult the Literature Review and the references in the technical documentation for the cited research sources. This README does not claim a published manuscript.
